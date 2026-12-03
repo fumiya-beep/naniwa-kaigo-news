@@ -5,6 +5,8 @@
 毎朝の更新では data.json だけを書き換えて、このスクリプトを実行する。
 """
 
+import calendar
+import re
 import html
 import json
 import os
@@ -107,10 +109,10 @@ def masthead(site, data, root, current=""):
     return f"""<header class="bar">
   <div class="col">
     <img class="chara" src="{root}assets/chara/normal.svg" alt="">
-    <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護と障がい福祉、けさのまとめ</small></a></p>
+    <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護・障がい福祉ニュースまとめ</small></a></p>
     <span class="upd">{up.month}月{up.day}日 {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
-      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
+      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li><li><a href="{root}calendar/index.html">毎月のカレンダー（印刷できます）</a></li></ul>
     </details>
   </div>
 </header>
@@ -158,7 +160,7 @@ def side_html(data, root):
         if safe_url(l.get("url"))
     )
     guide_links = "".join(f'<li><a href="{root}guides/{e(g["id"])}.html">{e(g["title"])}</a></li>' for g in data.get("guides", []))
-    return f"""<aside class="sidebar"><section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul></section>
+    return f"""<aside class="sidebar"><section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul><p><a href="{root}calendar/index.html">毎月のカレンダー（印刷できます）</a></p></section>
 <section class="sub"><h2>職場のみんなに送る</h2>
   <div class="share">
     <a class="line" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener">LINEで送る</a>
@@ -412,7 +414,6 @@ def build_about(site, data):
 <div style="display:flex;flex-wrap:wrap;gap:1.5rem">
 <div><img src="assets/chara/normal.svg" alt="たこやん" width="100" height="100"><p><b>たこやん</b><br>やさしく親しみやすい。</p></div>
 <div><img src="assets/chara/okonomin-normal.svg" alt="おこのみん" width="100" height="100"><p><b>おこのみん</b><br>しっかり者。</p></div>
-<div><img src="assets/chara/kushikatsukun-normal.svg" alt="くしかつくん" width="100" height="100"><p><b>くしかつくん</b><br>まじめでせっかち。</p></div>
 </div>
 <h2>情報を集めているところ</h2>
 <p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護情報基盤や介護サービス情報の公表のページ、それから新聞や専門サイトの記事です。数字や日付は、国・府・市の資料で確かめてからのせています。新しいお知らせがない日も「たこやんのひとこと」でお知らせしています。</p>
@@ -435,6 +436,7 @@ def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
     urls = ["", "about.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", [])] + [f"articles/{it['id']}.html" for it in items]
+    urls += ["calendar/index.html"] + ["calendar/" + month.strftime("%Y-%m") + ".html" for month in calendar_months(data)]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site['baseUrl']}sitemap.xml\n")
@@ -489,6 +491,7 @@ def main():
         build_guide(site, data, g)
     build_about(site, data)
     build_404(site, data)
+    build_calendars(site, data)
     build_feeds(site, data)
     print(f"作成しました：記事{len(data['items'])}本、分野{len(TOPICS)}ページ")
 

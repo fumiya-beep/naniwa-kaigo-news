@@ -2567,5 +2567,6 @@
         }
       ]
     }
-  ]
+  ],
+  "calendarMonthly": [{"day": 10, "text": "前の月の分の請求（介護保険・障がい福祉）", "link": "g-shimekiri"}]
 }

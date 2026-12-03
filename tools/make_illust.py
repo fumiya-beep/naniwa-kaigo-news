@@ -108,8 +108,7 @@ def main():
         root.append(character(name, -25, -20, 324, 312, filename + '-1-'))
         write(root, ROOT / 'assets' / 'illust' / (filename + '.svg'))
     root = scene('topic-osaka')
-    root.append(character('cheer', -12, 25, 175, 220, 'topic-osaka-1-'))
-    root.append(character('kushikatsukun-normal', 130, 25, 175, 220, 'topic-osaka-2-'))
+    root.append(character('cheer', -25, -20, 324, 312, 'topic-osaka-1-'))
     write(root, ROOT / 'assets' / 'illust' / 'topic-osaka.svg')
     colors = {'kuni': '#4d7cfe', 'fu': '#ff6b4a', 'shi': '#9b5de5'}
     for area, name in BANNERS.items():
