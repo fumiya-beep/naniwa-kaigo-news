@@ -23,6 +23,13 @@ WEEK = "月火水木金土日"
 NEW_DAYS = 3
 
 
+STATUS_LABEL = {"議論中": "話し合い中"}
+
+
+def status_label(v):
+    return STATUS_LABEL.get(v, v)
+
+
 def e(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -66,12 +73,12 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <meta property="og:image" content="{e(site['baseUrl'] + 'assets/ogp.png')}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#15253d">
-<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ff6b4a">
+<link rel="icon" href="{root}assets/takoyan.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{e(site['name'])}" href="{root}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css">
 {extra}
 </head>
@@ -82,17 +89,18 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 
 def masthead(site, data, root, current=""):
     up = datetime.fromisoformat(data["updatedAt"]).astimezone(JST)
-    tabs = [("home", "index.html", "TOP")] + [(k, f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("about", "about.html", "編集方針")]
+    tabs = [("home", "index.html", "TOP")] + [(k, f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("about", "about.html", "このサイトについて")]
     tab_html = "".join(
         f'<li><a href="{root}{href}"{" aria-current=\"page\"" if current == key else ""}>{e(label)}</a></li>'
         for key, href, label in tabs
     )
     return f"""<header class="bar">
   <div class="col">
-    <p class="logo"><a href="{root}index.html"><span class="naniwa">なにわ</span>介護ニュース</a></p>
-    <span class="upd">{up.month}/{up.day} {up.hour}:{up.minute:02d} 更新</span>
+    <img class="chara" src="{root}assets/takoyan.svg" alt="">
+    <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護と障がい福祉、けさのまとめ</small></a></p>
+    <span class="upd">{up.month}/{up.day} {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
-      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">編集方針</a></li><li><a href="{root}feed.xml">RSS（新着のお知らせ）</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
+      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
     </details>
   </div>
 </header>
@@ -110,7 +118,7 @@ def tags_html(it, today):
         if t != "osaka" and t in TOPICS:
             out.append(f'<span class="tag">{e(TOPICS[t][0])}</span>')
     if it.get("status"):
-        out.append(f'<span class="tag wait">{e(it["status"])}</span>')
+        out.append(f'<span class="tag wait">{e(status_label(it["status"]))}</span>')
     return '<div class="tags">' + "".join(out) + "</div>"
 
 
@@ -121,7 +129,7 @@ def entry_html(it, today, root):
     if new:
         meta.insert(0, '<span class="badge new">NEW</span>')
     if it.get("status"):
-        meta.append(f'<span class="badge wait">{e(it["status"])}</span>')
+        meta.append(f'<span class="badge wait">{e(status_label(it["status"]))}</span>')
     if it.get("updatedNote"):
         meta.append(f"<span>{e(it['updatedNote'])}</span>")
     return f'<li data-topic="{e(" ".join(it.get("topics", [])))}"><a href="{root}articles/{e(it["id"])}.html"><span class="t">{e(it["title"])}</span><span class="m">{"".join(meta)}</span></a></li>'
@@ -136,7 +144,7 @@ def side_html(data, root):
         if safe_url(l.get("url"))
     )
     return f"""<section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul></section>
-<section class="sub"><h2>職場の仲間に送る</h2>
+<section class="sub"><h2>職場のみんなに送る</h2>
   <div class="share">
     <a class="line" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener">LINEで送る</a>
     <a class="x" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xで共有する</a>
@@ -145,14 +153,15 @@ def side_html(data, root):
     <div class="status" id="copy-status" aria-live="polite"></div>
   </div>
 </section>
-<section class="sub"><h2>毎朝見ている公式ページ</h2><ul class="links">{links}</ul></section>"""
+<section class="sub"><h2>毎朝チェックしている公式ページ</h2><ul class="links">{links}</ul></section>"""
 
 def footer(data, root):
     log = "".join(f"<li>{e(l['date'])}　{e(l['text'])}</li>" for l in data.get("log", [])[:5])
     return f"""<footer class="site"><div class="col">
-  <h2>なにわ介護ニュース</h2><p>大阪の介護・障がい福祉の事業所のための、毎朝更新のまとめです。<a href="{root}about.html">編集方針</a>｜<a href="{root}feed.xml">RSS</a></p>
-  <h2>ご利用にあたって</h2><p>「議論中」は決定ではありません。手続き・金額・期限は、必ずリンク先の公式資料で確かめてください。法令上の判断や個別の相談の代わりにはなりません。</p>
-  <h2>更新の記録</h2><ul>{log}</ul>
+  <div class="hello"><img src="{root}assets/takoyan.svg" alt=""><p><b>なにわ介護ニュース</b><br>大阪の介護・障がい福祉で働くみんなへ。毎朝7時ごろ、新しいお知らせをまとめてるで。</p></div>
+  <h2>読むときのお願い</h2><p>「話し合い中」のものは、まだ決まったことではありません。お金や締め切りは、リンク先の公式の資料でたしかめてね。法律の判断や個別の相談のかわりにはなりません。</p>
+  <p><a href="{root}about.html">このサイトについて</a>｜<a href="{root}feed.xml">RSS</a></p>
+  <h2>更新のきろく</h2><ul>{log}</ul>
 </div></footer>
 <script src="{root}assets/app.js" defer></script>
 </body>
@@ -166,7 +175,7 @@ def sorted_items(data):
     return sorted(data["items"], key=lambda it: (it.get("addedAt", ""), it.get("date", "")), reverse=True)
 
 
-GROUPS = [("全国", "国の動き", "kuni", "厚生労働省・国の審議会"), ("大阪府", "大阪府", "fu", "府のお知らせ・補助金"), ("大阪市", "大阪市", "shi", "市のお知らせ・指導")]
+GROUPS = [("全国", "国のうごき", "kuni", "厚労省や国の会議"), ("大阪府", "大阪府のうごき", "fu", "府のお知らせや補助金"), ("大阪市", "大阪市のうごき", "shi", "市のお知らせや指導")]
 
 
 def build_index(site, data, today):
@@ -182,17 +191,17 @@ def build_index(site, data, today):
     for region, title, cls, note in GROUPS:
         rows = "".join(entry_html(it, today, "") for it in items if (it.get("region") or "全国") == region)
         if rows:
-            groups += f'<section class="group {cls}"><h2 class="ghead">{e(title)} <small>{e(note)}</small></h2><ul class="rows">{rows}</ul></section>'
+            groups += f'<section class="group {cls}"><h2 class="ghead"><span class="dot"></span>{e(title)} <small>{e(note)}</small></h2><ul class="rows">{rows}</ul></section>'
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
     listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")}</script>' for x in (ld, listld))
-    title = f"{site['name']}｜大阪の介護・障がい福祉の最新情報を毎朝まとめ"
+    title = f"{site['name']}｜大阪の介護・障がい福祉のニュースを毎朝まとめ"
     out = head(site, title, site["description"], "", "", extra=extra)
     out += masthead(site, data, "", "home")
     out += f"""<main id="main" class="col">
-<section class="morning" aria-label="けさの確認"><b>けさの確認</b>{e(m.get('summary'))}<div class="meta">新着・更新 {e(m.get('newCount', 0))}件</div><details><summary>確認した情報源を見る</summary><ul>{checked}</ul></details></section>
+<section class="morning" aria-label="けさのチェック"><img src="assets/takoyan.svg" alt="たこやん"><div class="bubble"><b>けさのチェック</b><p>{e(m.get('summary'))}</p><div class="meta">新しいお知らせ・更新 {e(m.get('newCount', 0))}件</div><details><summary>チェックしたところ</summary><ul>{checked}</ul></details></div></section>
 <div class="board">
-  <section class="group pick"><h2 class="ghead">3分でわかる要点</h2><ul class="rows">{picks}</ul></section>
+  <section class="pick"><h2 class="ghead"><span class="dot"></span>まずはこれだけ！</h2><ul class="rows">{picks}</ul></section>
   {groups}
 </div>
 {side_html(data, '')}
@@ -209,7 +218,7 @@ def build_category(site, data, today, key):
     out += masthead(site, data, "../", key)
     rows = "".join(entry_html(it, today, "../") for it in items) or "<li>まだ記事はありません。</li>"
     out += f"""<main id="main" class="col">
-<div class="board"><section class="group"><h1 class="ghead">{e(name)} <small>{len(items)}本</small></h1><ul class="rows">{rows}</ul></section></div>
+<div class="board"><section class="group"><h1 class="ghead"><span class="dot"></span>{e(name)} <small>{len(items)}本</small></h1><ul class="rows">{rows}</ul></section></div>
 {side_html(data, '../')}
 </main>
 """
@@ -257,15 +266,15 @@ def build_article(site, data, today, it):
     upd = f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
     out += f"""<main id="main" class="col">
 <article class="article">
-  <div class="crumbs"><a href="../index.html">トップ</a> ＞ 記事</div>
+  <div class="crumbs"><a href="../index.html">トップ</a> ＞ ニュース</div>
   {tags_html(it, today)}
   <h1>{e(it['title'])}</h1>
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(it.get('addedAt'))}{upd}</div>
   <p class="summary">{e(it['summary'])}</p>
-  <div class="todo"><b>事業所がすること</b>{e(it.get('todo'))}</div>
-  <p class="dates">特に関係がある人：{e(roles or 'すべての人')}</p>
-  <section class="sources"><h2>出典</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市などの資料、「報道」は新聞などの記事、「解説」は事業者や専門家による解説です。金額や期限は必ず公式資料で確かめてください。</p></section>
-  <section class="related"><h2>関連する記事</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
+  <div class="todo"><img src="../assets/takoyan.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(it.get('todo'))}</div></div>
+  <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
+  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
+  <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
 {side_html(data, '../')}
 </main>
@@ -275,28 +284,27 @@ def build_article(site, data, today, it):
 
 
 def build_about(site, data):
-    out = head(site, f"編集方針｜{site['name']}", "なにわ介護ニュースの編集方針と、情報の集め方・確かめ方。", "about.html", "")
+    out = head(site, f"このサイトについて｜{site['name']}", "なにわ介護ニュースってどんなサイト？情報の集め方と、書き方のルール。", "about.html", "")
     out += masthead(site, data, "", "about")
     out += """<main id="main" class="col"><div class="page">
-<h1>編集方針</h1>
-<p>なにわ介護ニュースは、大阪の介護・障がい福祉の事業所で働く人のための、毎朝更新のまとめサイトです。忙しい朝でも、ここを見れば今日知っておきたいことが3分でわかる、を目指しています。</p>
-<h2>毎朝確かめていること</h2>
-<p>厚生労働省（介護給付費分科会・介護保険部会・障害福祉サービス等報酬改定検討チーム・介護保険最新情報）、大阪府と大阪市の事業者向けのお知らせ、介護サービス情報公表センター（大阪）、新聞と専門メディアの記事を確認しています。新しい発表が無い日も、確認したことを「けさの確認」に残します。</p>
-<h2>書き方の決まり</h2>
+<h1>なにわ介護ニュースって？</h1>
+<p>大阪で介護や障がい福祉の仕事をしているみんなのための、毎朝のニュースまとめです。むずかしいお知らせを、短く、わかりやすく。朝の3分でチェックできることを目指しています。案内役は、たこ焼きの「たこやん」です。</p>
+<h2>毎朝チェックしているところ</h2>
+<p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護サービス情報公表センター（大阪）、それから新聞や専門サイトの記事です。新しいお知らせがない日も「けさのチェック」に書いています。</p>
+<h2>書くときのルール</h2>
 <ul>
-<li>すべての記事に出典を付け、「公式」「報道」「解説」を区別します。公式資料をできるだけ先に載せます。</li>
-<li>「議論中」のことを、決まったことのようには書きません。</li>
-<li>金額や期限は、出典にある数字だけを書きます。</li>
-<li>処分を受けた事業者の名前や個人の名前は載せません。</li>
-<li>「事業所がすること」は、確かめること・準備することの目安です。法令上の判断や個別の相談の代わりにはなりません。</li>
+<li>どの記事にも「もとの情報」をつけて、「公式」「報道」「解説」を分けています。</li>
+<li>まだ話し合い中のことを、決まったことのようには書きません。</li>
+<li>お金や締め切りは、もとの情報にある数字だけを書きます。</li>
+<li>処分を受けた事業所の名前や、個人の名前はのせません。</li>
+<li>「やっとこ」メモは、たしかめておくと安心なことの目安です。法律の判断や個別の相談のかわりにはなりません。</li>
 </ul>
-<h2>続報と訂正</h2>
-<p>続報があったときは、元の記事を直して「続報を反映」と書きます。誤りに気づいたときは、すぐに直して記事の中に訂正したことを書きます。</p>
+<h2>続報とまちがい</h2>
+<p>続きのニュースが出たら、元の記事を書き直して「続報を反映」とのせます。まちがいに気づいたら、すぐ直して、直したことを記事に書きます。</p>
 </div></main>
 """
     out += footer(data, "")
     write("about.html", out)
-
 
 def build_404(site, data):
     out = head(site, f"ページが見つかりません｜{site['name']}", "お探しのページは見つかりませんでした。", "404.html", "/naniwa-kaigo-news/")
