@@ -1,0 +1,506 @@
+{
+ "issue": "2026年12月号",
+ "updatedAt": "2026-12-03T22:30:00+09:00",
+ "morning": {
+  "date": "2026-12-03",
+  "time": "22:30",
+  "summary": "GitHubでの公開に向けて作り直しました。国・大阪府・大阪市の発表を確認し、12本の記事にまとめています。毎朝7時ごろに確認して更新します。",
+  "newCount": 12,
+  "checked": [
+   "厚生労働省 介護給付費分科会・介護保険部会",
+   "厚生労働省 障害福祉サービス等報酬改定検討チーム",
+   "大阪府 指定居宅サービス事業者のページ",
+   "大阪府 障がい福祉サービス事業者へのお知らせ",
+   "大阪市 福祉局のお知らせ（介護保険・障がい福祉）",
+   "介護サービス情報公表センター（大阪）"
+  ]
+ },
+ "points": [
+  {
+   "big": "＋2.03%",
+   "title": "処遇改善加算が6月の臨時改定で拡充",
+   "text": "月1万円を基本に、最大月1.9万円の賃上げをめざす方針です。",
+   "link": "n-shogu"
+  },
+  {
+   "big": "2027年4月",
+   "title": "介護と障がい福祉の報酬改定へ、議論が大詰め",
+   "text": "同一建物の減算の見直しなど、訪問系に関わる論点が出ています。",
+   "link": "n-kaitei"
+  },
+  {
+   "big": "2027年1月",
+   "title": "ケアプランデータ連携が介護WEBサービスへ",
+   "text": "使う事業所は、介護WEBサービスの利用登録が必要になります。",
+   "link": "n-careplan"
+  }
+ ],
+ "items": [
+  {
+   "id": "n-kaitei",
+   "date": "2026-11-20",
+   "when": "11月20日",
+   "whenNote": "国の分科会 第276回",
+   "addedAt": "2026-12-03",
+   "region": "全国",
+   "topics": [
+    "money"
+   ],
+   "roles": [
+    "keiei",
+    "sase"
+   ],
+   "status": "議論中",
+   "title": "2027年度の介護報酬改定、訪問介護の論点がそろってきました",
+   "summary": "国の介護給付費分科会で在宅サービスの話し合いが続いています。集合住宅への訪問の「同一建物減算」を移動の手間に合わせた区分に変える案、ほとんど使われていない特定事業所加算の整理、サービス提供責任者の負担を軽くすることなどが論点です。単位数や要件はまだ決まっていません。",
+   "todo": "集合住宅への訪問が多い事業所は、今の減算の対象件数を数えておくと、案が出たときに影響をすぐ見積もれます。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "第259回 介護給付費分科会（厚生労働省）",
+     "url": "https://www.mhlw.go.jp/stf/newpage_75206.html"
+    },
+    {
+     "kind": "解説",
+     "label": "分科会の議題と資料のまとめ",
+     "url": "https://erabulab.com/reiwa9-kaigo-houshu-kaitei/"
+    },
+    {
+     "kind": "解説",
+     "label": "訪問介護の改定の方向性",
+     "url": "https://care-consul.jp/home-visit-care-revision-direction/"
+    }
+   ]
+  },
+  {
+   "id": "n-shogu",
+   "date": "2026-06-01",
+   "when": "6月施行",
+   "whenNote": "臨時の報酬改定",
+   "addedAt": "2026-12-03",
+   "region": "全国",
+   "topics": [
+    "money"
+   ],
+   "roles": [
+    "keiei",
+    "genba"
+   ],
+   "status": "",
+   "title": "処遇改善加算の臨時改定は＋2.03%。賃上げは月1万円が基本",
+   "summary": "2026年6月に、介護職員等処遇改善加算だけを対象にした臨時の報酬改定がありました（うち処遇改善分＋1.95%）。介護従事者全体で月1万円を基本に、生産性向上や協働化に取り組む事業所では上乗せし、最大月1.9万円をめざす方針です。2025年12月から2026年5月分は、補正予算の補助金で手当てされました。上乗せの額は資料によって書き方が違います。",
+   "todo": "算定している加算の区分と要件を、厚生労働省の通知で確かめ直しましょう。職員への説明では、手当の名前と金額の根拠をそろえておくと安心です。",
+   "sources": [
+    {
+     "kind": "報道",
+     "label": "Gem Med（厚労相の説明）",
+     "url": "https://gemmed.ghc-j.com/?p=72017"
+    },
+    {
+     "kind": "解説",
+     "label": "全国保険医団体連合会 改定特集",
+     "url": "https://hodanren.doc-net.or.jp/medical/nursing/nursing-2026/"
+    },
+    {
+     "kind": "解説",
+     "label": "臨時改定のわかりやすい解説",
+     "url": "https://ads.kaipoke.biz/column/operation/law-amendment-2026.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2wari",
+   "date": "2026-11-26",
+   "when": "11月26日",
+   "whenNote": "国の介護保険部会",
+   "addedAt": "2026-12-03",
+   "region": "全国",
+   "topics": [
+    "money"
+   ],
+   "roles": [
+    "keiei",
+    "sase"
+   ],
+   "status": "議論中",
+   "title": "利用料「2割」の人を増やすか、結論はまだ出ていません",
+   "summary": "2割負担の所得の基準を下げる案（年収280万円以上を、260万〜230万円以上に下げる4つの案）が示されましたが、2025年末に決定は見送られました。2027年度からの第10期介護保険事業計画の前までに結論を出すとされ、11月26日の部会でも判断の基準の議論が続いています。",
+   "todo": "決まるまでは、利用者さんやご家族に「変わる」と言い切らないようにしましょう。結論が出たら、このページでお知らせします。",
+   "sources": [
+    {
+     "kind": "報道",
+     "label": "東京新聞（拡大は見送り）",
+     "url": "https://www.tokyo-np.co.jp/article/458561"
+    },
+    {
+     "kind": "報道",
+     "label": "福祉新聞（4つの案）",
+     "url": "https://fukushishimbun.com/series05/43619"
+    },
+    {
+     "kind": "報道",
+     "label": "Gem Med（議論は賛否両論）",
+     "url": "https://gemmed.ghc-j.com/?p=78087"
+    }
+   ]
+  },
+  {
+   "id": "n-shogai",
+   "date": "2026-09-24",
+   "when": "9月24日",
+   "whenNote": "国の検討チーム",
+   "addedAt": "2026-12-03",
+   "region": "全国",
+   "topics": [
+    "shogai",
+    "money"
+   ],
+   "roles": [
+    "keiei",
+    "sase"
+   ],
+   "status": "議論中",
+   "title": "障がい福祉の報酬改定、訪問系サービスに8つの論点",
+   "summary": "居宅介護・重度訪問介護・同行援護・行動援護などについて論点が示されました。居宅介護の同一建物等減算の要件の見直し、重度訪問介護への同一建物等減算の新設、居宅介護の家事援助の適正な利用、公共交通が少ない地域での車の移動の評価、同行援護の従業者要件の経過措置の扱いなどです。具体的な案と適用日はまだ示されていません。",
+   "todo": "同行援護の従業者の研修の修了状況を一覧にしておくと、経過措置の扱いが決まったときに慌てずにすみます。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "令和9年度障害福祉報酬改定に関する主な意見（厚生労働省）",
+     "url": "https://www.mhlw.go.jp/content/12201000/001750510.pdf"
+    },
+    {
+     "kind": "解説",
+     "label": "訪問系サービスの主な論点",
+     "url": "https://info-wpp-sh.biz/housyuukaitei9-houmonn/"
+    },
+    {
+     "kind": "解説",
+     "label": "審議状況とスケジュール",
+     "url": "https://jitsumu-guide.com/shogai-fukushi-hoshu-2027-revision-status/"
+    }
+   ]
+  },
+  {
+   "id": "n-careplan",
+   "date": "2026-11-26",
+   "when": "2027年1月",
+   "whenNote": "移行の予定",
+   "addedAt": "2026-12-03",
+   "region": "全国",
+   "topics": [
+    "system"
+   ],
+   "roles": [
+    "keiei",
+    "sase"
+   ],
+   "status": "",
+   "title": "ケアプランデータ連携システムが「介護WEBサービス」へ移ります",
+   "summary": "居宅介護支援事業所とサービス事業所でケアプランをやり取りする仕組みが、介護保険資格確認等WEBサービス（介護WEBサービス）の機能に移る予定です。開始日を2027年1月13日とする記事もあります。",
+   "todo": "今の連携システムを使っている、またはこれから使いたい事業所は、介護WEBサービスの利用登録の手順を確かめておきましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "介護保険最新情報 Vol.1529（京都市の掲載）",
+     "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000352/352859/Vol1529.pdf"
+    },
+    {
+     "kind": "報道",
+     "label": "ケアマネタイムス（1月13日開始）",
+     "url": "https://i.care-mane.com/news/entry/2026/11/26/140000"
+    }
+   ]
+  },
+  {
+   "id": "n-kiban",
+   "date": "2026-04-01",
+   "when": "2026年4月〜",
+   "whenNote": "市町村ごとに順に",
+   "addedAt": "2026-12-03",
+   "region": "全国",
+   "topics": [
+    "system"
+   ],
+   "roles": [
+    "keiei",
+    "sase"
+   ],
+   "status": "",
+   "title": "介護情報基盤、準備のできた市町村から始まっています",
+   "summary": "要介護認定の情報やケアプランなどを、本人・市町村・事業所・医療機関で共有する仕組みです。全国での運用は2028年4月ごろが目安とされています。",
+   "todo": "事業所のある市町村がいつ始めるかを、市町村の案内で確かめましょう。",
+   "sources": [
+    {
+     "kind": "解説",
+     "label": "導入スケジュールと連携システムの統合",
+     "url": "https://www.iryoken.co.jp/contents/new/detail---id-3393.html"
+    },
+    {
+     "kind": "解説",
+     "label": "統合の影響と対応",
+     "url": "https://www.fc-soft.jp/media/useful_info/a110"
+    }
+   ]
+  },
+  {
+   "id": "n-tech",
+   "date": "2026-07-13",
+   "when": "7月13日",
+   "whenNote": "エントリー終了",
+   "addedAt": "2026-12-03",
+   "region": "大阪府",
+   "topics": [
+    "osaka",
+    "money"
+   ],
+   "roles": [
+    "keiei"
+   ],
+   "status": "",
+   "title": "大阪府の介護テクノロジー補助金（補助率4/5・上限1,000万円）",
+   "summary": "見守り機器やインカムなどの導入費を補助する制度です。令和8年度の事前エントリーは7月13日で締め切られ、予算を超えたため抽選になると案内されています。大阪府のセミナーの受講が条件です。",
+   "todo": "次の年度に申し込むなら、要綱とQ&Aを先に読み、見積書を早めに用意しておきましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "補助金交付要綱（大阪府）",
+     "url": "https://www.pref.osaka.lg.jp/documents/106656/20260810youkou.pdf"
+    },
+    {
+     "kind": "公式",
+     "label": "Q&A 令和8年7月3日版（大阪府）",
+     "url": "https://www.pref.osaka.lg.jp/documents/106656/20260703qa.pdf"
+    },
+    {
+     "kind": "解説",
+     "label": "補助率・締切・流れ",
+     "url": "https://lifeshift-inc.com/kaigo-hojokin-osaka/"
+    }
+   ]
+  },
+  {
+   "id": "n-sorryo",
+   "date": "2026-08-01",
+   "when": "8月1日指定分〜",
+   "whenNote": "大阪市",
+   "addedAt": "2026-12-03",
+   "region": "大阪市",
+   "topics": [
+    "osaka",
+    "shogai"
+   ],
+   "roles": [
+    "keiei"
+   ],
+   "status": "",
+   "title": "大阪市が障がい福祉サービスの「総量規制」を実施中",
+   "summary": "大阪市は、一部の障がい福祉サービスの新規の指定などを制限しています（新規指定分は令和8年8月1日指定から令和9年7月1日指定まで）。",
+   "todo": "大阪市で新しく事業所を始める予定があれば、対象のサービスかどうかを先に確かめましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "総量規制の実施について（大阪市）",
+     "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
+    }
+   ]
+  },
+  {
+   "id": "n-idou",
+   "date": "2026-04-01",
+   "when": "4月1日施行",
+   "whenNote": "大阪市",
+   "addedAt": "2026-12-03",
+   "region": "大阪市",
+   "topics": [
+    "osaka",
+    "shogai"
+   ],
+   "roles": [
+    "keiei",
+    "sase",
+    "genba"
+   ],
+   "status": "",
+   "title": "大阪市の移動支援、新しい要綱のポイント",
+   "summary": "大阪市移動支援事業実施要綱が改正され、令和8年4月1日から施行されています。対象外の外出（通勤・営業活動などの経済活動、通年かつ長期の外出、社会通念上適当でない外出）は第4条、支給量の基本（障がい者は月51時間以内、障がい児は学年により月24時間・12時間以内）は第5条です。実績記録票は電子データにして、行政オンラインシステムで出します。",
+   "todo": "実績記録票の入力シートは「ver.1.3」が市のページに出ています。古いシートを使っていないか確かめましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "大阪市移動支援事業実施要綱（PDF）",
+     "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
+    },
+    {
+     "kind": "公式",
+     "label": "移動支援事業の概要（大阪市）",
+     "url": "https://www.city.osaka.lg.jp/fukushi/page/0000049340.html"
+    },
+    {
+     "kind": "公式",
+     "label": "移動支援費の請求関係書類（大阪市）",
+     "url": "https://www.city.osaka.lg.jp/fukushi/page/0000459998.html"
+    }
+   ]
+  },
+  {
+   "id": "n-shobun",
+   "date": "2026-10-30",
+   "when": "10月30日",
+   "whenNote": "大阪市の発表",
+   "addedAt": "2026-12-03",
+   "region": "大阪市",
+   "topics": [
+    "osaka"
+   ],
+   "roles": [
+    "keiei",
+    "sase"
+   ],
+   "status": "",
+   "title": "大阪市が事業者の処分と給付費の返還請求を発表",
+   "summary": "障がい福祉サービス・障がい児通所支援・介護保険の事業者に対する処分（指定の取消しや一部の効力停止）と、給付費の返還請求が発表されました（効力は11月1日から）。同じ日に一部訂正も出ています。",
+   "todo": "発表資料の「処分の理由」は、運営指導で何が問われるかを知る手がかりです。自分の事業所の記録と見比べてみましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "報道発表資料（大阪市）",
+     "url": "https://www.city.osaka.lg.jp/hodoshiryo/fukushi/0000688851.html"
+    },
+    {
+     "kind": "公式",
+     "label": "一部訂正（大阪市）",
+     "url": "https://www.city.osaka.lg.jp/hodoshiryo/fukushi/0000690606.html"
+    }
+   ]
+  },
+  {
+   "id": "n-kohyo",
+   "date": "2026-11-20",
+   "when": "11月20日",
+   "whenNote": "掲載",
+   "addedAt": "2026-12-03",
+   "region": "大阪府",
+   "topics": [
+    "osaka",
+    "system"
+   ],
+   "roles": [
+    "keiei"
+   ],
+   "status": "",
+   "title": "介護サービス情報公表システムがメンテナンスで止まります",
+   "summary": "介護サービス情報公表センター（大阪）が、メンテナンスに伴う利用停止を案内しています。作業中は、ログインして事業所の情報を登録・修正できません。",
+   "todo": "報告の時期が近い事業所は、停止の日程を確かめて、前後にずらして作業しましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "介護サービス情報公表センター（大阪）",
+     "url": "https://www.osakafusyakyo.or.jp/hyouka/hyoukaC/kohyo/menu.htm"
+    }
+   ]
+  },
+  {
+   "id": "n-kasuhara",
+   "date": "2026-06-12",
+   "when": "6月12日",
+   "whenNote": "資料の時点",
+   "addedAt": "2026-12-03",
+   "region": "大阪府",
+   "topics": [
+    "osaka"
+   ],
+   "roles": [
+    "keiei",
+    "genba"
+   ],
+   "status": "",
+   "title": "大阪府の集団指導資料に「カスタマーハラスメントの防止」",
+   "summary": "大阪府の令和8年度の指定居宅サービス事業者等集団指導の資料集に、カスタマーハラスメントの防止についての説明が入っています。",
+   "todo": "職員が一人で抱え込まないよう、相談の窓口と、記録の残し方を事業所で決めておきましょう。",
+   "sources": [
+    {
+     "kind": "公式",
+     "label": "令和8年度 集団指導資料集（大阪府）",
+     "url": "https://www.pref.osaka.lg.jp/o090100/jigyoshido/kaigo/kaigoshiryo.html"
+    }
+   ]
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2027-01-13",
+   "label": "2027年1月",
+   "text": "ケアプランデータ連携が介護WEBサービスへ移行（予定。1月13日とする記事あり）"
+  },
+  {
+   "date": "2027-03-31",
+   "label": "2027年3月まで",
+   "text": "2割負担の対象を広げるかの結論（第10期計画の前まで）"
+  },
+  {
+   "date": "2027-04-01",
+   "label": "2027年4月",
+   "text": "介護報酬・障がい福祉報酬の改定（予定）"
+  },
+  {
+   "date": "2027-07-01",
+   "label": "2027年7月",
+   "text": "大阪市の総量規制の対象期間が終わる（7月1日指定分まで）"
+  },
+  {
+   "date": "2028-04-01",
+   "label": "2028年4月ごろ",
+   "text": "介護情報基盤が全国で運用（目安）"
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-03",
+   "text": "創刊（記事12本）"
+  }
+ ],
+ "site": {
+  "name": "なにわ介護ニュース",
+  "baseUrl": "https://fumiya-beep.github.io/naniwa-kaigo-news/",
+  "description": "大阪の介護・障がい福祉の事業所のための、毎朝更新のニュースまとめ。報酬改定・処遇改善・制度の変更・大阪府と大阪市のお知らせを、出典と「事業所がすること」つきで。"
+ },
+ "featured": "n-kaitei",
+ "officialLinks": [
+  {
+   "label": "社会保障審議会（介護給付費分科会）",
+   "note": "厚生労働省｜介護報酬改定の議論",
+   "url": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126698.html"
+  },
+  {
+   "label": "介護・高齢者福祉",
+   "note": "厚生労働省｜介護保険最新情報など",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/index.html"
+  },
+  {
+   "label": "指定居宅サービス事業者のページ",
+   "note": "大阪府｜介護事業者向けのお知らせ",
+   "url": "https://www.pref.osaka.lg.jp/o090100/jigyoshido/kaigo/index.html"
+  },
+  {
+   "label": "障がい福祉サービス事業者へのお知らせ",
+   "note": "大阪府｜障がい福祉の新着",
+   "url": "https://www.pref.osaka.lg.jp/o090080/jigyoshido/jiritu_top/syaosirase.html"
+  },
+  {
+   "label": "お知らせ（介護保険）",
+   "note": "大阪市 福祉局",
+   "url": "https://www.city.osaka.lg.jp/fukushi/category/3042-1-0-0-0-0-0-0-0-0.html"
+  },
+  {
+   "label": "事業者の皆様へ（障がい福祉サービス等）",
+   "note": "大阪市",
+   "url": "https://www.city.osaka.lg.jp/sangyo/category/3981-1-2-0-0-0-0-0-0-0.html"
+  },
+  {
+   "label": "介護サービス情報公表センター（大阪）",
+   "note": "情報公表の報告・お知らせ",
+   "url": "https://www.osakafusyakyo.or.jp/hyouka/hyoukaC/kohyo/menu.htm"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fumiya-beep.github.io/naniwa-kaigo-news/sitemap.xml
