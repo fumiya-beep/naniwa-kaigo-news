@@ -30,6 +30,10 @@ def status_label(v):
     return STATUS_LABEL.get(v, v)
 
 
+CURRENT = ' aria-current="page"'
+LT_ESC = "\\u003c"  # JSON-LD の中の「<」を安全な形にする（古いPythonでも動く書き方）
+
+
 def e(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -92,7 +96,7 @@ def masthead(site, data, root, current=""):
     up = datetime.fromisoformat(data["updatedAt"]).astimezone(JST)
     tabs = [("home", "index.html", "TOP")] + [(k, f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("about", "about.html", "このサイトについて")]
     tab_html = "".join(
-        f'<li><a href="{root}{href}"{" aria-current=\"page\"" if current == key else ""}>{e(label)}</a></li>'
+        f'<li><a href="{root}{href}"{CURRENT if current == key else ""}>{e(label)}</a></li>'
         for key, href, label in tabs
     )
     return f"""<header class="bar">
@@ -197,7 +201,7 @@ def build_index(site, data, today):
             groups += f'<section class="group {cls}"><h2 class="banner"><img src="assets/banner-{cls}.svg" alt="{e(title)}（{e(note)}）" width="720" height="150"></h2><ul class="rows">{rows}</ul></section>'
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
     listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
-    extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")}</script>' for x in (ld, listld))
+    extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, listld))
     title = f"{site['name']}｜大阪の介護・障がい福祉のニュースを毎朝まとめ"
     out = head(site, title, site["description"], "", "", extra=extra)
     out += masthead(site, data, "", "home")
@@ -291,7 +295,7 @@ def build_article(site, data, today, it):
         ],
     }
     extra = "\n".join(
-        f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")}</script>' for x in (ld, crumbs)
+        f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs)
     )
     desc = it["summary"][:110]
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
@@ -350,7 +354,7 @@ def build_guide(site, data, g):
     others = "".join(f'<li><a href="{e(x["id"])}.html">{e(x["title"])}</a></li>' for x in data.get("guides", []) if x["id"] != g["id"])
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["summary"], "inLanguage": "ja",
           "dateModified": g.get("asOf"), "image": site["baseUrl"] + "assets/illust/" + g["illust"], "mainEntityOfPage": site["baseUrl"] + path}
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>'
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", LT_ESC)}</script>'
     out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra)
     out += masthead(site, data, "../")
     out += f"""<main id="main" class="col">
