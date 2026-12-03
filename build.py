@@ -487,7 +487,7 @@ def build_calendars(site, data):
                     entries = ''.join('<li>' + event(item, True) + '</li>' for item in days.get(day, []))
                     cells.append('<td class="{}"><div class="day"><b>{}</b><ul>{}</ul><div class="writing"></div></div></td>'.format(cls, day, entries))
                 else:
-                    cells.append('<td class="empty"></td>')
+                    cells.append('<td class="cal-empty"></td>')
             rows.append('<tr>' + ''.join(cells) + '</tr>')
         month_label = '{}年{}月'.format(month.year, month.month)
         key = month.strftime('%Y-%m')
