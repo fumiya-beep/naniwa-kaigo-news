@@ -133,7 +133,10 @@ def entry_html(it, today, root):
         meta.append(f'<span class="badge wait">{e(status_label(it["status"]))}</span>')
     if it.get("updatedNote"):
         meta.append(f"<span>{e(it['updatedNote'])}</span>")
-    return f'<li data-topic="{e(" ".join(it.get("topics", [])))}"><a href="{root}articles/{e(it["id"])}.html"><span class="t">{e(it["title"])}</span><span class="m">{"".join(meta)}</span></a></li>'
+    region = it.get("region") or "全国"
+    tone = {"全国": "kuni", "大阪府": "fu", "大阪市": "shi"}.get(region, "kuni")
+    thumb = f'<span class="thumb {tone}"><span>{e(it.get("thumb") or region)}</span></span>'
+    return f'<li data-topic="{e(" ".join(it.get("topics", [])))}"><a href="{root}articles/{e(it["id"])}.html">{thumb}<span class="tx"><span class="t">{e(it["title"])}</span><span class="m">{"".join(meta)}</span></span></a></li>'
 
 def side_html(data, root):
     cal = ""
@@ -192,7 +195,7 @@ def build_index(site, data, today):
     for region, title, cls, note in GROUPS:
         rows = "".join(entry_html(it, today, "") for it in items if (it.get("region") or "全国") == region)
         if rows:
-            groups += f'<section class="group {cls}"><h2 class="ghead"><span class="dot"></span>{e(title)} <small>{e(note)}</small></h2><ul class="rows">{rows}</ul></section>'
+            groups += f'<section class="group {cls}"><h2 class="banner"><img src="assets/banner-{cls}.svg" alt="{e(title)}（{e(note)}）" width="720" height="150"></h2><ul class="rows">{rows}</ul></section>'
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
     listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")}</script>' for x in (ld, listld))
