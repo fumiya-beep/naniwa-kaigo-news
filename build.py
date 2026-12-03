@@ -56,6 +56,7 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="google-site-verification" content="KiatluC9iNdIlqXndGLC_lGEt7YrBWl9hEz9TYMyJ2A" />
 <link rel="canonical" href="{e(url)}">
 <meta property="og:site_name" content="{e(site['name'])}">
 <meta property="og:title" content="{e(title)}">
