@@ -432,6 +432,75 @@ def build_404(site, data):
     write("404.html", out)
 
 
+def calendar_months(data):
+    start = datetime.fromisoformat(data['updatedAt']).astimezone(JST)
+    return [date(start.year + (start.month - 1 + i) // 12,
+                 (start.month - 1 + i) % 12 + 1, 1) for i in range(6)]
+
+
+def calendar_link(item, data):
+    guide_ids = {g['id'] for g in data.get('guides', [])}
+    folder = 'guides' if item.get('link') in guide_ids else 'articles'
+    return '../' + folder + '/' + item['link'] + '.html' if item.get('link') else ''
+
+
+def build_calendars(site, data):
+    months = calendar_months(data)
+    links = ''.join('<li><b>{0}年{1}月</b>　<a href="{2}.html">見る</a>　<a href="{2}.pdf">PDF</a></li>'.format(m.year, m.month, m.strftime('%Y-%m')) for m in months)
+    out = head(site, '毎月のカレンダー｜' + site['name'], '印刷して使える毎月の予定', 'calendar/index.html', '../')
+    out += masthead(site, data, '../')
+    out += '<main id="main" class="col"><div class="page"><h1>毎月のカレンダー（印刷できます）</h1><p>月を選んでご覧ください。PDFはA4横で印刷できます。</p><ul>' + links + '</ul></div></main>'
+    write('calendar/index.html', out + footer(data, '../'))
+    expressions = ['normal', 'smile', 'cheer', 'idea', 'think', 'point']
+    updated = datetime.fromisoformat(data['updatedAt']).astimezone(JST)
+    for index, month in enumerate(months):
+        days = {}
+        monthly = []
+        for item in data.get('calendar', []):
+            label = item['label']
+            match = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', label)
+            if match:
+                year, mon, day = map(int, match.groups())
+                if (year, mon) == (month.year, month.month):
+                    days.setdefault(day, []).append(item)
+            else:
+                match = re.search(r'(\d{4})年(\d{1,2})月', label)
+                fiscal = re.search(r'(\d{4})年度', label)
+                if (match and (int(match[1]), int(match[2])) == (month.year, month.month)) or (fiscal and (int(fiscal[1]), 4) == (month.year, month.month)):
+                    monthly.append(item)
+        for item in data.get('calendarMonthly', []):
+            if 1 <= item['day'] <= calendar.monthrange(month.year, month.month)[1]:
+                days.setdefault(item['day'], []).append(item)
+        def event(item, short=False):
+            text = item['text']
+            label = text[:15] + '…' if short and len(text) > 15 else text
+            content = '<span class="event-tag">予定</span>' + e(label)
+            url = calendar_link(item, data)
+            return '<a href="{}" title="{}">{}</a>'.format(e(url), e(text), content) if url else '<span>' + content + '</span>'
+        weeks = calendar.Calendar(firstweekday=6).monthdayscalendar(month.year, month.month)
+        rows = []
+        for week in weeks:
+            cells = []
+            for weekday, day in enumerate(week):
+                cls = 'sun' if weekday == 0 else 'sat' if weekday == 6 else ''
+                if day:
+                    entries = ''.join('<li>' + event(item, True) + '</li>' for item in days.get(day, []))
+                    cells.append('<td class="{}"><div class="day"><b>{}</b><ul>{}</ul><div class="writing"></div></div></td>'.format(cls, day, entries))
+                else:
+                    cells.append('<td class="empty"></td>')
+            rows.append('<tr>' + ''.join(cells) + '</tr>')
+        month_label = '{}年{}月'.format(month.year, month.month)
+        key = month.strftime('%Y-%m')
+        out = head(site, month_label + 'のカレンダー｜' + site['name'], '印刷して書き込める予定表', 'calendar/' + key + '.html', '../', extra='<link rel="stylesheet" href="../assets/calendar.css">')
+        out += '<div class="calendar-actions"><a href="index.html">月の一覧へ</a><button type="button" onclick="window.print()">印刷する</button><a href="' + key + '.pdf" download>PDFをダウンロード</a></div>'
+        out += '<main id="main" class="calendar-sheet"><header class="calendar-heading"><div class="month-title"><img src="../assets/chara/' + expressions[index] + '.svg" alt=""><h1>' + month_label + '</h1></div><div class="calendar-brand"><strong>なにわ介護ニュース</strong><br>' + e(site['baseUrl']) + '</div></header>'
+        out += '<table class="month-grid"><thead><tr>' + ''.join('<th class="{}">{}</th>'.format('sun' if i == 0 else 'sat' if i == 6 else '', x) for i, x in enumerate('日月火水木金土')) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>'
+        entries = ''.join('<li>' + event(item) + '</li>' for item in monthly) or '<li>日付が決まっていない予定はありません。</li>'
+        out += '<div class="calendar-bottom"><section><h2>今月のこと</h2><ul>' + entries + '</ul></section><section><h2>メモ</h2><div class="memo-lines"></div></section></div>'
+        out += '<p class="as-of">予定は {}年{}月{}日 時点の公式資料による。最新は記事と公式資料で確かめてください。</p></main></body></html>'.format(updated.year, updated.month, updated.day)
+        write('calendar/' + key + '.html', out)
+
+
 def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
