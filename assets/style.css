@@ -201,3 +201,5 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
   .guides .gt { font-size: .95rem; padding: 0; }
   .guides .gc { font-size: .78rem; padding: 0; }
 }
+.yougo-link { margin: 0; }
+.yougo-link a { display: inline-block; background: var(--grape-soft); color: var(--grape); font-weight: 700; border-radius: 999px; padding: .3rem .9rem; text-decoration: none; font-size: .9rem; }

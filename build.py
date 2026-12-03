@@ -310,6 +310,7 @@ def build_article(site, data, today, it):
   <div class="todo"><img src="../assets/takoyan.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
+  <p class="yougo-link"><a href="../guides/g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
 {side_html(data, '../')}
@@ -363,6 +364,7 @@ def build_guide(site, data, g):
   {sections_html(g)}
   <div class="todo"><img src="../assets/takoyan.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(g.get('todo'))}</div></div>
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>
+  {'' if g['id'] == 'g-yougo' else '<p class="yougo-link"><a href="g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>'}
   <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
 </article>
 {side_html(data, '../')}
