@@ -101,7 +101,7 @@ def masthead(site, data, root, current=""):
     <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護と障がい福祉、けさのまとめ</small></a></p>
     <span class="upd">{up.month}/{up.day} {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
-      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
+      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
     </details>
   </div>
 </header>
@@ -205,6 +205,7 @@ def build_index(site, data, today):
 <section class="morning" aria-label="けさのチェック"><img src="assets/takoyan.svg" alt="たこやん"><div class="bubble"><b>けさのチェック</b><p>{e(m.get('summary'))}</p><div class="meta">新しいお知らせ・更新 {e(m.get('newCount', 0))}件</div><details><summary>チェックしたところ</summary><ul>{checked}</ul></details></div></section>
 <div class="board">
   <section class="pick"><h2 class="ghead"><span class="dot"></span>まずはこれだけ！</h2><ul class="rows">{picks}</ul></section>
+{guides_html(data, "")}
   {groups}
 </div>
 {side_html(data, '')}
@@ -246,7 +247,7 @@ def sections_html(it):
         t = sec.get("table")
         if t:
             head = "".join(f'<th scope="col">{e(x)}</th>' for x in t["head"])
-            rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+            rows = "".join("<tr>" + "".join(f'<td data-label="{e(h)}">{e(c)}</td>' for h, c in zip(t["head"], r)) + "</tr>" for r in t["rows"])
             cap = f"<caption>{e(t['caption'])}</caption>" if t.get("caption") else ""
             wide = " wide" if len(t["head"]) >= 3 else ""
             out += f'<div class="tbl{wide}"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
@@ -300,6 +301,7 @@ def build_article(site, data, today, it):
 <article class="article">
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ ニュース</div>
   {tags_html(it, today)}
+  {topic_illust(it, "../")}
   <h1>{e(it['title'])}</h1>
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(it.get('addedAt'))}{upd}</div>
   {body_html(it)}
@@ -309,6 +311,59 @@ def build_article(site, data, today, it):
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
+</article>
+{side_html(data, '../')}
+</main>
+"""
+    out += footer(data, "../")
+    write(path, out)
+
+
+TOPIC_ILLUST = {"money": "topic-money.svg", "system": "topic-system.svg", "osaka": "topic-osaka.svg", "shogai": "topic-shogai.svg"}
+
+
+def topic_illust(it, root):
+    """記事のいちばん関係する分野の絵。障がい→大阪→お金→制度の順に選ぶ。"""
+    topics = it.get("topics", [])
+    for k in ("shogai", "osaka", "money", "system"):
+        if k in topics:
+            return f'<img class="eyecatch" src="{root}assets/illust/{TOPIC_ILLUST[k]}" alt="" width="480" height="270">'
+    return ""
+
+
+def guides_html(data, root):
+    cards = "".join(
+        f'<li><a href="{root}guides/{e(g["id"])}.html"><img src="{root}assets/illust/{e(g["illust"])}" alt="" width="480" height="270" loading="lazy"><span class="gt">{e(g["title"])}</span><span class="gc">{e(g["card"])}</span></a></li>'
+        for g in data.get("guides", [])
+    )
+    return f'<section class="guides" id="matome"><h2 class="ghead"><span class="dot"></span>保存版まとめ</h2><ul>{cards}</ul></section>' if cards else ""
+
+
+def build_guide(site, data, g):
+    path = f"guides/{g['id']}.html"
+    srcs = "".join(
+        f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><span class="k">{e(s.get("kind", "出典"))}</span>{e(s.get("label"))}</a></li>'
+        for s in g.get("sources", [])
+        if safe_url(s.get("url"))
+    )
+    others = "".join(f'<li><a href="{e(x["id"])}.html">{e(x["title"])}</a></li>' for x in data.get("guides", []) if x["id"] != g["id"])
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["summary"], "inLanguage": "ja",
+          "dateModified": g.get("asOf"), "image": site["baseUrl"] + "assets/illust/" + g["illust"], "mainEntityOfPage": site["baseUrl"] + path}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>'
+    out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra)
+    out += masthead(site, data, "../")
+    out += f"""<main id="main" class="col">
+<article class="article">
+  <div class="crumbs"><a href="../index.html">トップ</a> ＞ <a href="../index.html#matome">保存版まとめ</a></div>
+  <img class="eyecatch" src="../assets/illust/{e(g['illust'])}" alt="" width="480" height="270">
+  <h1>{e(g['title'])}</h1>
+  <div class="dates">{jp_date(date.fromisoformat(g['asOf']))}時点の情報</div>
+  {body_html(g)}
+  <p class="summary">{e(g['summary'])}</p>
+  {sections_html(g)}
+  <div class="todo"><img src="../assets/takoyan.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(g.get('todo'))}</div></div>
+  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>
+  <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
 </article>
 {side_html(data, '../')}
 </main>
@@ -343,7 +398,7 @@ def build_404(site, data):
 def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
-    urls = ["", "about.html"] + [f"category/{k}.html" for k in TOPICS] + [f"articles/{it['id']}.html" for it in items]
+    urls = ["", "about.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", [])] + [f"articles/{it['id']}.html" for it in items]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site['baseUrl']}sitemap.xml\n")
@@ -370,6 +425,10 @@ def check(data):
             assert safe_url(s.get("url")), f"{it['id']} の出典のURLが https ではありません"
         for t in it.get("topics", []):
             assert t in TOPICS, f"{it['id']} の分野 {t} が不明です"
+        pass
+    gids = [g["id"] for g in data.get("guides", [])]
+    assert len(gids) == len(set(gids)), "まとめのidが重複しています"
+    for it in data.get("items", []) + data.get("guides", []):
         assert len(it.get("three", [])) in (0, 3), f"{it['id']} のざっくり3行が3行ではありません"
         for sec in it.get("body", []):
             assert sec.get("h"), f"{it['id']} の本文に見出しのない節があります"
@@ -390,6 +449,8 @@ def main():
         build_category(site, data, today, k)
     for it in data["items"]:
         build_article(site, data, today, it)
+    for g in data.get("guides", []):
+        build_guide(site, data, g)
     build_about(site, data)
     build_404(site, data)
     build_feeds(site, data)
