@@ -249,3 +249,8 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 }
 
 @media (max-width: 599px) { .latest li:nth-child(n+6) { display: none; } }
+/* スマホのカード表示：2列目にも項目名を出す（札の上に小さく） */
+@media (max-width: 600px) {
+  .tbl.wide td:nth-child(2)::before { content: attr(data-label); display: block; font-size: .7rem; color: var(--ink-sub); font-weight: 700; margin-bottom: .1rem; }
+  .tbl.wide td:nth-child(2) { display: block; width: auto; background: none; color: var(--ink); font-size: inherit; font-weight: 700; padding: .1rem 0; border-radius: 0; }
+}
