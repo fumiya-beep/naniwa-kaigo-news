@@ -74,6 +74,7 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff6b4a">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="{root}assets/takoyan.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{e(site['name'])}" href="{root}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

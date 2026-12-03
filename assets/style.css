@@ -16,15 +16,8 @@
   --grape: #9b5de5;
   --grape-soft: #f1e8fd;
   --radius: 18px;
+  color-scheme: light;
   --maru: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1b1c27; --card: #262838; --ink: #f2f2f7; --ink-sub: #b3b5c8; --line: #383b52;
-    --coral: #ff8a6e; --coral-soft: #42291f; --sun: #ffd25e; --sun-soft: #3d3418; --mint: #43d1b8; --mint-soft: #173a35;
-    --sky: #7f9fff; --sky-soft: #1f2a4a; --grape: #b98af0; --grape-soft: #2f2545;
-    color-scheme: dark;
-  }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -104,10 +97,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .sub h2 { margin: 0 0 .45rem; font-size: 1.08rem; font-weight: 900; display: flex; align-items: center; gap: .45rem; }
 .sub h2::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); }
 .cal { list-style: none; margin: 0; padding: 0; }
-.cal li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: .6rem; padding-block: .55rem; border-bottom: 2px dotted var(--line); font-size: .92rem; }
+.cal li { display: grid; gap: .1rem; padding-block: .6rem; border-bottom: 2px dotted var(--line); font-size: .95rem; }
 .cal li:last-child { border-bottom: 0; }
-.cal .d { font-weight: 900; color: var(--coral); white-space: nowrap; font-size: .88rem; font-variant-numeric: tabular-nums; }
-.cal .left { display: inline-block; margin-top: .15rem; font-size: .72rem; color: #2b2d42; background: var(--sun-soft); padding: 0 .5rem; border-radius: 999px; font-weight: 700; }
+.cal .d { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 900; color: var(--coral); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.cal .left { font-size: .74rem; color: #2b2d42; background: var(--sun-soft); padding: 0 .55rem; border-radius: 999px; font-weight: 700; }
 .share { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; }
 .share a, .share button { display: flex; align-items: center; justify-content: center; min-height: 46px; font: inherit; font-weight: 700; font-size: .92rem; text-decoration: none; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .share .line { background: #06c755; color: #fff; border-color: #06c755; }
