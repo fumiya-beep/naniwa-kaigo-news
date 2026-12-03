@@ -141,7 +141,8 @@ def entry_html(it, today, root):
 def side_html(data, root):
     cal = ""
     for c in data.get("calendar", []):
-        cal += f'<li><span class="d">{e(c["label"])}<span class="left" data-left="{e(c["date"])}"></span></span><span>{e(c["text"])}</span></li>'
+        text = f'<a class="go" href="{root}articles/{e(c["link"])}.html">{e(c["text"])}</a>' if c.get("link") else f"<span>{e(c['text'])}</span>"
+        cal += f'<li><span class="d">{e(c["label"])}<span class="left" data-left="{e(c["date"])}"></span></span>{text}</li>'
     links = "".join(
         f'<li><a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])}</a><small>{e(l["note"])}</small></li>'
         for l in data.get("officialLinks", [])
@@ -331,6 +332,8 @@ def check(data):
     assert len(ids) == len(set(ids)), "記事のidが重複しています"
     for p in data.get("points", []):
         assert p["link"] in ids, f"要点のリンク先 {p['link']} がありません"
+    for c in data.get("calendar", []):
+        assert not c.get("link") or c["link"] in ids, f"予定のリンク先 {c.get('link')} がありません"
     for it in data["items"]:
         for s in it.get("sources", []):
             assert safe_url(s.get("url")), f"{it['id']} の出典のURLが https ではありません"
