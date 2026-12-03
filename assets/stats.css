@@ -1,0 +1,8 @@
+body { font-family:sans-serif; color:#32291f; margin:0; }
+main { max-width:1100px; margin:auto; padding:1rem; }
+p { font-size:.9rem; }
+.stats-scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; }
+th, td { border:1px solid #ccc; padding:.5rem; text-align:left; }
+th { background:#f5f3ef; }
+th button { font:inherit; font-weight:bold; background:none; border:0; cursor:pointer; white-space:nowrap; }

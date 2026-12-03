@@ -4,7 +4,6 @@
 
 - 記事・予定・けさの確認は `data.json` だけに書く。
 - `python3 build.py` で、トップ・記事ごとのページ・分野別ページ・編集方針・sitemap.xml・robots.txt・feed.xml を作る。
-- カレンダーを変えたら `python3 build.py` のあと `node tools/make_calendar_pdf.js` を実行してPDFを作る。
 - 見た目は `assets/style.css`、動きは `assets/app.js`。
 - `assets/chara/` のキャラクターを直したら `python3 tools/make_illust.py` を実行して、場面の絵とバナーを作り直す。
 - 毎朝の更新は、予定作業「なにわ介護ニュースの朝の更新」が data.json を書き換えて build.py を実行し、push する。
@@ -27,3 +26,11 @@
 - 中身の書き方は記事と同じ（`three`・`summary`・`body`・`todo`・`sources`）。
 
 記事の絵は、`topics` から自動で選ばれます（障がい→大阪→お金→制度の順）。
+
+## いいね・閲覧数
+
+記事とまとめの閲覧数・いいね数は、会員登録不要のカウンターサービス abacus を利用します。記事 ID ごとに `view-<id>` と `like-<id>` を使い、閲覧は同一端末の同一セッションにつき1回、いいねは同一端末につき1回記録します。個人情報は送信しません。ストレージを使えない場合は、この制限を維持できません。
+
+集計ページはサイト直下の `stats.html` です。検索エンジンへの掲載を避ける設定ですが、URLを知っていれば誰でも閲覧できます。
+
+毎朝 `python3.11 tools/snapshot_stats.py` を実行すると、日本時間の日付の `stats/YYYY-MM-DD.json` に保存します。通信エラーは `null`、未作成のキーは `0` です。キーは半年間アクセスがないと消えるため、毎朝の snapshot によるアクセスで延命されます。定期実行は別途設定してください。

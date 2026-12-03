@@ -5,7 +5,6 @@
 毎朝の更新では data.json だけを書き換えて、このスクリプトを実行する。
 """
 
-import calendar
 import re
 import html
 import json
@@ -112,7 +111,7 @@ def masthead(site, data, root, current=""):
     <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護・障がい福祉ニュースまとめ</small></a></p>
     <span class="upd">{up.month}月{up.day}日 {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
-      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li><li><a href="{root}calendar/index.html">毎月のカレンダー（印刷できます）</a></li></ul>
+      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
     </details>
   </div>
 </header>
@@ -160,7 +159,7 @@ def side_html(data, root):
         if safe_url(l.get("url"))
     )
     guide_links = "".join(f'<li><a href="{root}guides/{e(g["id"])}.html">{e(g["title"])}</a></li>' for g in data.get("guides", []))
-    return f"""<aside class="sidebar"><section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul><p><a href="{root}calendar/index.html">毎月のカレンダー（印刷できます）</a></p></section>
+    return f"""<aside class="sidebar"><section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul></section>
 <section class="sub"><h2>職場のみんなに送る</h2>
   <div class="share">
     <a class="line" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener">LINEで送る</a>
@@ -282,6 +281,10 @@ def sections_html(it):
     return out
 
 
+def likes_html(item_id):
+    return f'''<div class="likes-widget" data-counter-id="{e(item_id)}"><button class="likes-button" type="button"><img src="../assets/chara/smile.svg" alt="" width="48" height="48"><span class="likes-label">この記事、役に立った！</span> <span class="likes-count" aria-live="polite"></span></button><span class="likes-effects" aria-hidden="true"></span></div>'''
+
+
 def build_article(site, data, today, it):
     path = f"articles/{it['id']}.html"
     srcs = "".join(
@@ -317,6 +320,7 @@ def build_article(site, data, today, it):
     extra = "\n".join(
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs)
     )
+    extra += '\n<script src="../assets/likes.js" defer></script>'
     desc = it["summary"][:110]
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
     out += masthead(site, data, "../")
@@ -334,6 +338,7 @@ def build_article(site, data, today, it):
   {sections_html(it)}
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
+  {likes_html(it["id"])}
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
   <p class="yougo-link"><a href="../guides/g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
@@ -381,6 +386,7 @@ def build_guide(site, data, g):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["summary"], "inLanguage": "ja",
           "dateModified": g.get("asOf"), "image": site["baseUrl"] + "assets/illust/" + g["illust"], "mainEntityOfPage": site["baseUrl"] + path}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", LT_ESC)}</script>'
+    extra += '\n<script src="../assets/likes.js" defer></script>'
     out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra)
     out += masthead(site, data, "../")
     out += f"""<main id="main" class="col">
@@ -393,6 +399,7 @@ def build_guide(site, data, g):
   <p class="summary">{e(g['summary'])}</p>
   {sections_html(g)}
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(g.get('todo'))}</div></div>
+  {likes_html(g["id"])}
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>
   {'' if g['id'] == 'g-yougo' else '<p class="yougo-link"><a href="g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>'}
   <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
@@ -432,83 +439,30 @@ def build_404(site, data):
     write("404.html", out)
 
 
-def calendar_months(data):
-    start = datetime.fromisoformat(data['updatedAt']).astimezone(JST)
-    return [date(start.year + (start.month - 1 + i) // 12,
-                 (start.month - 1 + i) % 12 + 1, 1) for i in range(6)]
-
-
-def calendar_link(item, data):
-    guide_ids = {g['id'] for g in data.get('guides', [])}
-    folder = 'guides' if item.get('link') in guide_ids else 'articles'
-    return '../' + folder + '/' + item['link'] + '.html' if item.get('link') else ''
-
-
-def build_calendars(site, data):
-    months = calendar_months(data)
-    links = ''.join('<li><b>{0}年{1}月</b>　<a href="{2}.html">見る</a>　<a href="{2}.pdf">PDF</a></li>'.format(m.year, m.month, m.strftime('%Y-%m')) for m in months)
-    out = head(site, '毎月のカレンダー｜' + site['name'], '印刷して使える毎月の予定', 'calendar/index.html', '../')
-    out += masthead(site, data, '../')
-    out += '<main id="main" class="col"><div class="page"><h1>毎月のカレンダー（印刷できます）</h1><p>月を選んでご覧ください。PDFはA4横で印刷できます。</p><ul>' + links + '</ul></div></main>'
-    write('calendar/index.html', out + footer(data, '../'))
-    expressions = ['normal', 'smile', 'cheer', 'idea', 'think', 'point']
-    updated = datetime.fromisoformat(data['updatedAt']).astimezone(JST)
-    for index, month in enumerate(months):
-        days = {}
-        monthly = []
-        for item in data.get('calendar', []):
-            label = item['label']
-            match = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', label)
-            if match:
-                year, mon, day = map(int, match.groups())
-                if (year, mon) == (month.year, month.month):
-                    days.setdefault(day, []).append(item)
-            else:
-                match = re.search(r'(\d{4})年(\d{1,2})月', label)
-                fiscal = re.search(r'(\d{4})年度', label)
-                if (match and (int(match[1]), int(match[2])) == (month.year, month.month)) or (fiscal and (int(fiscal[1]), 4) == (month.year, month.month)):
-                    monthly.append(item)
-        for item in data.get('calendarMonthly', []):
-            if 1 <= item['day'] <= calendar.monthrange(month.year, month.month)[1]:
-                days.setdefault(item['day'], []).append(item)
-        def event(item, short=False):
-            text = item['text']
-            label = text[:15] + '…' if short and len(text) > 15 else text
-            content = '<span class="event-tag">予定</span>' + e(label)
-            url = calendar_link(item, data)
-            return '<a href="{}" title="{}">{}</a>'.format(e(url), e(text), content) if url else '<span>' + content + '</span>'
-        weeks = calendar.Calendar(firstweekday=6).monthdayscalendar(month.year, month.month)
-        rows = []
-        for week in weeks:
-            cells = []
-            for weekday, day in enumerate(week):
-                cls = 'sun' if weekday == 0 else 'sat' if weekday == 6 else ''
-                if day:
-                    entries = ''.join('<li>' + event(item, True) + '</li>' for item in days.get(day, []))
-                    cells.append('<td class="{}"><div class="day"><b>{}</b><ul>{}</ul><div class="writing"></div></div></td>'.format(cls, day, entries))
-                else:
-                    cells.append('<td class="cal-empty"></td>')
-            rows.append('<tr>' + ''.join(cells) + '</tr>')
-        month_label = '{}年{}月'.format(month.year, month.month)
-        key = month.strftime('%Y-%m')
-        out = head(site, month_label + 'のカレンダー｜' + site['name'], '印刷して書き込める予定表', 'calendar/' + key + '.html', '../', extra='<link rel="stylesheet" href="../assets/calendar.css">')
-        out += '<div class="calendar-actions"><a href="index.html">月の一覧へ</a><button type="button" onclick="window.print()">印刷する</button><a href="' + key + '.pdf" download>PDFをダウンロード</a></div>'
-        out += '<main id="main" class="calendar-sheet"><header class="calendar-heading"><div class="month-title"><img src="../assets/chara/' + expressions[index] + '.svg" alt=""><h1>' + month_label + '</h1></div><div class="calendar-brand"><strong>なにわ介護ニュース</strong><br>' + e(site['baseUrl']) + '</div></header>'
-        out += '<table class="month-grid"><thead><tr>' + ''.join('<th class="{}">{}</th>'.format('sun' if i == 0 else 'sat' if i == 6 else '', x) for i, x in enumerate('日月火水木金土')) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>'
-        entries = ''.join('<li>' + event(item) + '</li>' for item in monthly) or '<li>日付が決まっていない予定はありません。</li>'
-        out += '<div class="calendar-bottom"><section><h2>今月のこと</h2><ul>' + entries + '</ul></section><section><h2>メモ</h2><div class="memo-lines"></div></section></div>'
-        out += '<p class="as-of">予定は {}年{}月{}日 時点の公式資料による。最新は記事と公式資料で確かめてください。</p></main></body></html>'.format(updated.year, updated.month, updated.day)
-        write('calendar/' + key + '.html', out)
+def build_stats(data):
+    items = [{"id": item["id"], "title": item["title"], "type": kind}
+             for kind, group in (("記事", data["items"]), ("まとめ", data.get("guides", []))) for item in group]
+    payload = json.dumps(items, ensure_ascii=False).replace("<", LT_ESC)
+    out = """<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>集計</title>
+<link rel="stylesheet" href="assets/stats.css"><script src="assets/stats.js" defer></script></head>
+<body><main><h1>記事の集計</h1><p>数はカウンターサービスの値。同じ人が別の端末で見ると別に数えます。</p>
+<p id="stats-status" role="status">取得中です</p><div class="stats-scroll"><table><thead><tr>
+<th><button data-sort="title">タイトル</button></th><th><button data-sort="type">種類</button></th>
+<th><button data-sort="views">閲覧数</button></th><th><button data-sort="likes">いいね数</button></th>
+<th><button data-sort="rate">いいね率</button></th></tr></thead><tbody id="stats-body"></tbody></table></div>
+<script type="application/json" id="stats-data">""" + payload + """</script></main></body></html>"""
+    write("stats.html", out)
 
 
 def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
     urls = ["", "about.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", [])] + [f"articles/{it['id']}.html" for it in items]
-    urls += ["calendar/index.html"] + ["calendar/" + month.strftime("%Y-%m") + ".html" for month in calendar_months(data)]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site['baseUrl']}sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: {site['baseUrl']}sitemap.xml\n")
     def rfc822(d):
         dt = datetime.fromisoformat(d + "T07:00:00+09:00")
         return dt.strftime("%a, %d %b %Y %H:%M:%S +0900")
@@ -520,7 +474,13 @@ def build_feeds(site, data):
     write(".nojekyll", "")
 
 
-def check(data):
+def check(data, pages=False):
+    if pages:
+        for folder, items in (("articles", data["items"]), ("guides", data.get("guides", []))):
+            for item in items:
+                with open(os.path.join(HERE, folder, item["id"] + ".html"), encoding="utf-8") as f:
+                    assert 'src="../assets/likes.js" defer' in f.read(), f"{item['id']} に likes.js がありません"
+
     ids = [it["id"] for it in data["items"]]
     assert len(ids) == len(set(ids)), "記事のidが重複しています"
     for p in data.get("points", []):
@@ -560,8 +520,9 @@ def main():
         build_guide(site, data, g)
     build_about(site, data)
     build_404(site, data)
-    build_calendars(site, data)
     build_feeds(site, data)
+    build_stats(data)
+    check(data, pages=True)
     print(f"作成しました：記事{len(data['items'])}本、分野{len(TOPICS)}ページ")
 
 

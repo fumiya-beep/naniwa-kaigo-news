@@ -254,3 +254,13 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
   .tbl.wide td:nth-child(2)::before { content: attr(data-label); display: block; font-size: .7rem; color: var(--ink-sub); font-weight: 700; margin-bottom: .1rem; }
   .tbl.wide td:nth-child(2) { display: block; width: auto; background: none; color: var(--ink); font-size: inherit; font-weight: 700; padding: .1rem 0; border-radius: 0; }
 }
+
+.likes-widget { position:relative; margin:24px 0; text-align:center; }
+.likes-button { display:inline-flex; align-items:center; gap:8px; max-width:100%; padding:8px 18px; border:2px solid #e98a69; border-radius:30px; background:#fff5ec; color:#733c2c; font:inherit; font-weight:bold; cursor:pointer; }
+.likes-button:disabled { cursor:default; opacity:.8; }
+.likes-button img { flex:none; }
+.likes-effects { position:absolute; left:50%; top:50%; pointer-events:none; }
+.likes-effects span { position:absolute; color:#ed7053; animation:likes-burst 1s ease-out forwards; transform:rotate(calc(var(--i) * 60deg)); }
+@keyframes likes-burst { to { transform:rotate(calc(var(--i) * 60deg)) translateY(-65px); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .likes-effects span { animation:none; display:none; } }
+.likes-count:not(:empty)::before { content:"♥ "; color:#ed7053; }
