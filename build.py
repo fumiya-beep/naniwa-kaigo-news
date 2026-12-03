@@ -54,8 +54,13 @@ def write(path, text):
         f.write(text)
 
 
-def jp_date(d):
-    return f"{d.year}年{d.month}月{d.day}日（{WEEK[d.weekday()]}）"
+def jp_date(d, today):
+    year = f"{d.year}年" if d.year != today.year else ""
+    return f"{year}{d.month}月{d.day}日"
+
+
+def display_date(value, today):
+    return jp_date(date.fromisoformat(value), today) if value else ""
 
 
 def head(site, title, desc, path, root, kind="website", extra=""):
@@ -79,7 +84,7 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff6b4a">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="{root}assets/takoyan.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/chara/normal.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{e(site['name'])}" href="{root}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +108,7 @@ def masthead(site, data, root, current=""):
   <div class="col">
     <img class="chara" src="{root}assets/chara/normal.svg" alt="">
     <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護と障がい福祉、けさのまとめ</small></a></p>
-    <span class="upd">{up.month}/{up.day} {up.hour}:{up.minute:02d}</span>
+    <span class="upd">{up.month}月{up.day}日 {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
       <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
     </details>
@@ -168,7 +173,7 @@ def side_html(data, root):
 
 def footer(data, root):
     return f"""<footer class="site"><div class="col">
-  <div class="hello"><img src="{root}assets/takoyan.svg" alt=""><p><b>なにわ介護ニュース</b><br>大阪の介護・障がい福祉で働くみんなへ。毎朝7時ごろ、新しいお知らせをまとめてるで。</p></div>
+  <div class="hello"><img src="{root}assets/takoyan.svg" alt=""><p><b>なにわ介護ニュース</b><br>大阪の介護・障がい福祉で働くみんなへ。</p></div>
   <h2>読むときのお願い</h2><p>「話し合い中」のものは、まだ決まったことではありません。お金や締め切りは、リンク先の公式の資料でたしかめてね。法律の判断や個別の相談のかわりにはなりません。</p>
   <p><a href="{root}about.html">このサイトについて</a>｜<a href="{root}feed.xml">RSS</a></p>
 </div></footer>
@@ -198,7 +203,7 @@ def build_index(site, data, today):
         first = (featured.get("three") or [featured.get("summary", "")])[0]
         featured_html = f'<section class="featured"><h2 class="ghead"><span class="dot"></span>注目</h2><a href="articles/{e(featured["id"])}.html">{topic_illust(featured, "")}<span><strong>{e(featured["title"])}</strong><small>{e(first)}</small></span></a></section>'
     tiles = "".join(f'<li><a href="category/{key}.html"><img src="assets/illust/{TOPIC_ILLUST[key]}" alt=""><b>{e(name)}</b></a></li>' for key, (name, _) in TOPICS.items())
-    latest = "".join(f'<li><a href="articles/{e(it["id"])}.html"><time>{e(it.get("addedAt") or it.get("date"))}</time><span class="region {e({"全国": "kuni", "大阪府": "fu", "大阪市": "shi"}.get(it.get("region") or "全国", "kuni"))}">{e(it.get("region") or "全国")}</span><b>{e(it["title"])}</b></a></li>' for it in items[:10])
+    latest = "".join(f'<li><a href="articles/{e(it["id"])}.html"><time datetime="{e(it.get("addedAt") or it.get("date"))}">{e(display_date(it.get("addedAt") or it.get("date"), today))}</time><span class="region {e({"全国": "kuni", "大阪府": "fu", "大阪市": "shi"}.get(it.get("region") or "全国", "kuni"))}">{e(it.get("region") or "全国")}</span><b>{e(it["title"])}</b></a></li>' for it in items[:10])
     picks = "".join(
         f'<li><a href="articles/{e(p["link"])}.html"><span class="pickrow"><span class="big">{e(p["big"])}</span><span class="t">{e(p["title"])}</span></span></a></li>'
         for p in data.get("points", []) if p.get("link") in byid
@@ -321,7 +326,7 @@ def build_article(site, data, today, it):
   {tags_html(it, today)}
   {topic_illust(it, "../")}
   <h1>{e(it['title'])}</h1>
-  <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(it.get('addedAt'))}{upd}</div>
+  <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(display_date(it.get('addedAt'), today))}{upd}</div>
   {body_html(it)}
   <p class="summary">{e(it['summary'])}</p>
   {sections_html(it)}
@@ -363,6 +368,7 @@ def guides_html(data, root):
 
 
 def build_guide(site, data, g):
+    today = datetime.fromisoformat(data["updatedAt"]).astimezone(JST).date()
     path = f"guides/{g['id']}.html"
     srcs = "".join(
         f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><span class="k">{e(s.get("kind", "出典"))}</span>{e(s.get("label"))}</a></li>'
@@ -380,7 +386,7 @@ def build_guide(site, data, g):
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ <a href="../index.html#matome">保存版まとめ</a></div>
   <img class="eyecatch" src="../assets/illust/{e(g['illust'])}" alt="" width="480" height="270">
   <h1>{e(g['title'])}</h1>
-  <div class="dates">{jp_date(date.fromisoformat(g['asOf']))}時点の情報</div>
+  <div class="dates">{jp_date(date.fromisoformat(g['asOf']), today)}時点の情報</div>
   {body_html(g)}
   <p class="summary">{e(g['summary'])}</p>
   {sections_html(g)}
