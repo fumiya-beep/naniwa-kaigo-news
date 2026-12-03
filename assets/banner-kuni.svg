@@ -1,21 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" role="img" aria-label="国のうごき">
-<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9fc0ff"/><stop offset="1" stop-color="#4d7cfe"/></linearGradient></defs>
-<rect width="720" height="150" rx="22" fill="url(#g)"/>
-<circle cx="470" cy="30" r="22" fill="#fff" opacity=".35"/><circle cx="520" cy="120" r="14" fill="#fff" opacity=".35"/><circle cx="430" cy="110" r="10" fill="#fff" opacity=".35"/><circle cx="690" cy="30" r="12" fill="#fff" opacity=".35"/><circle cx="400" cy="24" r="8" fill="#fff" opacity=".35"/><rect x="440" y="58" width="60" height="44" rx="6" fill="#fff" opacity=".5"/><rect x="452" y="46" width="36" height="12" rx="3" fill="#fff" opacity=".5"/>
-<text x="40" y="78" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-weight="900" font-size="50" fill="#fff" stroke="#2b2d42" stroke-width="6" paint-order="stroke" letter-spacing="2">国のうごき</text>
-<text x="44" y="118" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-weight="700" font-size="22" fill="#2b2d42">厚労省・国の会議から</text>
-<g transform="translate(560 8) scale(1.12)">
-  <!-- なにわ介護ニュースのオリジナルキャラクター「たこやん」：たこ焼きに、ハートのはちまき -->
-  <ellipse cx="60" cy="108" rx="34" ry="6" fill="#000" opacity=".12"/>
-  <circle cx="60" cy="64" r="42" fill="#e9a65a"/>
-  <path d="M22 58c6-18 24-30 38-30s32 12 38 30c-10-6-22-9-38-9s-28 3-38 9z" fill="#8a4b1f"/>
-  <path d="M30 50c8 4 14 2 20 6M52 46c8 6 16 2 22 6M74 48c6 3 10 1 16 5" stroke="#fff7e8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-  <circle cx="40" cy="42" r="2" fill="#3fa34d"/><circle cx="64" cy="38" r="2" fill="#3fa34d"/><circle cx="82" cy="44" r="2" fill="#3fa34d"/><circle cx="56" cy="48" r="1.6" fill="#3fa34d"/>
-  <path d="M24 34c12-10 60-10 72 0" stroke="#ff5a5f" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <path d="M93 25c2-4 8-3 8 1 0 4-6 7-8 9-2-2-8-5-8-9 0-4 6-5 8-1z" fill="#ff5a5f"/>
-  <circle cx="46" cy="70" r="6.5" fill="#2b2d42"/><circle cx="74" cy="70" r="6.5" fill="#2b2d42"/>
-  <circle cx="48" cy="68" r="2.2" fill="#fff"/><circle cx="76" cy="68" r="2.2" fill="#fff"/>
-  <ellipse cx="36" cy="82" rx="6" ry="4" fill="#ff8a7a" opacity=".7"/><ellipse cx="84" cy="82" rx="6" ry="4" fill="#ff8a7a" opacity=".7"/>
-  <path d="M52 84c4 6 12 6 16 0" stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-</g>
-</svg>
+<rect width="720" height="150" rx="22" fill="#4d7cfe" />
+<circle cx="470" cy="30" r="22" fill="#fff" opacity=".35" /><circle cx="520" cy="120" r="14" fill="#fff" opacity=".35" /><circle cx="430" cy="110" r="10" fill="#fff" opacity=".35" /><circle cx="690" cy="30" r="12" fill="#fff" opacity=".35" /><circle cx="400" cy="24" r="8" fill="#fff" opacity=".35" /><rect x="440" y="58" width="60" height="44" rx="6" fill="#fff" opacity=".5" /><rect x="452" y="46" width="36" height="12" rx="3" fill="#fff" opacity=".5" />
+<text x="40" y="78" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-weight="900" font-size="50" fill="#fff" stroke="#4a2c1a" stroke-width="3" paint-order="stroke" letter-spacing="2">国のうごき</text>
+<text x="44" y="118" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-weight="900" font-size="22" fill="#fff" stroke="#4a2c1a" stroke-width="3" paint-order="stroke">厚労省・国の会議から</text>
+<svg x="560" y="8" width="134.4" height="134.4" viewBox="0 0 120 120"><ellipse cx="60" cy="113" rx="29" ry="4" fill="#000" opacity=".12" /><path d="M100 76L116 48" stroke="#77441e" stroke-width="3" stroke-linecap="round" /><g transform="rotate(-9 60 68)"><path d="M43 92q-3 14-10 12M53 97q-1 12-7 12M67 97q1 12 7 12M77 92q3 14 10 12" fill="none" stroke="#d99149" stroke-width="8" stroke-linecap="round" /><path d="M29 78q-12 6-15-2 M91 77q10 1 14-5" fill="none" stroke="#d99149" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="60" cy="66" r="34" fill="#e9a65a" stroke="#b97836" stroke-width="2" /><path d="M29 59c5-16 18-26 31-26s26 10 31 26c-9-5-20-7-31-7s-22 2-31 7z" fill="#8a4b1f" /><path d="M35 52c6 3 10 1 15 5m3-8c6 4 12 1 17 5m4-4c5 2 8 1 12 4" stroke="#fff7e8" stroke-width="3" stroke-linecap="round" fill="none" /><g fill="#3fa34d"><circle cx="43" cy="45" r="2" /><circle cx="63" cy="42" r="2" /><circle cx="79" cy="46" r="2" /></g><path d="M31 40c10-9 48-9 58 0" stroke="#ff5a5f" stroke-width="6" stroke-linecap="round" fill="none" /><path d="M89 32c2-4 7-3 7 1 0 3-5 6-7 8-2-2-7-5-7-8 0-4 5-5 7-1z" fill="#ff5a5f" /><path d="M43 69q5-6 10 0" fill="none" stroke="#2b2d42" stroke-width="3" /><ellipse cx="72" cy="69" rx="5" ry="6" fill="#2b2d42" /><path d="M52 83q8 8 16 0" fill="none" stroke="#2b2d42" stroke-width="3" /></g></svg></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" role="img" aria-label="大阪府のうごき">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb199" /><stop offset="1" stop-color="#ff6b4a" /></linearGradient></defs>
+<rect width="720" height="150" rx="22" fill="url(#g)" />
+<circle cx="470" cy="30" r="22" fill="#fff" opacity=".35" /><circle cx="520" cy="120" r="14" fill="#fff" opacity=".35" /><circle cx="430" cy="110" r="10" fill="#fff" opacity=".35" /><circle cx="690" cy="30" r="12" fill="#fff" opacity=".35" /><circle cx="400" cy="24" r="8" fill="#fff" opacity=".35" /><path d="M430 104 L470 52 L510 104 Z" fill="#fff" opacity=".45" /><rect x="455" y="80" width="30" height="24" fill="#fff" opacity=".5" />
+<text x="40" y="78" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-weight="900" font-size="50" fill="#fff" stroke="#2b2d42" stroke-width="6" paint-order="stroke" letter-spacing="2">大阪府のうごき</text>
+<text x="44" y="118" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-weight="700" font-size="22" fill="#2b2d42">府のお知らせ・補助金</text>
+</svg>
