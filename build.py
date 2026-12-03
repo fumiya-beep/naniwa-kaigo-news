@@ -228,6 +228,35 @@ def build_category(site, data, today, key):
     out += footer(data, "../")
     write(f"category/{key}.html", out)
 
+def body_html(it):
+    """記事の本文（ざっくり3行と、見出しごとの説明）を作る。読みやすさのため、段落は短く、箇条書きと表を使う。"""
+    out = ""
+    if it.get("three"):
+        out += '<section class="three" aria-label="ざっくり3行で"><b>ざっくり3行で</b><ol>' + "".join(f"<li>{e(x)}</li>" for x in it["three"]) + "</ol></section>"
+    return out
+
+
+def sections_html(it):
+    out = ""
+    for sec in it.get("body", []):
+        out += f'<section class="sec"><h2>{e(sec["h"])}</h2>'
+        out += "".join(f"<p>{e(x)}</p>" for x in sec.get("p", []))
+        if sec.get("list"):
+            out += '<ul class="pt">' + "".join(f"<li>{e(x)}</li>" for x in sec["list"]) + "</ul>"
+        t = sec.get("table")
+        if t:
+            head = "".join(f'<th scope="col">{e(x)}</th>' for x in t["head"])
+            rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+            cap = f"<caption>{e(t['caption'])}</caption>" if t.get("caption") else ""
+            wide = " wide" if len(t["head"]) >= 3 else ""
+            out += f'<div class="tbl{wide}"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+        out += "".join(f"<p>{e(x)}</p>" for x in sec.get("after", []))
+        if sec.get("note"):
+            out += f'<p class="note">{e(sec["note"])}</p>'
+        out += "</section>"
+    return out
+
+
 def build_article(site, data, today, it):
     path = f"articles/{it['id']}.html"
     srcs = "".join(
@@ -273,7 +302,9 @@ def build_article(site, data, today, it):
   {tags_html(it, today)}
   <h1>{e(it['title'])}</h1>
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(it.get('addedAt'))}{upd}</div>
+  {body_html(it)}
   <p class="summary">{e(it['summary'])}</p>
+  {sections_html(it)}
   <div class="todo"><img src="../assets/takoyan.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
@@ -339,6 +370,14 @@ def check(data):
             assert safe_url(s.get("url")), f"{it['id']} の出典のURLが https ではありません"
         for t in it.get("topics", []):
             assert t in TOPICS, f"{it['id']} の分野 {t} が不明です"
+        assert len(it.get("three", [])) in (0, 3), f"{it['id']} のざっくり3行が3行ではありません"
+        for sec in it.get("body", []):
+            assert sec.get("h"), f"{it['id']} の本文に見出しのない節があります"
+            for x in sec.get("p", []) + sec.get("after", []):
+                assert len(x) <= 140, f"{it['id']} の段落が長すぎます（140字まで）：{x[:20]}…"
+            t = sec.get("table")
+            if t:
+                assert all(len(r) == len(t["head"]) for r in t["rows"]), f"{it['id']} の表の列の数がそろっていません"
 
 
 def main():

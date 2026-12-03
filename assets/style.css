@@ -151,3 +151,31 @@ footer.site p { margin: 0; }
 footer.site a { color: var(--sun); }
 footer.site ul { margin: 0; padding-left: 1.1rem; }
 @media (prefers-reduced-motion: no-preference) { .rows a { transition: transform .12s, box-shadow .12s; } }
+
+/* 記事の本文：ざっくり3行・見出し・箇条書き・表（読みやすさ優先：短い段落、ゆったりした行間） */
+.three { background: var(--sun-soft); border-radius: var(--radius); padding: .8rem 1rem .85rem; }
+.three b { display: inline-block; background: var(--sun); color: var(--ink); font-size: .8rem; font-weight: 900; border-radius: 999px; padding: 0 .7rem; }
+.three ol { margin: .45rem 0 0; padding-left: 1.3rem; display: grid; gap: .25rem; font-weight: 700; line-height: 1.7; }
+.sec { display: grid; gap: .55rem; }
+.sec h2 { margin: .5rem 0 0; font-size: 1.12rem; font-weight: 900; line-height: 1.5; padding: .15rem 0 .15rem .7rem; border-left: 6px solid var(--coral); }
+.sec p { margin: 0; line-height: 1.95; }
+.sec .note { font-size: .86rem; color: var(--ink-sub); }
+.pt { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+.pt li { position: relative; padding-left: 1.5rem; line-height: 1.75; }
+.pt li::before { content: "✔"; position: absolute; left: 0; top: 0; color: var(--mint); font-weight: 900; }
+.tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 2px solid var(--line); }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.tbl caption { text-align: left; font-size: .8rem; color: var(--ink-sub); padding: .4rem .7rem 0; }
+.tbl th, .tbl td { padding: .45rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tbl th { background: var(--mint-soft); font-weight: 900; white-space: nowrap; }
+.tbl tr:last-child td { border-bottom: 0; }
+/* 3列以上の表は、スマホでは1行ずつカードにする（細切れの改行を防ぐ） */
+@media (max-width: 600px) {
+  .tbl.wide { border: 0; border-radius: 0; overflow: visible; }
+  .tbl.wide thead { position: absolute; left: -9999px; }
+  .tbl.wide table, .tbl.wide tbody, .tbl.wide tr, .tbl.wide td { display: block; width: 100%; }
+  .tbl.wide tr { border: 2px solid var(--line); border-radius: 14px; padding: .55rem .8rem; margin-bottom: .5rem; }
+  .tbl.wide td { border: 0; padding: .1rem 0; }
+  .tbl.wide td:first-child { font-weight: 900; color: var(--coral); }
+  .tbl.wide td:nth-child(2) { display: inline-block; width: auto; font-size: .8rem; font-weight: 700; background: var(--mint-soft); color: var(--mint); border-radius: 999px; padding: 0 .6rem; margin: .1rem 0 .2rem; }
+}
