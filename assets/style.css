@@ -1,4 +1,4 @@
-/* なにわ介護ニュース：明るくてやさしい、まるい見た目。クリーム地に、コーラル・ひまわり・ミント。キャラクターは「たこやん」。 */
+/* なにわ介護ニュース：明るくてやさしい、まるい見た目。クリーム地に、コーラル・ひまわり・ミント。キャラクターは「こなちゃん」。 */
 :root {
   --bg: #fff8ec;
   --card: #ffffff;
@@ -54,7 +54,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .tabs a { display: block; padding: .45rem 1rem; white-space: nowrap; text-decoration: none; font-size: .95rem; font-weight: 700; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 999px; }
 .tabs a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-/* けさのチェック（たこやんの吹き出し） */
+/* けさのチェック（こなちゃんの吹き出し） */
 .morning { margin-top: 14px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: .7rem; align-items: start; }
 .morning img { width: 64px; height: 64px; }
 .bubble { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: .75rem .95rem; }

@@ -106,7 +106,7 @@ def masthead(site, data, root, current=""):
     )
     return f"""<header class="bar">
   <div class="col">
-    <img class="chara" src="{root}assets/chara/normal.svg" alt="">
+    <img class="chara" src="{root}assets/chara/pixel-normal.svg" alt="">
     <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護と障がい福祉、けさのまとめ</small></a></p>
     <span class="upd">{up.month}月{up.day}日 {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
@@ -173,7 +173,7 @@ def side_html(data, root):
 
 def footer(data, root):
     return f"""<footer class="site"><div class="col">
-  <div class="hello"><img src="{root}assets/takoyan.svg" alt=""><p><b>なにわ介護ニュース</b><br>大阪の介護・障がい福祉で働くみんなへ。</p></div>
+  <div class="hello"><img src="{root}assets/chara/normal.svg" alt=""><p><b>なにわ介護ニュース</b><br>大阪の介護・障がい福祉で働くみんなへ。</p></div>
   <h2>読むときのお願い</h2><p>「話し合い中」のものは、まだ決まったことではありません。お金や締め切りは、リンク先の公式の資料でたしかめてね。法律の判断や個別の相談のかわりにはなりません。</p>
   <p><a href="{root}about.html">このサイトについて</a>｜<a href="{root}feed.xml">RSS</a></p>
 </div></footer>
@@ -221,7 +221,7 @@ def build_index(site, data, today):
     out += masthead(site, data, "", "home")
     out += f"""<main id="main" class="col">
 <div class="layout"><div class="main-column">
-<section class="morning" aria-label="たこやんのひとこと"><img src="assets/chara/{expression}.svg" alt=""><div class="bubble"><b>たこやんのひとこと</b><p>{e(m.get('summary'))}</p><div class="meta">きょうの新着 {e(m.get('newCount', 0))}件</div></div></section>
+<section class="morning" aria-label="こなちゃんのひとこと"><img src="assets/chara/{expression}.svg" alt=""><div class="bubble"><b>こなちゃんのひとこと</b><p>{e(m.get('summary'))}</p><div class="meta">きょうの新着 {e(m.get('newCount', 0))}件</div></div></section>
 <div class="board">
   {featured_html}
   <section class="pick"><h2 class="ghead"><span class="dot"></span>まずはこれだけ！</h2><ul class="rows">{picks}</ul></section>
@@ -330,7 +330,7 @@ def build_article(site, data, today, it):
   {body_html(it)}
   <p class="summary">{e(it['summary'])}</p>
   {sections_html(it)}
-  <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(it.get('todo'))}</div></div>
+  <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>こなちゃんのメモ</b>{e(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
   <p class="yougo-link"><a href="../guides/g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>
@@ -390,7 +390,7 @@ def build_guide(site, data, g):
   {body_html(g)}
   <p class="summary">{e(g['summary'])}</p>
   {sections_html(g)}
-  <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(g.get('todo'))}</div></div>
+  <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>こなちゃんのメモ</b>{e(g.get('todo'))}</div></div>
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>
   {'' if g['id'] == 'g-yougo' else '<p class="yougo-link"><a href="g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>'}
   <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
@@ -407,15 +407,13 @@ def build_about(site, data):
     out += masthead(site, data, "", "about")
     out += """<main id="main" class="col"><div class="page">
 <img class="page-chara" src="assets/chara/bow.svg" alt=""><h1>なにわ介護ニュースって？</h1>
-<p>大阪で介護や障がい福祉の仕事をしているみんなのための、毎朝のニュースまとめです。むずかしいお知らせを、短く、わかりやすく。朝の3分で読めることを目指しています。案内役は、たこ焼きの「たこやん」です。</p>
+<p>大阪で介護や障がい福祉の仕事をしているみんなのための、毎朝のニュースまとめです。むずかしいお知らせを、短く、わかりやすく。朝の3分で読めることを目指しています。案内役は「こなちゃん」です。</p>
 <h2>なかまたち</h2>
 <div style="display:flex;flex-wrap:wrap;gap:1.5rem">
-<div><img src="assets/chara/normal.svg" alt="たこやん" width="100" height="100"><p><b>たこやん</b><br>やさしく親しみやすい。</p></div>
-<div><img src="assets/chara/okonomin-normal.svg" alt="おこのみん" width="100" height="100"><p><b>おこのみん</b><br>しっかり者。</p></div>
-<div><img src="assets/chara/kushikatsukun-normal.svg" alt="くしかつくん" width="100" height="100"><p><b>くしかつくん</b><br>まじめでせっかち。</p></div>
+<div><img src="assets/chara/normal.svg" alt="こなちゃん" width="100" height="100"><img src="assets/chara/pixel-normal.svg" alt="こなちゃんのドット絵" width="100" height="100"><p><b>こなちゃん</b><br>やさしく親しみやすく、よろこんだり、こまったり、気持ちが顔に出る。</p></div>
 </div>
 <h2>情報を集めているところ</h2>
-<p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護情報基盤や介護サービス情報の公表のページ、それから新聞や専門サイトの記事です。数字や日付は、国・府・市の資料で確かめてからのせています。新しいお知らせがない日も「たこやんのひとこと」でお知らせしています。</p>
+<p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護情報基盤や介護サービス情報の公表のページ、それから新聞や専門サイトの記事です。数字や日付は、国・府・市の資料で確かめてからのせています。新しいお知らせがない日も「こなちゃんのひとこと」でお知らせしています。</p>
 <h2>続報とまちがい</h2>
 <p>続きのニュースが出たら、元の記事を書き直して「続報を反映」とのせます。まちがいに気づいたら、すぐ直して、直したことを記事に書きます。</p>
 </div></main>
