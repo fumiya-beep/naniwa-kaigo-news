@@ -12,7 +12,7 @@ const month = Number(parts.find(p => p.type === 'month').value);
 (async () => {
   let browser;
   try {
-    browser = await chromium.launch({headless:true, args:['--single-process', '--no-zygote']});
+    browser = await chromium.launch({headless:true});
     const page = await browser.newPage();
     for (let i = 0; i < 6; i++) {
       const d = new Date(Date.UTC(year, month - 1 + i, 1));
