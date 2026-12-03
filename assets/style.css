@@ -91,12 +91,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .badge.wait { background: var(--sun-soft); color: #8a5f00; }
 
 /* まずはこれだけ */
-.pick { background: var(--ink); color: #fff; border-radius: 22px; padding: 1rem 1rem 1.1rem; }
-.pick .ghead { color: #fff; }
-.pick .ghead .dot { background: var(--sun); }
-.pick .rows a { display: block; background: rgba(255,255,255,.08); color: #fff; border-left-color: var(--sun); box-shadow: none; }
-.pickrow { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: .6rem; align-items: center; }
-.pickrow .big { font-weight: 900; font-size: 1rem; color: var(--sun); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pick { background: var(--sun-soft); color: var(--ink); border-radius: 22px; padding: 1rem 1rem 1.1rem; border: 2px solid var(--sun); }
+.pick .ghead { color: var(--ink); }
+.pick .ghead .dot { background: var(--coral); }
+.pick .rows a { display: block; background: var(--card); color: var(--ink); border-left-color: var(--coral); box-shadow: 0 2px 0 var(--line); }
+.pickrow { display: grid; gap: .3rem; }
+.pickrow .big { justify-self: start; font-weight: 900; font-size: .9rem; color: #fff; background: var(--coral); border-radius: 999px; padding: .05rem .75rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* 予定・共有 */
 .sub { margin-top: 18px; background: var(--card); border-radius: 22px; padding: 1rem 1.05rem; box-shadow: 0 2px 0 var(--line); }
