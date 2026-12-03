@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="たこやん">
+  <!-- なにわ介護ニュースのオリジナルキャラクター「たこやん」：たこ焼きに、ハートのはちまき -->
+  <ellipse cx="60" cy="108" rx="34" ry="6" fill="#000" opacity=".12"/>
+  <circle cx="60" cy="64" r="42" fill="#e9a65a"/>
+  <path d="M22 58c6-18 24-30 38-30s32 12 38 30c-10-6-22-9-38-9s-28 3-38 9z" fill="#8a4b1f"/>
+  <path d="M30 50c8 4 14 2 20 6M52 46c8 6 16 2 22 6M74 48c6 3 10 1 16 5" stroke="#fff7e8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="40" cy="42" r="2" fill="#3fa34d"/><circle cx="64" cy="38" r="2" fill="#3fa34d"/><circle cx="82" cy="44" r="2" fill="#3fa34d"/><circle cx="56" cy="48" r="1.6" fill="#3fa34d"/>
+  <path d="M24 34c12-10 60-10 72 0" stroke="#ff5a5f" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M93 25c2-4 8-3 8 1 0 4-6 7-8 9-2-2-8-5-8-9 0-4 6-5 8-1z" fill="#ff5a5f"/>
+<path d="M39 70q7-8 14 0 M67 70q7-8 14 0" fill="none" stroke="#2b2d42" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="36" cy="82" rx="6" ry="4" fill="#ff8a7a" opacity=".7"/><ellipse cx="84" cy="82" rx="6" ry="4" fill="#ff8a7a" opacity=".7"/>
+  <path d="M52 84c4 6 12 6 16 0" stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+</svg>
