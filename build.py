@@ -160,12 +160,10 @@ def side_html(data, root):
 <section class="sub"><h2>毎朝チェックしている公式ページ</h2><ul class="links">{links}</ul></section>"""
 
 def footer(data, root):
-    log = "".join(f"<li>{e(l['date'])}　{e(l['text'])}</li>" for l in data.get("log", [])[:5])
     return f"""<footer class="site"><div class="col">
   <div class="hello"><img src="{root}assets/takoyan.svg" alt=""><p><b>なにわ介護ニュース</b><br>大阪の介護・障がい福祉で働くみんなへ。毎朝7時ごろ、新しいお知らせをまとめてるで。</p></div>
   <h2>読むときのお願い</h2><p>「話し合い中」のものは、まだ決まったことではありません。お金や締め切りは、リンク先の公式の資料でたしかめてね。法律の判断や個別の相談のかわりにはなりません。</p>
   <p><a href="{root}about.html">このサイトについて</a>｜<a href="{root}feed.xml">RSS</a></p>
-  <h2>更新のきろく</h2><ul>{log}</ul>
 </div></footer>
 <script src="{root}assets/app.js" defer></script>
 </body>
