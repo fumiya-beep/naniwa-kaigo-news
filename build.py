@@ -81,23 +81,22 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 
 def masthead(site, data, root, current=""):
     up = datetime.fromisoformat(data["updatedAt"]).astimezone(JST)
-    cats = "".join(
-        f'<li><a href="{root}category/{k}.html"{" aria-current=\"page\"" if current == k else ""}>{e(v[0])}</a></li>'
-        for k, v in TOPICS.items()
+    tabs = [("home", "index.html", "TOP")] + [(k, f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("about", "about.html", "編集方針")]
+    tab_html = "".join(
+        f'<li><a href="{root}{href}"{" aria-current=\"page\"" if current == key else ""}>{e(label)}</a></li>'
+        for key, href, label in tabs
     )
-    home_cur = ' aria-current="page"' if current == "home" else ""
-    return f"""<header class="masthead gutter">
-  <div class="wrap">
-    <div class="dateline"><span>{jp_date(up.date())}　{e(data.get('issue',''))}</span><span>毎朝更新｜{up.hour}時{up.minute:02d}分 更新</span></div>
-    <div class="title-row">
-      <p class="logo"><a href="{root}index.html"><span class="naniwa">なにわ</span>介護ニュース</a></p>
-      <p class="motto">大阪の介護・障がい福祉の事業所のための、毎朝更新のまとめ。国・大阪府・大阪市の発表を、出典と「事業所がすること」つきで。</p>
-    </div>
+    return f"""<header class="bar">
+  <div class="col">
+    <p class="logo"><a href="{root}index.html"><span class="naniwa">なにわ</span>介護ニュース</a></p>
+    <span class="upd">{up.month}/{up.day} {up.hour}:{up.minute:02d} 更新</span>
+    <details class="menu"><summary aria-label="メニュー"><span></span></summary>
+      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">編集方針</a></li><li><a href="{root}feed.xml">RSS（新着のお知らせ）</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
+    </details>
   </div>
 </header>
-<nav class="cats gutter" aria-label="分野"><ul><li><a href="{root}index.html"{home_cur}>トップ</a></li>{cats}<li><a href="{root}about.html"{' aria-current="page"' if current == 'about' else ''}>編集方針</a></li></ul></nav>
+<nav class="col" aria-label="分野"><div class="tabs"><ul>{tab_html}</ul></div></nav>
 """
-
 
 def tags_html(it, today):
     out = []
@@ -115,21 +114,16 @@ def tags_html(it, today):
 
 
 def entry_html(it, today, root):
-    href = f'{root}articles/{e(it["id"])}.html'
-    todo = f'<div class="todo"><b>事業所がすること</b>{e(it["todo"])}</div>' if it.get("todo") else ""
-    upd = f'<div class="when">{e(it["updatedNote"])}</div>' if it.get("updatedNote") else ""
-    return f"""<article class="entry" id="{e(it['id'])}" data-topic="{e(' '.join(it.get('topics', [])))}" data-role="{e(' '.join(it.get('roles', [])))}">
-  <div class="when"><strong>{e(it.get('when'))}</strong>{e(it.get('whenNote'))}</div>
-  <div class="body">
-    {tags_html(it, today)}
-    <h3><a href="{href}">{e(it['title'])}</a></h3>
-    <p>{e(it['summary'])}</p>
-    {todo}
-    {upd}
-    <a class="more" href="{href}">出典と詳しい内容を見る</a>
-  </div>
-</article>"""
-
+    added = it.get("addedAt")
+    new = added and (today - date.fromisoformat(added)).days < NEW_DAYS
+    meta = [f"<span>{e(it.get('when'))}</span>"]
+    if new:
+        meta.insert(0, '<span class="badge new">NEW</span>')
+    if it.get("status"):
+        meta.append(f'<span class="badge wait">{e(it["status"])}</span>')
+    if it.get("updatedNote"):
+        meta.append(f"<span>{e(it['updatedNote'])}</span>")
+    return f'<li data-topic="{e(" ".join(it.get("topics", [])))}"><a href="{root}articles/{e(it["id"])}.html"><span class="t">{e(it["title"])}</span><span class="m">{"".join(meta)}</span></a></li>'
 
 def side_html(data, root):
     cal = ""
@@ -140,116 +134,71 @@ def side_html(data, root):
         for l in data.get("officialLinks", [])
         if safe_url(l.get("url"))
     )
-    return f"""<aside class="side" aria-label="予定と共有">
-  <section class="box"><h2>これからの予定</h2><ul class="cal">{cal}</ul></section>
-  <section class="box"><h2>職場の仲間に送る</h2>
-    <div class="share">
-      <a class="line" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener">LINEで送る</a>
-      <a class="x" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xで共有する</a>
-      <a id="share-fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebookで共有する</a>
-      <button type="button" id="copy">リンクをコピーする</button>
-      <div class="status" id="copy-status" aria-live="polite"></div>
-    </div>
-  </section>
-  <section class="box"><h2>毎朝見ている公式ページ</h2><ul class="links">{links}</ul></section>
-</aside>"""
-
+    return f"""<section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul></section>
+<section class="sub"><h2>職場の仲間に送る</h2>
+  <div class="share">
+    <a class="line" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener">LINEで送る</a>
+    <a class="x" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xで共有する</a>
+    <a id="share-fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebookで共有する</a>
+    <button type="button" id="copy">リンクをコピーする</button>
+    <div class="status" id="copy-status" aria-live="polite"></div>
+  </div>
+</section>
+<section class="sub"><h2>毎朝見ている公式ページ</h2><ul class="links">{links}</ul></section>"""
 
 def footer(data, root):
-    log = "".join(f"<li>{e(l['date'])}　{e(l['text'])}</li>" for l in data.get("log", [])[:7])
-    return f"""<footer class="site gutter">
-  <div class="wrap">
-    <div><h2>なにわ介護ニュース</h2><p>大阪の介護・障がい福祉の事業所のための、毎朝更新のまとめです。</p><p><a href="{root}about.html">編集方針</a>｜<a href="{root}feed.xml">RSS</a></p></div>
-    <div><h2>ご利用にあたって</h2><p>「議論中」は決定ではありません。手続き・金額・期限は、必ずリンク先の公式資料で確かめてください。法令上の判断や個別の相談の代わりにはなりません。</p></div>
-    <div><h2>更新の記録</h2><ul>{log}</ul></div>
-  </div>
-</footer>
+    log = "".join(f"<li>{e(l['date'])}　{e(l['text'])}</li>" for l in data.get("log", [])[:5])
+    return f"""<footer class="site"><div class="col">
+  <h2>なにわ介護ニュース</h2><p>大阪の介護・障がい福祉の事業所のための、毎朝更新のまとめです。<a href="{root}about.html">編集方針</a>｜<a href="{root}feed.xml">RSS</a></p>
+  <h2>ご利用にあたって</h2><p>「議論中」は決定ではありません。手続き・金額・期限は、必ずリンク先の公式資料で確かめてください。法令上の判断や個別の相談の代わりにはなりません。</p>
+  <h2>更新の記録</h2><ul>{log}</ul>
+</div></footer>
 <script src="{root}assets/app.js" defer></script>
 </body>
 </html>
 """
 
-
 def controls():
-    topic = "".join(f'<button type="button" data-v="{k}" aria-pressed="false">{e(v[0])}</button>' for k, v in TOPICS.items())
-    role = "".join(f'<button type="button" data-v="{k}" aria-pressed="false">{e(v)}</button>' for k, v in ROLES.items())
-    return f"""<div class="controls">
-  <div class="search"><label for="q" class="skip">記事を探す</label><input id="q" type="search" placeholder="キーワードで探す（例：処遇改善、移動支援）" autocomplete="off"></div>
-  <span class="label" id="lb-topic">分野で絞り込む</span>
-  <div class="chips" role="group" aria-labelledby="lb-topic" data-group="topic"><button type="button" data-v="all" aria-pressed="true">すべて</button>{topic}</div>
-  <span class="label" id="lb-role">あなたの立場で絞り込む</span>
-  <div class="chips" role="group" aria-labelledby="lb-role" data-group="role"><button type="button" data-v="all" aria-pressed="true">すべての人</button>{role}</div>
-  <span class="count" id="count" aria-live="polite"></span>
-</div>"""
-
+    return ""
 
 def sorted_items(data):
     return sorted(data["items"], key=lambda it: (it.get("addedAt", ""), it.get("date", "")), reverse=True)
 
 
+GROUPS = [("全国", "国の動き", "kuni", "厚生労働省・国の審議会"), ("大阪府", "大阪府", "fu", "府のお知らせ・補助金"), ("大阪市", "大阪市", "shi", "市のお知らせ・指導")]
+
+
 def build_index(site, data, today):
     items = sorted_items(data)
     byid = {it["id"]: it for it in items}
-    feat = byid.get(data.get("featured")) or items[0]
     m = data.get("morning", {})
     checked = "".join(f"<li>{e(c)}</li>" for c in m.get("checked", []))
-    points = "".join(
-        f'<div class="point"><div class="big">{e(p["big"])}</div><div><h3><a href="articles/{e(p["link"])}.html">{e(p["title"])}</a></h3><p>{e(p["text"])}</p></div></div>'
-        for p in data.get("points", [])
+    picks = "".join(
+        f'<li><a href="articles/{e(p["link"])}.html"><span class="pickrow"><span class="big">{e(p["big"])}</span><span class="t">{e(p["title"])}</span></span></a></li>'
+        for p in data.get("points", []) if p.get("link") in byid
     )
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": site["name"],
-        "url": site["baseUrl"],
-        "description": site["description"],
-        "inLanguage": "ja",
-    }
-    listld = {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"}
-            for i, it in enumerate(items)
-        ],
-    }
-    extra = "\n".join(
-        f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")}</script>'
-        for x in (ld, listld)
-    )
+    groups = ""
+    for region, title, cls, note in GROUPS:
+        rows = "".join(entry_html(it, today, "") for it in items if (it.get("region") or "全国") == region)
+        if rows:
+            groups += f'<section class="group {cls}"><h2 class="ghead">{e(title)} <small>{e(note)}</small></h2><ul class="rows">{rows}</ul></section>'
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
+    listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
+    extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")}</script>' for x in (ld, listld))
     title = f"{site['name']}｜大阪の介護・障がい福祉の最新情報を毎朝まとめ"
     out = head(site, title, site["description"], "", "", extra=extra)
     out += masthead(site, data, "", "home")
-    out += f"""<main id="main" class="gutter"><div class="wrap">
-<section class="morning" aria-label="けさの確認">
-  <span class="badge">けさの確認</span>
-  <p>{e(m.get('summary'))}</p>
-  <div class="meta">新着・更新 {e(m.get('newCount', 0))}件</div>
-  <details><summary>確認した情報源を見る</summary><ul>{checked}</ul></details>
-</section>
-<div class="front">
-  <article class="lead">
-    <span class="kicker">きょうのトップ</span>
-    {tags_html(feat, today)}
-    <h2><a href="articles/{e(feat['id'])}.html">{e(feat['title'])}</a></h2>
-    <p>{e(feat['summary'])}</p>
-    <div class="todo"><b>事業所がすること</b>{e(feat.get('todo'))}</div>
-  </article>
-  <section class="points" aria-labelledby="h-points"><h2 id="h-points">3分でわかる要点</h2>{points}</section>
+    out += f"""<main id="main" class="col">
+<section class="morning" aria-label="けさの確認"><b>けさの確認</b>{e(m.get('summary'))}<div class="meta">新着・更新 {e(m.get('newCount', 0))}件</div><details><summary>確認した情報源を見る</summary><ul>{checked}</ul></details></section>
+<div class="board">
+  <section class="group pick"><h2 class="ghead">3分でわかる要点</h2><ul class="rows">{picks}</ul></section>
+  {groups}
 </div>
-<div class="layout">
-  <section aria-labelledby="h-list">
-    <h2 class="sec-title" id="h-list">ニュースと役立つ情報 <small>新しい順</small></h2>
-    {controls()}
-    <div class="list">{''.join(entry_html(it, today, '') for it in items)}</div>
-  </section>
-  {side_html(data, '')}
-</div>
-</div></main>
+{side_html(data, '')}
+</main>
 """
     out += footer(data, "")
     write("index.html", out)
-
 
 def build_category(site, data, today, key):
     name, desc = TOPICS[key]
@@ -257,18 +206,14 @@ def build_category(site, data, today, key):
     title = f"{name}のニュース｜{site['name']}"
     out = head(site, title, f"{desc}。大阪の介護・障がい福祉の事業所向けに毎朝更新。", f"category/{key}.html", "../")
     out += masthead(site, data, "../", key)
-    out += f"""<main id="main" class="gutter"><div class="wrap"><div class="layout">
-  <section aria-labelledby="h-cat">
-    <h1 class="sec-title" id="h-cat">{e(name)} <small>{len(items)}本</small></h1>
-    <p>{e(desc)}を、出典つきでまとめています。</p>
-    <div class="list">{''.join(entry_html(it, today, '../') for it in items) or '<p>まだ記事はありません。</p>'}</div>
-  </section>
-  {side_html(data, '../')}
-</div></div></main>
+    rows = "".join(entry_html(it, today, "../") for it in items) or "<li>まだ記事はありません。</li>"
+    out += f"""<main id="main" class="col">
+<div class="board"><section class="group"><h1 class="ghead">{e(name)} <small>{len(items)}本</small></h1><ul class="rows">{rows}</ul></section></div>
+{side_html(data, '../')}
+</main>
 """
     out += footer(data, "../")
     write(f"category/{key}.html", out)
-
 
 def build_article(site, data, today, it):
     path = f"articles/{it['id']}.html"
@@ -309,7 +254,7 @@ def build_article(site, data, today, it):
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
     out += masthead(site, data, "../")
     upd = f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
-    out += f"""<main id="main" class="gutter"><div class="wrap"><div class="layout">
+    out += f"""<main id="main" class="col">
 <article class="article">
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ 記事</div>
   {tags_html(it, today)}
@@ -322,7 +267,7 @@ def build_article(site, data, today, it):
   <section class="related"><h2>関連する記事</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
 {side_html(data, '../')}
-</div></div></main>
+</main>
 """
     out += footer(data, "../")
     write(path, out)
@@ -331,7 +276,7 @@ def build_article(site, data, today, it):
 def build_about(site, data):
     out = head(site, f"編集方針｜{site['name']}", "なにわ介護ニュースの編集方針と、情報の集め方・確かめ方。", "about.html", "")
     out += masthead(site, data, "", "about")
-    out += """<main id="main" class="gutter"><div class="wrap page">
+    out += """<main id="main" class="col"><div class="page">
 <h1>編集方針</h1>
 <p>なにわ介護ニュースは、大阪の介護・障がい福祉の事業所で働く人のための、毎朝更新のまとめサイトです。忙しい朝でも、ここを見れば今日知っておきたいことが3分でわかる、を目指しています。</p>
 <h2>毎朝確かめていること</h2>
@@ -355,7 +300,7 @@ def build_about(site, data):
 def build_404(site, data):
     out = head(site, f"ページが見つかりません｜{site['name']}", "お探しのページは見つかりませんでした。", "404.html", "/naniwa-kaigo-news/")
     out += masthead(site, data, "/naniwa-kaigo-news/")
-    out += '<main id="main" class="gutter"><div class="wrap page"><h1>ページが見つかりません</h1><p>記事の場所が変わったか、削除された可能性があります。<a href="/naniwa-kaigo-news/index.html">トップページ</a>から探してください。</p></div></main>'
+    out += '<main id="main" class="col"><div class="page"><h1>ページが見つかりません</h1><p>記事の場所が変わったか、削除された可能性があります。<a href="/naniwa-kaigo-news/index.html">トップページ</a>から探してください。</p></div></main>'
     out += footer(data, "/naniwa-kaigo-news/")
     write("404.html", out)
 
