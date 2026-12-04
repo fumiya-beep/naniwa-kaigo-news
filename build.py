@@ -64,8 +64,18 @@ def display_date(value, today):
     return jp_date(date.fromisoformat(value), today) if value else ""
 
 
+def ga_tag(site):
+    ga = site.get("gaId", "")
+    if not ga:
+        return ""
+    return ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + ga + '"></script>\n'
+            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+            "gtag('js',new Date());gtag('config','" + ga + "');</script>\n")
+
+
 def head(site, title, desc, path, root, kind="website", extra=""):
     url = site["baseUrl"] + path
+    ga = ga_tag(site)
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -92,7 +102,7 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css">
 {extra}
-</head>
+{ga}</head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 """
@@ -411,6 +421,16 @@ def build_guide(site, data, g):
     write(path, out)
 
 
+def analytics_note(site):
+    out = '<h2>アクセス解析について</h2>'
+    if site.get("gaId"):
+        out += ('<p>よく読まれている記事を知り、記事をよりよくするために、Googleアナリティクスを使っています。'
+                'Cookieを使って、見られたページ・おおまかな地域・使っている機器などを集めます。お名前など、あなたが誰かが分かる情報は集めていません。'
+                'Googleによるデータの扱いは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのページ</a>をご覧ください。</p>')
+    out += '<p>記事ごとの閲覧数と「いいね」の数は、無料のカウンターサービスで数えています。個人が分かる情報は送っていません。</p>'
+    return out
+
+
 def build_about(site, data):
     out = head(site, f"このサイトについて｜{site['name']}", "なにわ介護ニュースってどんなサイト？情報の集め方と、書き方のルール。", "about.html", "")
     out += masthead(site, data, "", "about")
@@ -426,7 +446,7 @@ def build_about(site, data):
 <p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護情報基盤や介護サービス情報の公表のページ、それから新聞や専門サイトの記事です。数字や日付は、国・府・市の資料で確かめてからのせています。新しいお知らせがない日も「たこやんのひとこと」でお知らせしています。</p>
 <h2>続報とまちがい</h2>
 <p>続きのニュースが出たら、元の記事を書き直して「続報を反映」とのせます。まちがいに気づいたら、すぐ直して、直したことを記事に書きます。</p>
-</div></main>
+""" + analytics_note(site) + """</div></main>
 """
     out += footer(data, "")
     write("about.html", out)
@@ -475,6 +495,8 @@ def build_feeds(site, data):
 
 
 def check(data, pages=False):
+    ga = data["site"].get("gaId", "")
+    assert not ga or re.fullmatch(r"G-[A-Z0-9]{4,15}", ga), "gaId は G- で始まる測定IDにする"
     if pages:
         for folder, items in (("articles", data["items"]), ("guides", data.get("guides", []))):
             for item in items:
