@@ -136,6 +136,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .tag.osaka { background: var(--coral-soft); color: var(--coral); }
 .tag.wait { background: var(--sun-soft); color: #8a5f00; }
 .tag.new { background: var(--sun); color: #2b2d42; }
+/* 一覧では各地域の最初のNEWだけを控えめに強調する。 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rows li:has(.badge.new):not(:has(.badge.new) ~ li) .badge.new,
+  .article .tag.new { animation: new-glow 2s ease-in-out infinite; }
+}
+@keyframes new-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 200, 61, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 200, 61, .35); }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .badge.new, .tag.new { animation: none; }
+}
 .dates { font-size: .82rem; color: var(--ink-sub); font-variant-numeric: tabular-nums; }
 .summary { font-size: 1.05rem; line-height: 1.95; margin: 0; }
 .todo { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .6rem; align-items: start; background: var(--mint-soft); border-radius: var(--radius); padding: .75rem .9rem; font-size: .97rem; }
