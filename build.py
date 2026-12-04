@@ -281,6 +281,9 @@ def sections_html(it):
     for sec in it.get("body", []):
         out += f'<section class="sec"><h2>{e(sec["h"])}</h2>'
         out += "".join(f"<p>{e(x)}</p>" for x in sec.get("p", []))
+        if sec.get("img"):
+            img = sec["img"]
+            out += f'<img class="sec-illust" src="../{e(img["src"])}" alt="{e(img["alt"])}">'
         if sec.get("list"):
             out += '<ul class="pt">' + "".join(f"<li>{e(x)}</li>" for x in sec["list"]) + "</ul>"
         t = sec.get("table")
@@ -533,6 +536,11 @@ def check(data, pages=False):
             assert sec.get("h"), f"{it['id']} の本文に見出しのない節があります"
             for x in sec.get("p", []) + sec.get("after", []):
                 assert len(x) <= 140, f"{it['id']} の段落が長すぎます（140字まで）：{x[:20]}…"
+            img = sec.get("img")
+            if img:
+                src = img.get("src", "")
+                assert src.startswith("assets/") and ".." not in src.split("/") and os.path.isfile(os.path.join(HERE, src)), f"{it['id']} の画像がありません: {src}"
+                assert img.get("alt"), f"{it['id']} の画像に alt がありません"
             t = sec.get("table")
             if t:
                 assert all(len(r) == len(t["head"]) for r in t["rows"]), f"{it['id']} の表の列の数がそろっていません"

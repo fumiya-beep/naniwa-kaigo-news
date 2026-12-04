@@ -269,3 +269,5 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 @keyframes likes-burst { to { transform:rotate(calc(var(--i) * 60deg)) translateY(-65px); opacity:0; } }
 @media (prefers-reduced-motion:reduce) { .likes-effects span { animation:none; display:none; } }
 .likes-count:not(:empty)::before { content:"♥ "; color:#ed7053; }
+
+.sec-illust { display: block; width: 100%; height: auto; border-radius: 14px; }
