@@ -24,27 +24,33 @@
     direction = next === sort ? -direction : (next === 'title' || next === 'type' ? 1 : -1);
     sort = next; render();
   }));
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   async function get(key) {
-    try {
-      const response = await fetch('https://abacus.jasoncameron.dev/get/naniwa-kaigo-news/' + key);
-      if (response.status === 404) return 0;
-      if (!response.ok) return null;
-      const data = await response.json();
-      return Number.isFinite(data.value) && data.value >= 0 ? data.value : null;
-    } catch (_) { return null; }
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const response = await fetch('https://abacus.jasoncameron.dev/info/naniwa-kaigo-news/' + key, {cache: 'no-store'});
+        if (response.status === 429) { await wait(11000); continue; }
+        if (!response.ok) { await wait(2000); continue; }
+        const data = await response.json();
+        if (data.exists === false) return 0;
+        return Number.isFinite(data.value) && data.value >= 0 ? data.value : null;
+      } catch (_) { await wait(2000); }
+    }
+    return null;
   }
   async function load() {
-    let failures = 0;
+    const failed = [];
     for (const item of items) {
       item.views = await get('view-' + encodeURIComponent(item.id));
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await wait(450);
       item.likes = await get('like-' + encodeURIComponent(item.id));
-      await new Promise(resolve => setTimeout(resolve, 300));
-      if (item.views === null || item.likes === null) failures++;
+      await wait(450);
+      if (item.views === null || item.likes === null) failed.push(item.title);
+      status.textContent = '読み込み中…（' + (items.indexOf(item) + 1) + '／' + items.length + '）';
       item.rate = item.views > 0 && item.likes !== null ? item.likes / item.views : null;
       render();
     }
-    status.textContent = failures ? '取得できなかった項目があります。' : '取得しました。';
+    status.textContent = failed.length ? '読めなかった記事が' + failed.length + '件あります（少し待ってページを開き直してください）：' + failed.join('、') : 'すべて読み込みました。0は、まだ一度も数えられていない記事です。';
   }
   render(); load();
 })();
