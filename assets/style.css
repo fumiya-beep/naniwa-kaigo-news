@@ -27,6 +27,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; background: var(--card); padding: .3rem .8rem; z-index: 30; }
 .col { max-width: 760px; margin: 0 auto; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+.answer { display: flex; align-items: flex-start; gap: .75rem; margin: 1rem 0; padding: 1rem; background: var(--sun-soft); border: 2px solid var(--sun); border-radius: var(--radius); }
+.answer img { width: 48px; height: 48px; flex: none; }
+.answer div { min-width: 0; overflow-wrap: anywhere; }
+.answer h2 { margin: 0 0 .25rem; font-size: 1rem; line-height: 1.5; }
+.answer p { margin: 0; font-weight: 700; }
 
 /* 上の帯 */
 .bar { position: sticky; top: 0; z-index: 20; background: var(--coral); color: #fff; padding-top: env(safe-area-inset-top, 0px); box-shadow: 0 3px 0 rgba(0,0,0,.06); }
