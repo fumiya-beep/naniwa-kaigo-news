@@ -16,6 +16,7 @@
       const response = await fetch(base + action + '/' + key + counter + '-' + encodeURIComponent(id));
       if (!response.ok) return null;
       const data = await response.json();
+      if (data.exists === false) return 0;
       return Number.isFinite(data.value) && data.value >= 0 ? data.value : null;
     } catch (_) { return null; }
   }
@@ -28,7 +29,7 @@
     }
   }
   init();
-  request('get', 'like').then(value => { if (value !== null && !liked) count.textContent = value; else if (value !== null && !count.textContent) count.textContent = value; });
+  request('info', 'like').then(value => { if (value !== null && !liked) count.textContent = value; else if (value !== null && !count.textContent) count.textContent = value; });
   button.addEventListener('click', async () => {
     if (liked || button.disabled) return;
     button.disabled = true;
