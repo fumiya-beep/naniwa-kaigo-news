@@ -270,6 +270,12 @@ def body_html(it):
     return out
 
 
+def answer_html(it):
+    if not it.get("answer"):
+        return ""
+    return f'''<section class="answer"><img src="../assets/chara/idea.svg" alt=""><div><h2>つまり、こういうこと</h2><p>{e(it["answer"])}</p></div></section>'''
+
+
 def sections_html(it):
     out = ""
     for sec in it.get("body", []):
@@ -342,6 +348,7 @@ def build_article(site, data, today, it):
   {tags_html(it, today)}
   {topic_illust(it, "../")}
   <h1>{e(it['title'])}</h1>
+  {answer_html(it)}
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(display_date(it.get('addedAt'), today))}{upd}</div>
   {body_html(it)}
   <p class="summary">{e(it['summary'])}</p>
@@ -404,6 +411,7 @@ def build_guide(site, data, g):
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ <a href="../index.html#matome">保存版まとめ</a></div>
   <img class="eyecatch" src="../assets/illust/{e(g['illust'])}" alt="" width="480" height="270">
   <h1>{e(g['title'])}</h1>
+  {answer_html(g)}
   <div class="dates">{jp_date(date.fromisoformat(g['asOf']), today)}時点の情報</div>
   {body_html(g)}
   <p class="summary">{e(g['summary'])}</p>
@@ -518,6 +526,8 @@ def check(data, pages=False):
     gids = [g["id"] for g in data.get("guides", [])]
     assert len(gids) == len(set(gids)), "まとめのidが重複しています"
     for it in data.get("items", []) + data.get("guides", []):
+        assert isinstance(it.get("answer"), str) and it["answer"].strip(), f"{it['id']} に answer がありません"
+        assert len(it["answer"]) <= 80, f"{it['id']} の answer が長すぎます（80字まで）"
         assert len(it.get("three", [])) in (0, 3), f"{it['id']} のざっくり3行が3行ではありません"
         for sec in it.get("body", []):
             assert sec.get("h"), f"{it['id']} の本文に見出しのない節があります"
