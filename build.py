@@ -229,7 +229,7 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 
 def masthead(site, data, root, current=""):
     up = datetime.fromisoformat(data["updatedAt"]).astimezone(JST)
-    tabs = [("home", "index.html", "TOP")] + [(k, f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("jiten", "jiten/index.html", "ことば辞典"), ("about", "about.html", "このサイトについて")]
+    tabs = [("home", "index.html", "TOP")] + [(k, f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("jiten", "jiten/index.html", "ことば辞典"), ("shorui", "shorui/index.html", "書類ナビ"), ("about", "about.html", "このサイトについて")]
     tab_html = "".join(
         f'<li><a href="{root}{href}"{CURRENT if current == key else ""}>{e(label)}</a></li>'
         for key, href, label in tabs
@@ -240,7 +240,7 @@ def masthead(site, data, root, current=""):
     <p class="logo"><a href="{root}index.html">なにわ介護ニュース<small>大阪の介護・障がい福祉ニュースまとめ</small></a></p>
     <span class="upd">{up.month}月{up.day}日 {up.hour}:{up.minute:02d}</span>
     <details class="menu"><summary aria-label="メニュー"><span></span></summary>
-      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}jiten/index.html">ことば辞典</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
+      <ul><li><a href="{root}index.html">トップ</a></li><li><a href="{root}about.html">このサイトについて</a></li><li><a href="{root}jiten/index.html">ことば辞典</a></li><li><a href="{root}shorui/index.html">書類ナビ</a></li><li><a href="{root}feed.xml">新着をRSSで受け取る</a></li><li><a href="{root}index.html#matome">保存版まとめ</a></li><li><a href="{root}index.html#yotei">これからの予定</a></li></ul>
     </details>
   </div>
 </header>
@@ -631,6 +631,28 @@ def build_jiten(site, data):
     write('jiten/index.html', out)
 
 
+def load_shorui():
+    with open(os.path.join(HERE, "shorui.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build_shorui(site, data):
+    items = load_shorui()
+    scenes = list(dict.fromkeys(item["scene"] for item in items))
+    buttons = ''.join(f'<button type="button" data-scene="{e(scene)}" aria-pressed="false">{e(scene)}</button>' for scene in scenes)
+    rows = []
+    for item in items:
+        search = ' '.join(item[k] for k in ('name', 'scene', 'service'))
+        note = f'<br><small>{e(item["note"])}</small>' if item.get('note') else ''
+        page = item['page']
+        rows.append(f'<tr data-scene="{e(item["scene"])}" data-search="{e(search)}"><th scope="row">{e(item["name"])}<br><small>{e(item["service"])}</small></th><td>{e(item["scene"])}</td><td>{e(item["who"])}{note}</td><td>{e(item["deadline"]) or "—"}</td><td><a href="{e(page["url"])}" target="_blank" rel="noopener">{e(page["title"])}（新しいタブ）</a></td></tr>')
+    out = head(site, '書類ナビ｜' + site['name'], '介護事業所の届出と様式を探せます。', 'shorui/index.html', '../', extra='<script src="../assets/shorui.js" defer></script>')
+    out += masthead(site, data, '../', 'shorui')
+    out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten"><h1>書類ナビ</h1><p>様式は変わることがあります。出す前に必ず公式ページで最新の様式と期限を確かめてください。</p><p>資料の取得日：2026年12月5日</p><div class="jiten-controls"><label for="shorui-search">書類を検索</label><input id="shorui-search" type="search" placeholder="書類名・場面・サービス" autocomplete="off"><h2>場面から探す</h2><div class="jiten-buttons" id="shorui-scenes"><button type="button" data-scene="" aria-pressed="true">すべて</button>{buttons}</div></div><h2>書類一覧</h2><p id="shorui-empty" hidden>見つかりませんでした。別の言葉でも探してみてください。</p><div class="jiten-table"><table><thead><tr><th scope="col">書類名・サービス</th><th scope="col">こんな時</th><th scope="col">出す先</th><th scope="col">期限</th><th scope="col">様式のページ</th></tr></thead><tbody id="shorui-list">{''.join(rows)}</tbody></table></div></article></div>{side_html(data, '../')}</div></main>'''
+    out += footer(data, '../')
+    write('shorui/index.html', out)
+
+
 def analytics_note(site):
     out = '<h2>アクセス解析について</h2>'
     if site.get("gaId"):
@@ -689,7 +711,7 @@ def build_stats(data):
 def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
-    urls = ["", "about.html", "jiten/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", [])] + [f"articles/{it['id']}.html" for it in items]
+    urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", [])] + [f"articles/{it['id']}.html" for it in items]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: {site['baseUrl']}sitemap.xml\n")
@@ -705,6 +727,8 @@ def build_feeds(site, data):
 
 
 def check(data, pages=False):
+    for item in load_shorui():
+        assert item["page"]["url"].startswith(("https://www.pref.osaka.lg.jp/", "https://www.city.osaka.lg.jp/")), "書類のページURLが不正です"
     terms = GLOSSARY["terms"]
     ids_glossary = [t["id"] for t in terms]
     assert len(ids_glossary) == len(set(ids_glossary)), "辞典のidが重複しています"
@@ -783,6 +807,7 @@ def main():
     for g in data.get("guides", []):
         build_guide(site, data, g)
     build_jiten(site, data)
+    build_shorui(site, data)
     build_about(site, data)
     build_404(site, data)
     build_feeds(site, data)

@@ -1,0 +1,197 @@
+[
+  {
+    "name": "変更届出書（別紙様式第一号（五））（居宅サービス）",
+    "scene": "事業所などの情報が変わった",
+    "who": "大阪市",
+    "service": "居宅サービス",
+    "deadline": "変更があったときから10日以内",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000199860.html",
+      "title": "居宅サービスに係る変更等の各種届出の取扱いについて"
+    },
+    "note": "変更内容により添付書類が必要です。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "変更届出書（別紙様式第二号（四））（居宅介護支援・地域密着型サービス）",
+    "scene": "事業所などの情報が変わった",
+    "who": "大阪市",
+    "service": "居宅介護支援・地域密着型サービス",
+    "deadline": "変更があったときから10日以内",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000199860.html",
+      "title": "居宅サービスに係る変更等の各種届出の取扱いについて"
+    },
+    "note": "変更内容により添付書類が必要です。地域密着型サービスの手続きは大阪市の地域密着型サービスの案内も確認してください。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "廃止（休止）届出書",
+    "scene": "事業を廃止・休止する",
+    "who": "大阪市",
+    "service": "居宅サービス",
+    "deadline": "廃止または休止する1か月前まで",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000199860.html",
+      "title": "居宅サービスに係る変更等の各種届出の取扱いについて"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "再開届出書",
+    "scene": "事業を再開する",
+    "who": "大阪市",
+    "service": "居宅サービス",
+    "deadline": "再開してから10日以内",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000199860.html",
+      "title": "居宅サービスに係る変更等の各種届出の取扱いについて"
+    },
+    "note": "再開前に連絡が必要です。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "介護給付費算定に係る体制等に関する届出書（居宅サービス）",
+    "scene": "加算を新しく取る・変更する",
+    "who": "大阪市",
+    "service": "居宅サービス",
+    "deadline": "算定の前に届出（加算により期限が異なる）",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000199860.html",
+      "title": "居宅サービスに係る変更等の各種届出の取扱いについて"
+    },
+    "note": "加算やサービスによって算定開始時期が異なります。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "指定申請書（居宅サービス・介護予防サービス用）",
+    "scene": "新しく指定を受ける",
+    "who": "大阪市",
+    "service": "居宅サービス・介護予防サービス",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000344639.html",
+      "title": "指定関係様式集（指定居宅サービス事業者、指定居宅介護支援事業者及び指定第1号事業者）"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "指定申請書（居宅介護支援・地域密着型サービス）",
+    "scene": "新しく指定を受ける",
+    "who": "大阪市",
+    "service": "居宅介護支援",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000344639.html",
+      "title": "指定関係様式集（指定居宅サービス事業者、指定居宅介護支援事業者及び指定第1号事業者）"
+    },
+    "note": "このページでは居宅介護支援事業の指定申請書として掲載されています。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "【別紙様式第二号（一）】指定申請書",
+    "scene": "新しく指定を受ける",
+    "who": "大阪市",
+    "service": "地域密着型サービス",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000004456.html",
+      "title": "地域密着型サービス事業者の指定・変更・報告関係様式集"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "【別紙様式二号（四）】変更届出書",
+    "scene": "事業所などの情報が変わった",
+    "who": "大阪市",
+    "service": "地域密着型サービス",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000004456.html",
+      "title": "地域密着型サービス事業者の指定・変更・報告関係様式集"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "【別紙様式二号（三）】廃止（休止）届出書",
+    "scene": "事業を廃止・休止する",
+    "who": "大阪市",
+    "service": "地域密着型サービス",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000004456.html",
+      "title": "地域密着型サービス事業者の指定・変更・報告関係様式集"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "【別紙様式二号（五）】再開届出書",
+    "scene": "事業を再開する",
+    "who": "大阪市",
+    "service": "地域密着型サービス",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000004456.html",
+      "title": "地域密着型サービス事業者の指定・変更・報告関係様式集"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "【別紙様式二号（六）】指定辞退届出書",
+    "scene": "指定を辞退する",
+    "who": "大阪市",
+    "service": "地域密着型サービス",
+    "deadline": "",
+    "page": {
+      "url": "https://www.city.osaka.lg.jp/fukushi/page/0000004456.html",
+      "title": "地域密着型サービス事業者の指定・変更・報告関係様式集"
+    },
+    "note": "",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "第1号様式（整備）",
+    "scene": "業務管理体制を整備した",
+    "who": "大阪府（大阪府知事が届出先の場合）",
+    "service": "介護サービス事業者",
+    "deadline": "遅滞なく",
+    "page": {
+      "url": "https://www.pref.osaka.lg.jp/o090100/jigyoshido/kaigo/gyoumukanritaisei.html",
+      "title": "介護サービス事業者の業務管理体制の整備に関する届出について"
+    },
+    "note": "届出先は事業所の所在地やサービスの種類などで異なります。大阪府知事が届出先となる区分は公式ページを確認してください。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "第1号様式（区分の変更）",
+    "scene": "業務管理体制の届出先が変わった",
+    "who": "変更前と変更後の行政機関（大阪府知事が届出先となる場合を含む）",
+    "service": "介護サービス事業者",
+    "deadline": "遅滞なく",
+    "page": {
+      "url": "https://www.pref.osaka.lg.jp/o090100/jigyoshido/kaigo/gyoumukanritaisei.html",
+      "title": "介護サービス事業者の業務管理体制の整備に関する届出について"
+    },
+    "note": "事業展開地域の変更により届出先区分が変わった場合、変更前と変更後の双方に届出が必要です。",
+    "checked": "2026-12-05"
+  },
+  {
+    "name": "第2号様式（届出事項の変更）",
+    "scene": "業務管理体制の届出事項が変わった",
+    "who": "大阪府（大阪府知事が届出先の場合）",
+    "service": "介護サービス事業者",
+    "deadline": "遅滞なく",
+    "page": {
+      "url": "https://www.pref.osaka.lg.jp/o090100/jigyoshido/kaigo/gyoumukanritaisei.html",
+      "title": "介護サービス事業者の業務管理体制の整備に関する届出について"
+    },
+    "note": "届出先は事業所の所在地やサービスの種類などで異なります。大阪府知事が届出先となる区分は公式ページを確認してください。",
+    "checked": "2026-12-05"
+  }
+]
