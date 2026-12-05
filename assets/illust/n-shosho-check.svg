@@ -7,5 +7,5 @@
 <text x="52" y="153" font-size="21" fill="#4a2c1a">介護：認定の有効期間・負担割合</text>
 <rect x="35" y="178" width="830" height="43" rx="8" fill="#f9d8ad" stroke="#4a2c1a" stroke-width="2"/>
 <text x="52" y="207" font-size="21" fill="#4a2c1a">障がい福祉：サービス種別・支給量・支給決定期間</text>
-<text x="35" y="275" font-size="16" fill="#4a2c1a">出典：厚生労働省「介護情報の各様式」「様式第11号」</text>
+<text x="35" y="275" font-size="16" fill="#4a2c1a">出典：厚生労働省「介護情報の各様式」「負担割合証の様式」「様式第11号」</text>
 </svg>
