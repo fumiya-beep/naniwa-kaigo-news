@@ -2249,6 +2249,334 @@
           "url": "https://www.mhlw.go.jp/content/12300000/001316161.pdf"
         }
       ]
+    },
+    {
+      "id": "tankaigi",
+      "term": "サービス担当者会議",
+      "yomi": "さーびすたんとうしゃかいぎ",
+      "aliases": [
+        "担会"
+      ],
+      "aliasYomi": [
+        "たんかい"
+      ],
+      "category": "現場ことば",
+      "short": "ケアプランに必要な情報を共有し、サービスを調整する会議です。",
+      "detail": [
+        "「担会」は現場での呼び方です。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護報酬に係る留意事項の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12301000/000750738.pdf"
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "term": "アセスメント",
+      "yomi": "あせすめんと",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "利用者の状況を把握し、支援に必要な課題を明らかにすることです。",
+      "detail": [],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護報酬に係る留意事項の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12301000/000750738.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nijikan",
+      "term": "2時間ルール",
+      "yomi": "にじかんるーる",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "訪問介護の間隔と報酬上の所要時間に関する現場での呼び方です。",
+      "detail": [
+        "前回の指定訪問介護からおおむね2時間未満の間隔で次の指定訪問介護が行われた場合、原則として所要時間を合算します。",
+        "緊急時訪問介護加算を算定する場合や、医師が一般に認められた医学的知見に基づき回復の見込みがないと診断した人に訪問介護を提供する場合は除きます。",
+        "一定の要件に該当する20分未満の身体介護中心型は、2時間未満でも合算しません。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護報酬に係る留意事項の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12301000/000750738.pdf"
+        },
+        {
+          "label": "平成24年度介護報酬改定Q&A（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/topics/kaigo/housyu/dl/qa01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nijuppun",
+      "term": "20分ルール",
+      "yomi": "にじゅっぷんるーる",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "訪問介護の20分未満の身体介護中心型に関する現場での呼び方です。",
+      "detail": [
+        "一定の要件に該当する20分未満の身体介護中心型は、前後の訪問介護とおおむね2時間未満でも所要時間を合算せず算定できます。",
+        "その前後の訪問介護同士は、20分未満の身体介護中心型を算定する場合を除き、間隔がおおむね2時間未満なら合算します。",
+        "緊急時訪問介護加算を算定する訪問は、20分未満の身体介護中心型の算定が可能で、前後の訪問との所要時間も合算しません。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護報酬に係る留意事項の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12301000/000750738.pdf"
+        },
+        {
+          "label": "平成24年度介護報酬改定Q&A（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/topics/kaigo/housyu/dl/qa01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mimamori",
+      "term": "自立生活支援・重度化防止のための見守り的援助",
+      "yomi": "じりつせいかつしえんじゅうどかぼうしのためのみまもりてきえんじょ",
+      "aliases": [
+        "見守り的援助"
+      ],
+      "aliasYomi": [
+        "みまもりてきえんじょ"
+      ],
+      "category": "現場ことば",
+      "short": "訪問介護の身体介護に含まれる見守りなどの援助です。",
+      "detail": [
+        "自立を支え、安全を確保しながら、常に介助できる状態で行います。",
+        "移乗時の付き添いや、食事の声かけなどがあります。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "老計第10号の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000201799.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kubunhenkou",
+      "term": "区分変更",
+      "yomi": "くぶんへんこう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "要介護度などの区分を変更することです。",
+      "detail": [
+        "区分変更の申請に伴い、認定調査が行われます。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ninteichousa",
+      "term": "認定調査",
+      "yomi": "にんていちょうさ",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "要介護認定のために、心身の状況を調べることです。",
+      "detail": [
+        "調査結果は、主治医意見書とともに一次判定に使われます。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shujii",
+      "term": "主治医意見書",
+      "yomi": "しゅじいいけんしょ",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "要介護認定の判定に使われる、主治医の意見書です。",
+      "detail": [
+        "介護認定審査会の二次判定で参照されます。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
+    },
+    {
+      "id": "taiihenkan",
+      "term": "体位変換",
+      "yomi": "たいいへんかん",
+      "aliases": [
+        "体交",
+        "体位交換"
+      ],
+      "aliasYomi": [
+        "たいこう",
+        "たいいこうかん"
+      ],
+      "category": "現場ことば",
+      "short": "寝ている人の体の向きを変えることです。",
+      "detail": [
+        "「体交」は現場での呼び方です。",
+        "仰向けから横向きに変えることなどを指します。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "老計第10号の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000201799.pdf"
+        },
+        {
+          "label": "平成24年度介護報酬改定Q&A（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/topics/kaigo/housyu/dl/qa01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "seishiki",
+      "term": "清拭",
+      "yomi": "せいしき",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "体を拭いて清潔にすることです。",
+      "detail": [],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        },
+        {
+          "label": "老計第10号の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000201799.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ijou",
+      "term": "移乗",
+      "yomi": "いじょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "ベッドから車いすへ移るなど、乗り移ることです。",
+      "detail": [
+        "介助が必要かを確認する場面でも使います。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
+    },
+    {
+      "id": "adl",
+      "term": "ADL（日常生活動作）",
+      "yomi": "えーでぃーえる",
+      "aliases": [
+        "ADL",
+        "日常生活動作"
+      ],
+      "aliasYomi": [
+        "にちじょうせいかつどうさ"
+      ],
+      "category": "現場ことば",
+      "short": "寝返りや食事など、日常生活の基本的な動作を指します。",
+      "detail": [
+        "IADLは、調理や買い物など、生活を営むための動作を指す別のことばです。",
+        "支援を考える際に、これらの状況を確認します。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護報酬に係る留意事項の改正通知（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12301000/000750738.pdf"
+        },
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
+    },
+    {
+      "id": "jokusou",
+      "term": "褥瘡",
+      "yomi": "じょくそう",
+      "aliases": [
+        "じょくそう"
+      ],
+      "aliasYomi": [],
+      "category": "現場ことば",
+      "short": "介護の場面では、予防や状態の確認に関わることばです。",
+      "detail": [
+        "「じょくそう」と読みます。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "平成24年度介護報酬改定Q&A（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/topics/kaigo/housyu/dl/qa01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "goen",
+      "term": "誤嚥",
+      "yomi": "ごえん",
+      "aliases": [
+        "誤えん"
+      ],
+      "aliasYomi": [
+        "ごえん"
+      ],
+      "category": "現場ことば",
+      "short": "飲み込みがうまくできず、食物などが肺などに落ち込むことです。",
+      "detail": [
+        "食事や飲み込みの状況を確認する場面で使います。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "認定調査員テキスト2009改訂版（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
     }
   ],
   "compare": [

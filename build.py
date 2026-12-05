@@ -595,7 +595,7 @@ def searchable_body(item):
 def build_jiten(site, data):
     terms = GLOSSARY["terms"]
     byid = {t["id"]: t for t in terms}
-    categories = ["お金・報酬", "人・職種", "認定・区分", "書類・計画", "サービス", "手続き・しくみ", "障がい福祉", "介護ソフト・請求"]
+    categories = ["お金・報酬", "人・職種", "認定・区分", "書類・計画", "サービス", "手続き・しくみ", "障がい福祉", "介護ソフト・請求", "現場ことば"]
     buttons = ''.join(f'<button type="button" data-category="{e(c)}">{e(c)}</button>' for c in categories)
     kana = ''.join(f'<button type="button" data-kana="{c}">{c}</button>' for c in 'あかさたなはまやらわ')
     entries = []
