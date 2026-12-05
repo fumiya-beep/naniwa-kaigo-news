@@ -200,7 +200,7 @@ def sorted_items(data):
     return sorted(data["items"], key=lambda it: (it.get("addedAt", ""), it.get("date", "")), reverse=True)
 
 
-GROUPS = [("全国", "国のうごき", "kuni", "厚労省や国の会議"), ("大阪府", "大阪府のうごき", "fu", "府のお知らせや補助金"), ("大阪市", "大阪市のうごき", "shi", "市のお知らせや指導")]
+GROUPS = [("全国", "厚生労働省のうごき", "kuni", "厚生労働省とその会議"), ("大阪府", "大阪府のうごき", "fu", "府のお知らせや補助金"), ("大阪市", "大阪市のうごき", "shi", "市のお知らせや指導")]
 
 
 def build_index(site, data, today):
@@ -359,7 +359,7 @@ def build_article(site, data, today, it):
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{e(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   {likes_html(it["id"])}
-  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は国・府・市の資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
+  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は厚生労働省・大阪府・大阪市などの資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
   <p class="yougo-link"><a href="../guides/g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
@@ -454,7 +454,7 @@ def build_about(site, data):
 <div><img src="assets/chara/okonomin-normal.svg" alt="おこのみん" width="100" height="100"><p><b>おこのみん</b><br>しっかり者。</p></div>
 </div>
 <h2>情報を集めているところ</h2>
-<p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護情報基盤や介護サービス情報の公表のページ、それから新聞や専門サイトの記事です。数字や日付は、国・府・市の資料で確かめてからのせています。新しいお知らせがない日も「たこやんのひとこと」でお知らせしています。</p>
+<p>厚生労働省（報酬のことを話し合う会議や、介護保険のお知らせ）、大阪府と大阪市の事業所向けのお知らせ、介護情報基盤や介護サービス情報の公表のページ、それから新聞や専門サイトの記事です。数字や日付は、厚生労働省・大阪府・大阪市などの資料で確かめてからのせています。新しいお知らせがない日も「たこやんのひとこと」でお知らせしています。</p>
 <h2>続報とまちがい</h2>
 <p>続きのニュースが出たら、元の記事を書き直して「続報を反映」とのせます。まちがいに気づいたら、すぐ直して、直したことを記事に書きます。</p>
 """ + analytics_note(site) + """</div></main>
