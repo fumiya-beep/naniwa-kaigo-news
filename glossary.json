@@ -1973,18 +1973,15 @@
       "id": "kaigohihokenshasho",
       "term": "介護保険被保険者証",
       "yomi": "かいごほけんひほけんしゃしょう",
-      "aliases": [
-        "被保険者証"
-      ],
-      "aliasYomi": [
-        "ひほけんしゃしょう"
-      ],
+      "aliases": [],
+      "aliasYomi": [],
       "category": "書類・計画",
       "short": "市町村が介護保険の被保険者に交付する証です。",
       "detail": [
+        "「被保険者証」とだけ言うと、病院で見せる健康保険の証（保険証）を指すことが多いです。介護保険の証は「介護保険被保険者証」で、別のものです。",
         "第一号被保険者と、申請した第二号被保険者などに交付されます。様式には要介護状態区分等や認定の有効期間の欄があります。"
       ],
-      "example": "要介護認定の申請書に添付します。被保険者証が未交付の第二号被保険者は添付不要です。",
+      "example": "要介護認定の申請書に添付します。介護保険被保険者証が未交付の第二号被保険者は添付不要です。",
       "related": [
         "kaigofutanwarisho",
         "shogaijukyushasho"
@@ -1997,6 +1994,32 @@
         {
           "label": "介護情報の各様式（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/12301000/001043220.pdf"
+        },
+        {
+          "label": "全国健康保険協会（協会けんぽ）の資料",
+          "url": "https://www.kyoukaikenpo.or.jp/~/media/Files/honbu/event/kohoshizai/41_sogo_hokensyou.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hihokenshasho",
+      "term": "被保険者証",
+      "yomi": "ひほけんしゃしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "ふつうは医療保険の証（健康保険被保険者証、いわゆる保険証）を指すことばです。",
+      "detail": [
+        "介護の現場で「被保険者証」と言うときは、介護保険被保険者証のことがあります。どちらの証か、名前で確かめてください。"
+      ],
+      "example": "",
+      "related": [
+        "kaigohihokenshasho"
+      ],
+      "sources": [
+        {
+          "label": "全国健康保険協会（協会けんぽ）の資料",
+          "url": "https://www.kyoukaikenpo.or.jp/~/media/Files/honbu/event/kohoshizai/41_sogo_hokensyou.pdf"
         }
       ]
     },
