@@ -303,3 +303,30 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 .jiten-banner a { display:block; padding:1rem; text-align:center; background:#ad3e29; color:white; font-size:1.2rem; font-weight:700; border-radius:.5rem; }
 .glossary-link { text-decoration-line:underline; text-decoration-style:dotted; text-decoration-thickness:2px; text-underline-offset:.2em; }
 .glossary-popover { display:inline-block; margin:.3rem; padding:.6rem; background:#fff5da; border:1px solid #a57c47; border-radius:.4rem; font-size:.9em; }
+
+/* 日本語は候補位置で折り返し、長い語は枠からはみ出さない。 */
+h1, h2, h3, .rows .t, .guides .gt, .featured strong, .latest b,
+.answer p, .three li, th, button, .badge, .tag, .jiten-entry summary {
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+h1, h2, h3 { text-wrap: balance; }
+p, li, td { text-wrap: pretty; overflow-wrap: anywhere; }
+.ghead { white-space: nowrap; }
+.guides .ghead .heading-chara { width: 1.6em; height: 1.6em; flex: none; border-radius: 0; }
+.badge, .tag, .k, .jiten-buttons button { white-space: nowrap; }
+.jiten-entry summary.short { white-space: nowrap; }
+.jiten-entry summary small { display: inline; margin-left: .5em; }
+.article, .page, .board, .group, .guides, .tbl { min-width: 0; }
+/* メニューのタブ・ボタンは1行のまま（縮めて折り返さない） */
+.tabs li { flex: none; }
+.tabs a, .tabs li, .menu a, .pill, nav a { white-space: nowrap; text-wrap: nowrap; }
+/* 本文も言葉の切れ目（<wbr>）で折り返す。長すぎる語だけ途中で折る */
+p, li, td, dd, .yougo-link, .dates { word-break: keep-all; overflow-wrap: anywhere; }
+/* 表のマスは列が細く縮まないよう、入りきらない語だけ折る */
+td, th { overflow-wrap: break-word; }
+/* 上の帯の説明文と、404の見出しは1行のまま */
+.bar .logo small { white-space: nowrap; }
+.page h1 { word-break: keep-all; }
+.bar .logo, .bar .logo small { white-space: nowrap; text-wrap: nowrap; }
+/* 一覧の小さな絵の中の文字は、？や！の前で折らない */
+.thumb { overflow-wrap: normal; word-break: keep-all; line-break: strict; }

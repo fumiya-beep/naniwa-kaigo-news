@@ -19,7 +19,7 @@ function walk(dir) {
 walk(root);
 
 // 1行に収まってほしい短い文字（見出し・ボタン・札・メニュー）
-const SHORT_SELECTOR = 'h1, h2, h3, h4, button, .badge, .tag, .pill, nav a, .tabs a, summary, th';
+const SHORT_SELECTOR = 'h1, h2, h3, h4, button, .badge, .tag, .pill, nav a, .tabs a, summary';
 // 最後の行が短すぎないか見る文章
 const TEXT_SELECTOR = 'p, li, td, dd, .card-title, .title, h1, h2, h3';
 
@@ -83,8 +83,18 @@ const TEXT_SELECTOR = 'p, li, td, dd, .card-title, .title, h1, h2, h3';
           const lines = linesOf(el);
           if (lines.length < 2) continue;
           const last = lines[lines.length - 1];
-          if (last.length <= 2 || /^[、。，．）」』】！？・ー…]+$/.test(last)) {
+          // 1文字だけ、または ひらがな・記号だけの短い行（言葉の途中で切れた形）を拾う。
+          // 「届出」「勤続」のような2文字の言葉が送られるのは自然な折り返しなので拾わない。
+          if (last.length === 1 || (last.length <= 3 && /^[\u3041-\u309f、。，．）」』】！？・ー…›]+$/.test(last))) {
             out.push(`最後の行が短い（${name(el)}）：…${lines[lines.length - 2].slice(-8)}／${last}`);
+          }
+        }
+        // 行の頭に閉じかっこ・句読点が来ていないか
+        for (const el of document.querySelectorAll(TEXT_SELECTOR)) {
+          if (!visible(el) || el.querySelector('p, li, td, h1, h2, h3')) continue;
+          const lines = linesOf(el);
+          for (let k = 1; k < lines.length; k++) {
+            if (/^[、。，．）」』】！？]/.test(lines[k])) { out.push(`行の頭に記号（${name(el)}）：…${lines[k-1].slice(-8)}／${lines[k].slice(0, 6)}`); break; }
           }
         }
         if (document.documentElement.scrollWidth > window.innerWidth + 1) {

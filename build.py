@@ -10,6 +10,7 @@ import html
 import json
 import os
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JST = timezone(timedelta(hours=9))
@@ -39,6 +40,116 @@ def e(s):
     return html.escape(str(s or ""), quote=True)
 
 
+# 数字と単位は一まとまりにする。折り返し候補は、文字の種類が変わる所（ひらがな→漢字・カタカナ・数字など、
+# カタカナ⇔漢字）と、句読点・「・」の後、かっこの外側だけ。言葉の途中（障が／い、こと／ば）では折らない。
+_NUMBER = re.compile(r"(?:月)?[0-9０-９]+(?:[.,．][0-9０-９]+)?(?:年|月|日|時間|分|秒|万円|千円|億円|円|％|%|人|件|回|本|か月|ヶ月|割|歳|年度)(?:[0-9０-９]+(?:年|月|日|時間|分|秒))*")
+_OPEN = "「『（【［"
+_CLOSE = "」』）】］"
+_NO_BEFORE = "、。，．！？!?ー〜…・" + _CLOSE
+
+
+def _kind(ch):
+    o = ord(ch)
+    if 0x3041 <= o <= 0x309F:
+        return "hira"
+    if 0x30A0 <= o <= 0x30FF or 0xFF66 <= o <= 0xFF9F:
+        return "kata"
+    if 0x4E00 <= o <= 0x9FFF or ch in "々〆":
+        return "kanji"
+    if ch.isdigit() or ch.isascii() and ch.isalnum() or 0xFF10 <= o <= 0xFF5A:
+        return "alnum"
+    return "other"
+
+
+def wrap_text(text):
+    """HTML本文のテキストに折り返し候補を入れる。入力はエスケープ済み。"""
+    protected = [(m.start(), m.end()) for m in _NUMBER.finditer(text)]
+    inside = lambda i: any(a < i < b for a, b in protected)
+    points = set()
+    for a, b in protected:
+        if a and text[a - 1] not in _OPEN:
+            points.add(a)
+        if b < len(text) and _kind(text[b]) != "hira":
+            points.add(b)
+    for i in range(1, len(text)):
+        prev, ch = text[i - 1], text[i]
+        if inside(i) or ch in _NO_BEFORE or ch in "&;" or prev in "&":
+            continue
+        kp, kc = _kind(prev), _kind(ch)
+        if prev in _CLOSE and kc == "hira":
+            continue  # 「〜」へ・を・は の前では折らない
+        if prev in "、。・，" or prev in _CLOSE or ch in _OPEN:
+            points.add(i)
+        elif kp == "hira" and kc in ("kanji", "kata", "alnum"):
+            # 「お金」「ご利用」の「お」「ご」の後では折らない
+            if prev in "おご" and (i < 2 or _kind(text[i - 2]) != "hira"):
+                continue
+            points.add(i)
+        elif {kp, kc} == {"kata", "kanji"}:
+            points.add(i)
+    # 閉じかっこ・句読点の前には入れない（数字のかたまりの後ろでも）
+    points = {i for i in points if i >= len(text) or text[i] not in _NO_BEFORE}
+    # 文字参照（&amp; など）の途中には入れない
+    for m in re.finditer(r"&[#a-zA-Z0-9]+;", text):
+        points.difference_update(range(m.start() + 1, m.end()))
+    out = []
+    for i, ch in enumerate(text):
+        if i in points and i:
+            out.append("<wbr>")
+        elif i and text[i - 1] in _CLOSE and _kind(ch) == "hira":
+            out.append("\u2060")  # 「〜」へ の間で折れないよう、見えない「つなぎ」を入れる
+        out.append(ch)
+    return "".join(out)
+
+
+class BodyWrap(HTMLParser):
+    """属性・head・スクリプトを変えずに表示文字だけを処理する。"""
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.parts = []
+        self.body = False
+        self.raw = 0
+
+    def handle_starttag(self, tag, attrs):
+        self.parts.append(self.get_starttag_text())
+        if tag == 'body':
+            self.body = True
+        if tag in ('script', 'style'):
+            self.raw += 1
+
+    def handle_startendtag(self, tag, attrs):
+        self.parts.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        self.parts.append(f'</{tag}>')
+        if tag in ('script', 'style'):
+            self.raw -= 1
+        if tag == 'body':
+            self.body = False
+
+    def handle_data(self, data):
+        self.parts.append(wrap_text(data) if self.body and not self.raw else data)
+
+    def handle_entityref(self, name):
+        self.parts.append(f'&{name};')
+
+    def handle_charref(self, name):
+        self.parts.append(f'&#{name};')
+
+    def handle_decl(self, decl):
+        self.parts.append(f'<!{decl}>')
+
+    def handle_comment(self, data):
+        self.parts.append(f'<!--{data}-->')
+
+
+def wrap_html(text):
+    parser = BodyWrap()
+    parser.feed(text)
+    parser.close()
+    return ''.join(parser.parts)
+
+
 def safe_url(u):
     return u if isinstance(u, str) and u.startswith("https://") else None
 
@@ -60,7 +171,7 @@ def write(path, text):
     full = os.path.join(HERE, path)
     os.makedirs(os.path.dirname(full) or HERE, exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(wrap_html(text) if path.endswith(".html") and path != "stats.html" else text)
 
 
 def jp_date(d, today):
@@ -502,7 +613,7 @@ def build_jiten(site, data):
         rel_html = f'<h3>関係する言葉</h3><ul>{related}</ul>' if related else ''
         articles = '<h3>この言葉が出てくる記事・まとめ</h3><ul>' + ''.join(matches) + '</ul>' if matches else ''
         search = ' '.join([t['term'], t['yomi']] + t['aliases'])
-        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><p>{e(t['short'])}</p>{detail}{example}{aliases}{rel_html}{articles}<h3>出典</h3><ul>{sources}</ul></div></details>''')
+        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary class="{'short' if len(t['term'] + t['yomi'] + t['category']) <= 14 else ''}"><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><p>{e(t['short'])}</p>{detail}{example}{aliases}{rel_html}{articles}<h3>出典</h3><ul>{sources}</ul></div></details>''')
     comparisons = ''
     for title in ['よく似た言葉の違い', '介護と障がい福祉の言い方の対応']:
         comparisons += f'<section><h2>{e(title)}</h2>'
@@ -608,6 +719,20 @@ def check(data, pages=False):
     ga = data["site"].get("gaId", "")
     assert not ga or re.fullmatch(r"G-[A-Z0-9]{4,15}", ga), "gaId は G- で始まる測定IDにする"
     if pages:
+        class AttributeCheck(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                for name, value in attrs:
+                    if name == "title":
+                        assert not re.search(r"<wbr\s*/?>", value or "", re.I), "title 属性に wbr があります"
+        for folder, _, files in os.walk(HERE):
+            if any(part.startswith('.') or part in ('node_modules', 'tools') for part in os.path.relpath(folder, HERE).split(os.sep) if part != '.'):
+                continue
+            for name in files:
+                if name.endswith('.html'):
+                    with open(os.path.join(folder, name), encoding='utf-8') as f:
+                        AttributeCheck().feed(f.read())
+        with open(os.path.join(HERE, 'feed.xml'), encoding='utf-8') as f:
+            assert not re.search(r"<wbr\b|&lt;wbr\b", f.read(), re.I), "feed.xml に wbr があります"
         for folder, items in (("articles", data["items"]), ("guides", data.get("guides", []))):
             for item in items:
                 with open(os.path.join(HERE, folder, item["id"] + ".html"), encoding="utf-8") as f:
