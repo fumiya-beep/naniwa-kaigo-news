@@ -283,3 +283,23 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 .likes-count:not(:empty)::before { content:"♥ "; color:#ed7053; }
 
 .sec-illust { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+/* ことば辞典 */
+.jiten { min-width: 0; overflow-wrap: anywhere; }
+.jiten-controls label { display:block; font-weight:700; font-size:1.15rem; }
+.jiten-controls input { width:100%; max-width:100%; min-height:48px; padding:.7rem; font:inherit; border:2px solid #806d61; border-radius:.5rem; }
+.jiten-controls h2 { font-size:1.1rem; margin:1.2rem 0 .5rem; }
+.jiten-buttons { display:flex; flex-wrap:wrap; gap:.45rem; }
+.jiten-buttons button { min-height:44px; padding:.45rem .8rem; font:inherit; border:1px solid #967b6b; border-radius:.5rem; background:#fff; cursor:pointer; }
+.jiten-buttons button[aria-pressed="true"] { background:#a73c25; color:#fff; }
+.jiten-entry { border:1px solid #dcc9bc; border-radius:.5rem; margin:.6rem 0; background:#fff; }
+.jiten-entry[hidden], #jiten-empty[hidden] { display:none; }
+.jiten-entry summary { padding:.9rem; cursor:pointer; font-size:1.15rem; font-weight:700; }
+.jiten-entry summary small { display:block; font-size:.85rem; font-weight:400; }
+.jiten-definition { padding:0 1rem 1rem; }
+.jiten-definition h3 { font-size:1rem; margin:1rem 0 .3rem; }
+.jiten-definition ul { padding-left:1.4rem; }
+.jiten-table { overflow-x:auto; }
+.jiten-banner a { display:block; padding:1rem; text-align:center; background:#ad3e29; color:white; font-size:1.2rem; font-weight:700; border-radius:.5rem; }
+.glossary-link { text-decoration-line:underline; text-decoration-style:dotted; text-decoration-thickness:2px; text-underline-offset:.2em; }
+.glossary-popover { display:inline-block; margin:.3rem; padding:.6rem; background:#fff5da; border:1px solid #a57c47; border-radius:.4rem; font-size:.9em; }
