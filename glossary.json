@@ -1943,12 +1943,8 @@
       "id": "shogaijukyushasho",
       "term": "障害福祉サービス受給者証",
       "yomi": "しょうがいふくしさーびすじゅきゅうしゃしょう",
-      "aliases": [
-        "受給者証"
-      ],
-      "aliasYomi": [
-        "じゅきゅうしゃしょう"
-      ],
+      "aliases": [],
+      "aliasYomi": [],
       "category": "書類・計画",
       "short": "障害福祉サービスの支給決定を受けた人に交付される証です。",
       "detail": [
@@ -1956,7 +1952,7 @@
       ],
       "example": "障害福祉サービスを受けるとき、事業者に提示します。",
       "related": [
-        "kaigofutanwarisho"
+        "jukyushasho"
       ],
       "sources": [
         {
@@ -1976,9 +1972,9 @@
       "aliases": [],
       "aliasYomi": [],
       "category": "書類・計画",
-      "short": "市町村が介護保険の被保険者に交付する証です。",
+      "short": "市町村が第一号被保険者や、要介護認定などを申請した第二号被保険者などに交付する介護保険の証です。",
       "detail": [
-        "「被保険者証」とだけ言うと、病院で見せる健康保険の証（保険証）を指すことが多いです。介護保険の証は「介護保険被保険者証」で、別のものです。",
+        "医療保険の資格を示す証とは別のものです。どの制度の証か、正式な名前で確かめます。",
         "第一号被保険者と、申請した第二号被保険者などに交付されます。様式には要介護状態区分等や認定の有効期間の欄があります。"
       ],
       "example": "要介護認定の申請書に添付します。介護保険被保険者証が未交付の第二号被保険者は添付不要です。",
@@ -1994,10 +1990,6 @@
         {
           "label": "介護情報の各様式（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/12301000/001043220.pdf"
-        },
-        {
-          "label": "全国健康保険協会（協会けんぽ）の資料",
-          "url": "https://www.kyoukaikenpo.or.jp/~/media/Files/honbu/event/kohoshizai/41_sogo_hokensyou.pdf"
         }
       ]
     },
@@ -2008,9 +2000,10 @@
       "aliases": [],
       "aliasYomi": [],
       "category": "書類・計画",
-      "short": "ふつうは医療保険の証（健康保険被保険者証、いわゆる保険証）を指すことばです。",
+      "short": "健康保険の証の正式な名前にも使われることばです（例：国民健康保険被保険者証）。",
       "detail": [
-        "介護の現場で「被保険者証」と言うときは、介護保険被保険者証のことがあります。どちらの証か、名前で確かめてください。"
+        "介護保険の証は「介護保険被保険者証」で、健康保険の証とは別のものです。どの制度の証か、正式な名前で確かめます。",
+        "これまでの健康保険証は2025年12月1日で有効期限が切れ、いまはマイナ保険証か資格確認書を使います。"
       ],
       "example": "",
       "related": [
@@ -2018,8 +2011,16 @@
       ],
       "sources": [
         {
-          "label": "全国健康保険協会（協会けんぽ）の資料",
-          "url": "https://www.kyoukaikenpo.or.jp/~/media/Files/honbu/event/kohoshizai/41_sogo_hokensyou.pdf"
+          "label": "マイナンバーカードの健康保険証利用についてよくある質問（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/stf/newpage_40406.html"
+        },
+        {
+          "label": "国民健康保険被保険者証の有効期限到来前のマイナ保険証及び資格確認書の取扱い等に関する事前周知について（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc9380&dataType=1&pageNo=1"
+        },
+        {
+          "label": "介護保険法施行規則（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82999403&dataType=0&pageNo=1"
         }
       ]
     },
@@ -2598,6 +2599,132 @@
         {
           "label": "認定調査員テキスト2009改訂版（厚生労働省）",
           "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000077237.pdf"
+        }
+      ]
+    },
+    {
+      "id": "jukyushasho",
+      "term": "受給者証",
+      "yomi": "じゅきゅうしゃしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "受給者証には、福祉サービス用や医療費助成用など、複数の種類があります。",
+      "detail": [
+        "名前と制度を確認します。"
+      ],
+      "example": "",
+      "related": [
+        "shogaijukyushasho",
+        "tsushojukyushasho",
+        "jiritsuiryojukyushasho",
+        "shomanjukyushasho",
+        "shogaishairyosho"
+      ],
+      "sources": [
+        {
+          "label": "障がい福祉サービスの利用について（大阪市）",
+          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000613049.html"
+        },
+        {
+          "label": "自立支援医療（精神通院医療）の手引き（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001507767.pdf"
+        },
+        {
+          "label": "小児慢性特定疾病医療費助成（大阪市）",
+          "url": "https://www.city.osaka.lg.jp/kenko/page/0000371478.html"
+        }
+      ]
+    },
+    {
+      "id": "tsushojukyushasho",
+      "term": "障がい児通所受給者証",
+      "yomi": "しょうがいじつうしょじゅきゅうしゃしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "障がい児通所支援に関わる証です。",
+      "detail": [
+        "大阪府の様式には、契約内容や契約支給量の欄があります。"
+      ],
+      "example": "",
+      "related": [
+        "jukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "障がい児通所受給者証の契約内容報告書（大阪府）",
+          "url": "https://www.pref.osaka.lg.jp/documents/63665/g.pdf"
+        }
+      ]
+    },
+    {
+      "id": "jiritsuiryojukyushasho",
+      "term": "自立支援医療受給者証",
+      "yomi": "じりつしえんいりょうじゅきゅうしゃしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "自立支援医療の支給認定に関わる証です。",
+      "detail": [
+        "精神通院医療では、指定自立支援医療機関に提示します。"
+      ],
+      "example": "",
+      "related": [
+        "jukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "自立支援医療（精神通院医療）の手引き（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001507767.pdf"
+        },
+        {
+          "label": "自立支援医療の概要（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12205250/001253009.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shomanjukyushasho",
+      "term": "小児慢性特定疾病医療受給者証",
+      "yomi": "しょうにまんせいとくていしっぺいいりょうじゅきゅうしゃしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "小児慢性特定疾病の医療費助成に関わる証です。",
+      "detail": [
+        "大阪市では、有効期間内の更新申請を説明しています。"
+      ],
+      "example": "",
+      "related": [
+        "jukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "小児慢性特定疾病医療費助成（大阪市）",
+          "url": "https://www.city.osaka.lg.jp/kenko/page/0000371478.html"
+        }
+      ]
+    },
+    {
+      "id": "shogaishairyosho",
+      "term": "障がい者医療証",
+      "yomi": "しょうがいしゃいりょうしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "大阪市の重度障がい者医療費助成で交付される医療証です。",
+      "detail": [
+        "大阪府内の医療機関や薬局などの窓口で提示します。"
+      ],
+      "example": "",
+      "related": [
+        "jukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "重度障がい者医療費助成（大阪市）",
+          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000369437.html"
         }
       ]
     }
