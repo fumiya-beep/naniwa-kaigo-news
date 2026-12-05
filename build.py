@@ -263,17 +263,17 @@ def build_category(site, data, today, key):
     write(f"category/{key}.html", out)
 
 def body_html(it):
-    """記事の本文（ざっくり3行と、見出しごとの説明）を作る。読みやすさのため、段落は短く、箇条書きと表を使う。"""
+    """記事の本文（要点と、見出しごとの説明）を作る。読みやすさのため、段落は短く、箇条書きと表を使う。"""
     out = ""
     if it.get("three"):
-        out += '<section class="three" aria-label="ざっくり3行で"><b>ざっくり3行で</b><ol>' + "".join(f"<li>{e(x)}</li>" for x in it["three"]) + "</ol></section>"
+        out += '<section class="three" aria-label="この記事の要点"><b>この記事の要点</b><ol>' + "".join(f"<li>{e(x)}</li>" for x in it["three"]) + "</ol></section>"
     return out
 
 
 def answer_html(it):
     if not it.get("answer"):
         return ""
-    return f'''<section class="answer"><img src="../assets/chara/idea.svg" alt=""><div><h2>つまり、こういうこと</h2><p>{e(it["answer"])}</p></div></section>'''
+    return f'''<section class="answer"><img src="../assets/chara/idea.svg" alt=""><div><h2>結論</h2><p>{e(it["answer"])}</p></div></section>'''
 
 
 def sections_html(it):
@@ -531,7 +531,7 @@ def check(data, pages=False):
     for it in data.get("items", []) + data.get("guides", []):
         assert isinstance(it.get("answer"), str) and it["answer"].strip(), f"{it['id']} に answer がありません"
         assert len(it["answer"]) <= 80, f"{it['id']} の answer が長すぎます（80字まで）"
-        assert len(it.get("three", [])) in (0, 3), f"{it['id']} のざっくり3行が3行ではありません"
+        assert len(it.get("three", [])) in (0, 3), f"{it['id']} の要点が3つではありません"
         for sec in it.get("body", []):
             assert sec.get("h"), f"{it['id']} の本文に見出しのない節があります"
             for x in sec.get("p", []) + sec.get("after", []):
