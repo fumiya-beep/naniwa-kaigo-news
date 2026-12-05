@@ -524,8 +524,8 @@ def build_article(site, data, today, it):
   {tags_html(it, today)}
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(display_date(it.get('addedAt'), today))}{upd}</div>
   <h1>{e(it['title'])}</h1>
-  <p class="summary">{render(it['summary'])}</p>
-  <p class="summary">{render(it['answer'])}</p>
+  {''.join(f'<p class="summary">{render(p)}</p>' for p in it['summary'].split(chr(10) + chr(10)))}
+  {f'<p class="summary">{render(it["answer"])}</p>' if it.get('answer') and it['answer'] not in it['summary'] else ''}
   {toc_html(it)}
   {sections_html(it, render)}
   {points_html(it, render)}
