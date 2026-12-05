@@ -1912,6 +1912,136 @@
         }
       ],
       "aliasYomi": []
+    },
+    {
+      "id": "kaigofutanwarisho",
+      "term": "介護保険負担割合証",
+      "yomi": "かいごほけんふたんわりあいしょう",
+      "aliases": [
+        "負担割合証"
+      ],
+      "aliasYomi": [
+        "ふたんわりあいしょう"
+      ],
+      "category": "書類・計画",
+      "short": "介護サービスの利用者負担の割合が記載された証です。",
+      "detail": [
+        "様式には、利用者負担の割合、発効期日、有効期限などの欄があります。"
+      ],
+      "example": "介護サービスを受けるとき、事業者や施設に提示します。",
+      "related": [
+        "shogaijukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "介護保険負担割合証の様式（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/05-Shingikai-12301000-Roukenkyoku-Soumuka/0000052316.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shogaijukyushasho",
+      "term": "障害福祉サービス受給者証",
+      "yomi": "しょうがいふくしさーびすじゅきゅうしゃしょう",
+      "aliases": [
+        "受給者証"
+      ],
+      "aliasYomi": [
+        "じゅきゅうしゃしょう"
+      ],
+      "category": "書類・計画",
+      "short": "障害福祉サービスの支給決定を受けた人に交付される証です。",
+      "detail": [
+        "様式には、サービス種別、支給量、支給決定期間や負担上限月額などの欄があります。"
+      ],
+      "example": "障害福祉サービスを受けるとき、事業者に提示します。",
+      "related": [
+        "kaigofutanwarisho"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービス受給者証の様式（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12200000/000763477.xls"
+        },
+        {
+          "label": "介護給付費等の支給決定事務（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/sougoushien/dl/jimu_kaigo003.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kaigohihokenshasho",
+      "term": "介護保険被保険者証",
+      "yomi": "かいごほけんひほけんしゃしょう",
+      "aliases": [
+        "被保険者証"
+      ],
+      "aliasYomi": [
+        "ひほけんしゃしょう"
+      ],
+      "category": "書類・計画",
+      "short": "市町村が介護保険の被保険者に交付する証です。",
+      "detail": [
+        "第一号被保険者と、申請した第二号被保険者などに交付されます。様式には要介護状態区分等や認定の有効期間の欄があります。"
+      ],
+      "example": "要介護認定の申請書に添付します。被保険者証が未交付の第二号被保険者は添付不要です。",
+      "related": [
+        "kaigofutanwarisho",
+        "shogaijukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "介護保険法施行規則（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82999403&dataType=0&pageNo=1"
+        },
+        {
+          "label": "介護情報の各様式（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12301000/001043220.pdf"
+        }
+      ]
+    },
+    {
+      "id": "futangendogakusho",
+      "term": "負担限度額認定証",
+      "yomi": "ふたんげんどがくにんていしょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "書類・計画",
+      "short": "施設や短期入所の食費・居住費などの負担軽減に関わる認定証です。",
+      "detail": [
+        "大阪市では、要件に該当する人が申請し、交付を受けます。"
+      ],
+      "example": "大阪市では、サービス利用前に施設に提示します。",
+      "related": [
+        "kaigohihokenshasho",
+        "kaigofutanwarisho"
+      ],
+      "sources": [
+        {
+          "label": "介護保険負担限度額認定申請書（大阪市）",
+          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000098704.html"
+        }
+      ]
+    },
+    {
+      "id": "sodanshiensenmonin",
+      "term": "相談支援専門員",
+      "yomi": "そうだんしえんせんもんいん",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "人・職種",
+      "short": "障がいのある人の希望などを聞き、サービス利用の計画づくりを支援する人です。",
+      "detail": [
+        "大阪市の利用手続きでは、本人の障がいの状況や生活の希望、サービスの利用意向を聞き取り、計画づくりを支援します。"
+      ],
+      "example": "生活の希望やサービスの利用意向を聞き取ります。",
+      "related": [],
+      "sources": [
+        {
+          "label": "障がい福祉サービスの利用について（大阪市）",
+          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000613049.html"
+        }
+      ]
     }
   ],
   "compare": [
@@ -1966,6 +2096,10 @@
         [
           "サービス等利用計画",
           "障がい福祉のサービスの利用手続きで作る計画です。"
+        ],
+        [
+          "介護保険被保険者証 と 障害福祉サービス受給者証",
+          "前者は介護保険の被保険者に交付され、後者は障害福祉サービスの支給決定を受けた人に交付されます。"
         ]
       ]
     },

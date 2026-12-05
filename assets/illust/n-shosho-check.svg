@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 297" role="img">
+<rect x="2" y="2" width="896" height="293" rx="20" fill="#fff9ee" stroke="#4a2c1a" stroke-width="4"/>
+<text x="35" y="46" font-size="27" font-weight="bold" fill="#4a2c1a">証を受け取ったら確認</text>
+<rect x="35" y="70" width="830" height="43" rx="8" fill="#f9d8ad" stroke="#4a2c1a" stroke-width="2"/>
+<text x="52" y="99" font-size="21" fill="#4a2c1a">証の名前と本人の氏名</text>
+<rect x="35" y="124" width="830" height="43" rx="8" fill="#d9eee6" stroke="#4a2c1a" stroke-width="2"/>
+<text x="52" y="153" font-size="21" fill="#4a2c1a">介護：認定の有効期間・負担割合</text>
+<rect x="35" y="178" width="830" height="43" rx="8" fill="#f9d8ad" stroke="#4a2c1a" stroke-width="2"/>
+<text x="52" y="207" font-size="21" fill="#4a2c1a">障がい福祉：サービス種別・支給量・支給決定期間</text>
+<text x="35" y="275" font-size="16" fill="#4a2c1a">出典：厚生労働省「介護情報の各様式」「負担割合証の様式」「様式第11号」</text>
+</svg>
