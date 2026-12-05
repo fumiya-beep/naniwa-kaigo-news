@@ -2042,6 +2042,225 @@
           "url": "https://www.city.osaka.lg.jp/fukushi/page/0000613049.html"
         }
       ]
+    },
+    {
+      "id": "ichidate",
+      "term": "1立て",
+      "yomi": "いちだて",
+      "aliases": [
+        "1たて",
+        "いちだて",
+        "実績を立てる"
+      ],
+      "aliasYomi": [
+        "いちたて",
+        "いちだて",
+        "じっせきをたてる"
+      ],
+      "category": "介護ソフト・請求",
+      "short": "現場や介護ソフトでの呼び方です。サービス提供実績に「1」の目印を付けて、サービス利用を確定させる処理です。",
+      "detail": [
+        "予定・実績管理表や給付管理票などの実績に「1」を立てます。介護ソフトでは、記録画面のボタン操作で実績に「1」を立てられます。",
+        "介護保険最新情報 Vol.1286では、サービス利用票の予定欄にサービスの提供回数を通常「1」と記載し、実績欄にはサービスを提供した事業所が実績を記載するとしています。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護保険最新情報 Vol.1286（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001271371.pdf"
+        }
+      ]
+    },
+    {
+      "id": "serviceriyouhyou",
+      "term": "サービス利用票",
+      "yomi": "さーびすりようひょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "介護ソフト・請求",
+      "short": "サービスの利用予定や実績を月ごとに記録する、第6表の書類です。",
+      "detail": [],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護保険最新情報 Vol.1286（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001271371.pdf"
+        }
+      ]
+    },
+    {
+      "id": "serviceteikyouhyou",
+      "term": "サービス提供票",
+      "yomi": "さーびすていきょうひょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "介護ソフト・請求",
+      "short": "サービス事業所とやり取りする、サービス利用票に関する書類です。",
+      "detail": [
+        "ケアプランデータ連携標準仕様では「サービス利用票（提供票）」として予定情報と実績情報のやり取りを示しています。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "ケアプランデータ連携標準仕様（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12300000/001316161.pdf"
+        }
+      ]
+    },
+    {
+      "id": "yoteijisseki",
+      "term": "予定と実績",
+      "yomi": "よていとじっせき",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "介護ソフト・請求",
+      "short": "サービスを利用する予定と、実際に提供されたサービスの記録です。",
+      "detail": [
+        "サービス利用票には予定欄と実績欄があります。実績はサービスを提供した事業所が記載します。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護保険最新情報 Vol.1286（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001271371.pdf"
+        }
+      ]
+    },
+    {
+      "id": "riyouhyoubesshihyou",
+      "term": "サービス利用票別表（第7表）",
+      "yomi": "さーびすりようひょうべっぴょう",
+      "aliases": [
+        "サービス利用票別表",
+        "第7表"
+      ],
+      "aliasYomi": [
+        "さーびすりようひょうべっぴょう",
+        "だいななひょう"
+      ],
+      "category": "介護ソフト・請求",
+      "short": "サービス利用票の内容をもとに、支給限度の管理や利用者負担の計算を記載する書類です。",
+      "detail": [],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護保険最新情報 Vol.1286（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001271371.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kyuufukanrihyou",
+      "term": "給付管理票",
+      "yomi": "きゅうふかんりひょう",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "介護ソフト・請求",
+      "short": "保険給付の対象となるサービスの実績管理のために作る書類です。",
+      "detail": [
+        "居宅介護支援事業者は月ごとに実績管理を行い、その結果を国民健康保険連合会に提出します。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護保険最新情報 Vol.1286（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001271371.pdf"
+        }
+      ]
+    },
+    {
+      "id": "gendogakuchouka",
+      "term": "区分支給限度基準額をこえる分（限度額超過）",
+      "yomi": "くぶんしきゅうげんどきじゅんがくをこえるぶん",
+      "aliases": [
+        "限度額超過"
+      ],
+      "aliasYomi": [
+        "げんどがくちょうか"
+      ],
+      "category": "介護ソフト・請求",
+      "short": "区分支給限度基準をこえるサービスの単位数にあたる分です。",
+      "detail": [
+        "サービス利用票別表では、こえる単位数に単位数単価をかけた額を利用者負担の全額負担分として記載します。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "介護保険最新情報 Vol.1286（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/001271371.pdf"
+        }
+      ]
+    },
+    {
+      "id": "henrei",
+      "term": "返戻",
+      "yomi": "へんれい",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "介護ソフト・請求",
+      "short": "請求を審査した結果、返すことです。",
+      "detail": [
+        "障がい福祉の審査では、台帳情報との不整合や報酬の算定ルールに合わない請求などがエラーとなり、返戻として処理されます。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "障害福祉サービス等に係る給付費の審査について（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/05-Shingikai-12601000-Seisakutoukatsukan-Sanjikanshitsu_Shakaihoshoutantou/0000195408.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shogaijissekikiroku",
+      "term": "実績記録票（障がい福祉）",
+      "yomi": "じっせききろくひょう",
+      "aliases": [
+        "サービス提供実績記録票"
+      ],
+      "aliasYomi": [
+        "さーびすていきょうじっせききろくひょう"
+      ],
+      "category": "介護ソフト・請求",
+      "short": "障がい福祉サービスの提供実績を記録する書類です。",
+      "detail": [
+        "居宅介護の様式には、日付、サービスの種類、提供時間などの欄があります。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "サービス提供実績記録票の様式（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12200000-Shakaiengokyokushougaihokenfukushibu/150330-22.pdf"
+        }
+      ]
+    },
+    {
+      "id": "careplandatarenkei",
+      "term": "ケアプランデータ連携",
+      "yomi": "けあぷらんでーたれんけい",
+      "aliases": [],
+      "aliasYomi": [],
+      "category": "介護ソフト・請求",
+      "short": "ケアプランなどの情報を、介護業務ソフトで扱えるデータとして事業所間で共有することです。",
+      "detail": [
+        "標準仕様では、サービス利用票の予定と別表を居宅介護支援事業所からサービス事業所へ送り、実績をサービス事業所から居宅介護支援事業所へ送る方法を示しています。"
+      ],
+      "example": "",
+      "related": [],
+      "sources": [
+        {
+          "label": "ケアプランデータ連携標準仕様（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12300000/001316161.pdf"
+        }
+      ]
     }
   ],
   "compare": [
