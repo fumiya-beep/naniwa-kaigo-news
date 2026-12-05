@@ -87,6 +87,9 @@ def wrap_text(text):
             points.add(i)
         elif {kp, kc} == {"kata", "kanji"}:
             points.add(i)
+    # 長い漢字の続きのあとの「の」では折り返せるようにする（例：日常生活支援総合事業の／ことです）
+    for m in re.finditer(r"[\u4e00-\u9fff々]{6,}の", text):
+        points.add(m.end())
     # 閉じかっこ・句読点の前には入れない（数字のかたまりの後ろでも）
     points = {i for i in points if i >= len(text) or text[i] not in _NO_BEFORE}
     # 文字参照（&amp; など）の途中には入れない
@@ -98,6 +101,8 @@ def wrap_text(text):
             out.append("<wbr>")
         elif i and text[i - 1] in _CLOSE and _kind(ch) == "hira":
             out.append("\u2060")  # 「〜」へ の間で折れないよう、見えない「つなぎ」を入れる
+        elif i and ch in "。、" and _kind(text[i - 1]) in ("hira", "kata", "kanji"):
+            out.append("\u2060")  # 「。」「、」だけが次の行に落ちないよう、前の文字とつなぐ
         out.append(ch)
     return "".join(out)
 
@@ -648,7 +653,7 @@ def build_shorui(site, data):
         rows.append(f'<tr data-scene="{e(item["scene"])}" data-search="{e(search)}"><th scope="row">{e(item["name"])}<br><small>{e(item["service"])}</small></th><td>{e(item["scene"])}</td><td>{e(item["who"])}{note}</td><td>{e(item["deadline"]) or "—"}</td><td><a href="{e(page["url"])}" target="_blank" rel="noopener">{e(page["title"])}（新しいタブ）</a></td></tr>')
     out = head(site, '書類ナビ｜' + site['name'], '介護事業所の届出と様式を探せます。', 'shorui/index.html', '../', extra='<script src="../assets/shorui.js" defer></script>')
     out += masthead(site, data, '../', 'shorui')
-    out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten"><h1>書類ナビ</h1><p>様式は変わることがあります。出す前に必ず公式ページで最新の様式と期限を確かめてください。</p><p>資料の取得日：2026年12月5日</p><div class="jiten-controls"><label for="shorui-search">書類を検索</label><input id="shorui-search" type="search" placeholder="書類名・場面・サービス" autocomplete="off"><h2>場面から探す</h2><div class="jiten-buttons" id="shorui-scenes"><button type="button" data-scene="" aria-pressed="true">すべて</button>{buttons}</div></div><h2>書類一覧</h2><p id="shorui-empty" hidden>見つかりませんでした。別の言葉でも探してみてください。</p><div class="jiten-table"><table><thead><tr><th scope="col">書類名・サービス</th><th scope="col">こんな時</th><th scope="col">出す先</th><th scope="col">期限</th><th scope="col">様式のページ</th></tr></thead><tbody id="shorui-list">{''.join(rows)}</tbody></table></div></article></div>{side_html(data, '../')}</div></main>'''
+    out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten"><h1>書類ナビ</h1><p>様式は変わることがあります。出す前に必ず公式ページで最新の様式と期限を確かめてください。</p><p>資料の取得日：2026年12月5日</p><div class="jiten-controls"><label for="shorui-search">書類を検索</label><input id="shorui-search" type="search" placeholder="書類名・場面・サービス" autocomplete="off"><h2>場面から探す</h2><div class="jiten-buttons" id="shorui-scenes"><button type="button" data-scene="" aria-pressed="true">すべて</button>{buttons}</div></div><h2>書類一覧</h2><p id="shorui-empty" hidden>見つかりませんでした。別の言葉でも探してみてください。</p><div class="jiten-table shorui-table"><table><thead><tr><th scope="col">書類名・サービス</th><th scope="col">こんな時</th><th scope="col">出す先</th><th scope="col">期限</th><th scope="col">様式のページ</th></tr></thead><tbody id="shorui-list">{''.join(rows)}</tbody></table></div></article></div>{side_html(data, '../')}</div></main>'''
     out += footer(data, '../')
     write('shorui/index.html', out)
 
