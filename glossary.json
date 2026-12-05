@@ -1912,6 +1912,62 @@
         }
       ],
       "aliasYomi": []
+    },
+    {
+      "id": "kaigofutanwarisho",
+      "term": "介護保険負担割合証",
+      "yomi": "かいごほけんふたんわりあいしょう",
+      "aliases": [
+        "負担割合証"
+      ],
+      "aliasYomi": [
+        "ふたんわりあいしょう"
+      ],
+      "category": "書類・計画",
+      "short": "介護サービスの利用者負担の割合が記載された証です。",
+      "detail": [
+        "様式には、利用者負担の割合、発効期日、有効期限などの欄があります。"
+      ],
+      "example": "介護サービスを受けるとき、事業者や施設に提示します。",
+      "related": [
+        "shogaijukyushasho"
+      ],
+      "sources": [
+        {
+          "label": "介護保険負担割合証の様式（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/05-Shingikai-12301000-Roukenkyoku-Soumuka/0000052316.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shogaijukyushasho",
+      "term": "障害福祉サービス受給者証",
+      "yomi": "しょうがいふくしさーびすじゅきゅうしゃしょう",
+      "aliases": [
+        "受給者証"
+      ],
+      "aliasYomi": [
+        "じゅきゅうしゃしょう"
+      ],
+      "category": "書類・計画",
+      "short": "障害福祉サービスの支給決定を受けた人に交付される証です。",
+      "detail": [
+        "様式には、サービス種別、支給量、支給決定期間や負担上限月額などの欄があります。"
+      ],
+      "example": "障害福祉サービスを受けるとき、事業者に提示します。",
+      "related": [
+        "kaigofutanwarisho"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービス受給者証の様式（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12200000/000763477.xls"
+        },
+        {
+          "label": "介護給付費等の支給決定事務（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/sougoushien/dl/jimu_kaigo003.pdf"
+        }
+      ]
     }
   ],
   "compare": [
