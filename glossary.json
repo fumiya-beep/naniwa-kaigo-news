@@ -10,7 +10,8 @@
       "detail": [],
       "example": "",
       "related": [
-        "chiikikubun"
+        "chiikikubun",
+        "kaigohoushuu"
       ],
       "sources": [
         {
@@ -208,7 +209,9 @@
       "short": "介護で働く人の賃金を上げるための加算。2026年6月から、介護職員以外の人も対象に",
       "detail": [],
       "example": "",
-      "related": [],
+      "related": [
+        "kasan"
+      ],
       "sources": [
         {
           "label": "介護報酬の地域加算（大阪府）",
@@ -273,7 +276,9 @@
       "short": "事業所と同じ建物などに住む人への訪問で、報酬が減るしくみ",
       "detail": [],
       "example": "",
-      "related": [],
+      "related": [
+        "gensan"
+      ],
       "sources": [
         {
           "label": "介護報酬の地域加算（大阪府）",
@@ -407,7 +412,8 @@
       "example": "",
       "related": [
         "houmonkeikaku",
-        "careplan"
+        "careplan",
+        "houmonkaigo"
       ],
       "sources": [
         {
@@ -545,7 +551,8 @@
       "example": "",
       "related": [
         "saseki",
-        "houmonkeikaku"
+        "houmonkeikaku",
+        "kyotakushien"
       ],
       "sources": [
         {
@@ -676,7 +683,10 @@
       "short": "介護保険の認定。要支援1・2と要介護1〜5があり、数字が大きいほど上限も大きい",
       "detail": [],
       "example": "",
-      "related": [],
+      "related": [
+        "yoboushien",
+        "nintei"
+      ],
       "sources": [
         {
           "label": "介護報酬の地域加算（大阪府）",
@@ -741,7 +751,9 @@
       "short": "要支援の人などの訪問・通いのサービスなどを、市町村が行う事業",
       "detail": [],
       "example": "",
-      "related": [],
+      "related": [
+        "houkatsu"
+      ],
       "sources": [
         {
           "label": "介護報酬の地域加算（大阪府）",
@@ -808,7 +820,9 @@
       "short": "障がい福祉で必要な支援の度合い。区分1〜6",
       "detail": [],
       "example": "",
-      "related": [],
+      "related": [
+        "nintei"
+      ],
       "sources": [
         {
           "label": "介護報酬の地域加算（大阪府）",
@@ -1455,7 +1469,726 @@
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
       ]
+    },
+    {
+      "id": "kyotakushien",
+      "term": "居宅介護支援",
+      "yomi": "きょたくかいごしえん",
+      "aliases": [],
+      "category": "サービス",
+      "short": "在宅での暮らしを支える、介護保険のケアマネジメントです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "careplan",
+        "fukushiyougu"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 24ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "houkatsu",
+      "term": "地域包括支援センター",
+      "yomi": "ちいきほうかつしえんせんたー",
+      "aliases": [],
+      "category": "手続き・しくみ",
+      "short": "介護予防のケアマネジメントを行う地域の窓口です。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "sougoujigyou",
+        "yoboushien"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 23ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "yoboushien",
+      "term": "介護予防支援",
+      "yomi": "かいごよぼうしえん",
+      "aliases": [],
+      "category": "サービス",
+      "short": "介護保険の予防給付を行うサービスの一つです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "houkatsu",
+        "youkaigo"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "houmonkaigo",
+      "term": "訪問介護",
+      "yomi": "ほうもんかいご",
+      "aliases": [
+        "ホームヘルプ"
+      ],
+      "category": "サービス",
+      "short": "自宅を訪ねて身体介護などを行う介護保険のサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "saseki",
+        "kyotakukaigo",
+        "teiki",
+        "houmonnyuuyoku"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 12ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tsuushokaigo",
+      "term": "通所介護",
+      "yomi": "つうしょかいご",
+      "aliases": [
+        "デイサービス",
+        "デイ"
+      ],
+      "category": "サービス",
+      "short": "施設に通って利用する介護保険のサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "tsuushoreha"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 12ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tsuushoreha",
+      "term": "通所リハビリテーション",
+      "yomi": "つうしょりはびりてーしょん",
+      "aliases": [
+        "デイケア"
+      ],
+      "category": "サービス",
+      "short": "施設に通って利用する介護保険のサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "tsuushokaigo",
+        "houmonreha"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 12ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "houmonkango",
+      "term": "訪問看護",
+      "yomi": "ほうもんかんご",
+      "aliases": [
+        "訪看"
+      ],
+      "category": "サービス",
+      "short": "自宅を訪ねて行う介護保険のサービスの一つです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "teiki"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shortstay",
+      "term": "短期入所生活介護",
+      "yomi": "たんきにゅうしょせいかつかいご",
+      "aliases": [
+        "ショートステイ",
+        "ショート"
+      ],
+      "category": "サービス",
+      "short": "短い期間、施設に入って利用する介護保険のサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "tokuyou",
+        "tankinyuusho"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 12ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tokuyou",
+      "term": "介護老人福祉施設",
+      "yomi": "かいごろうじんふくししせつ",
+      "aliases": [
+        "特別養護老人ホーム",
+        "特養"
+      ],
+      "category": "サービス",
+      "short": "入所して介護保険のサービスを受ける施設です。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "roken",
+        "shortstay"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 12ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "roken",
+      "term": "介護老人保健施設",
+      "yomi": "かいごろうじんほけんしせつ",
+      "aliases": [
+        "老健"
+      ],
+      "category": "サービス",
+      "short": "入所して介護保険のサービスを受ける施設です。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "tokuyou"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 12ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fukushiyougu",
+      "term": "福祉用具貸与",
+      "yomi": "ふくしようぐたいよ",
+      "aliases": [],
+      "category": "サービス",
+      "short": "福祉用具を借りる介護保険のサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "kyotakushien"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "teiki",
+      "term": "定期巡回・随時対応型訪問介護看護",
+      "yomi": "ていきじゅんかいずいじたいおうがたほうもんかいごかんご",
+      "aliases": [
+        "定巡"
+      ],
+      "category": "サービス",
+      "short": "地域に密着して行う、介護保険の訪問サービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "houmonkaigo",
+        "houmonkango",
+        "shoutaki"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "shoutaki",
+      "term": "小規模多機能型居宅介護",
+      "yomi": "しょうきぼたきのうがたきょたくかいご",
+      "aliases": [
+        "小多機"
+      ],
+      "category": "サービス",
+      "short": "地域に密着して行う介護保険のサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "teiki"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kyotakukaigo",
+      "term": "居宅介護（障がい福祉）",
+      "yomi": "きょたくかいご",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "自宅で入浴や食事の介護、家事などを支えるサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "houmonkaigo",
+        "juudo",
+        "seikatsukaigo"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 1",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "juudo",
+      "term": "重度訪問介護",
+      "yomi": "じゅうどほうもんかいご",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "常に介護が必要な障がいのある人の暮らしを総合的に支えます。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "kyotakukaigo"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 2",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "doukou",
+      "term": "同行援護",
+      "yomi": "どうこうえんご",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "視覚障がいで移動が難しい人に同行し、外出を支えます。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "koudou"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 3",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "koudou",
+      "term": "行動援護",
+      "yomi": "こうどうえんご",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "行動に大きな困難があり、常に介護が必要な人を支えます。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "doukou"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 4",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "shuuroua",
+      "term": "就労継続支援A型",
+      "yomi": "しゅうろうけいぞくしえんえーがた",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "雇用契約などに基づいて働く人に、仕事の機会や訓練を提供します。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "shuuroub",
+        "shuurouikou"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 14",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "shuuroub",
+      "term": "就労継続支援B型",
+      "yomi": "しゅうろうけいぞくしえんびーがた",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "通常の事業所で働くことが難しい人に、仕事の機会や訓練を提供します。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "shuuroua",
+        "shuurouikou"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 15",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "nintei",
+      "term": "要介護認定",
+      "yomi": "ようかいごにんてい",
+      "aliases": [],
+      "category": "認定・区分",
+      "short": "介護の必要な量を、全国共通の基準で判定するしくみです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "youkaigo",
+        "shougaikubun"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 10ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kasan",
+      "term": "加算",
+      "yomi": "かさん",
+      "aliases": [],
+      "category": "お金・報酬",
+      "short": "サービスの体制や利用者の状態に応じ、基本報酬に上乗せするものです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "gensan",
+        "shogukaizen",
+        "kaigohoushuu"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 8ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "gensan",
+      "term": "減算",
+      "yomi": "げんさん",
+      "aliases": [],
+      "category": "お金・報酬",
+      "short": "一定の場合に、介護サービスの報酬が減るしくみです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "kasan",
+        "douitsutatemono",
+        "kaigohoushuu"
+      ],
+      "sources": [
+        {
+          "label": "記事の出典：訪問介護 第277回 資料3（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kaigohoushuu",
+      "term": "介護報酬",
+      "yomi": "かいごほうしゅう",
+      "aliases": [],
+      "category": "お金・報酬",
+      "short": "介護サービスの提供にかかる費用を評価する報酬です。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "kasan",
+        "gensan",
+        "tani",
+        "riyoushafutan"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 8ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "riyoushafutan",
+      "term": "利用者負担",
+      "yomi": "りようしゃふたん",
+      "aliases": [],
+      "category": "お金・報酬",
+      "short": "介護保険のサービス費用のうち、利用者が負担する分です。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "kaigohoushuu"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 7ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "houmonnyuuyoku",
+      "term": "訪問入浴介護",
+      "yomi": "ほうもんにゅうよくかいご",
+      "aliases": [],
+      "category": "サービス",
+      "short": "自宅を訪ねて行う介護保険のサービスの一つです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "houmonkaigo"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "houmonreha",
+      "term": "訪問リハビリテーション",
+      "yomi": "ほうもんりはびりてーしょん",
+      "aliases": [],
+      "category": "サービス",
+      "short": "自宅を訪ねて行う介護保険のサービスの一つです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "tsuushoreha"
+      ],
+      "sources": [
+        {
+          "label": "介護保険制度の概要（厚生労働省） 11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
+        }
+      ]
+    },
+    {
+      "id": "seikatsukaigo",
+      "term": "生活介護",
+      "yomi": "せいかつかいご",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "常に介護が必要な人に、主に昼間、介護や活動の機会を提供します。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "kyotakukaigo",
+        "kyoudouseikatsu"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 6",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "tankinyuusho",
+      "term": "短期入所（障がい福祉）",
+      "yomi": "たんきにゅうしょ",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "施設に短期間入って、介護などの支援を受けるサービスです。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "shortstay"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 7",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "shuurouikou",
+      "term": "就労移行支援",
+      "yomi": "しゅうろういこうしえん",
+      "aliases": [],
+      "category": "障がい福祉",
+      "short": "就職を希望する人に、仕事に必要な訓練や求職の支援をします。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "shuuroua",
+        "shuuroub"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 13",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
+    },
+    {
+      "id": "kyoudouseikatsu",
+      "term": "共同生活援助",
+      "yomi": "きょうどうせいかつえんじょ",
+      "aliases": [
+        "グループホーム（障がい福祉）"
+      ],
+      "category": "障がい福祉",
+      "short": "共同生活をする住まいで、主に夜間、相談や介護などを行います。",
+      "detail": [],
+      "example": "",
+      "related": [
+        "seikatsukaigo"
+      ],
+      "sources": [
+        {
+          "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 18",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
+        }
+      ]
     }
   ],
-  "compare": []
+  "compare": [
+    {
+      "title": "よく似た言葉の違い",
+      "head": [
+        "言葉",
+        "説明"
+      ],
+      "rows": [
+        [
+          "要支援",
+          "日常生活に支援が必要な状態です。"
+        ],
+        [
+          "要介護",
+          "寝たきりや認知症などで介護が必要な状態です。"
+        ],
+        [
+          "加算",
+          "体制や利用者の状態に応じて報酬を上乗せします。"
+        ],
+        [
+          "減算",
+          "一定の場合に報酬が減ります。"
+        ]
+      ]
+    },
+    {
+      "title": "介護と障がい福祉の言い方の対応",
+      "head": [
+        "言葉",
+        "説明"
+      ],
+      "rows": [
+        [
+          "要介護度",
+          "介護の必要な量を認定する区分です。"
+        ],
+        [
+          "障害支援区分",
+          "障がい福祉の支援の度合いを示す区分です。"
+        ],
+        [
+          "訪問介護",
+          "介護保険の訪問サービスです。"
+        ],
+        [
+          "居宅介護",
+          "障がい福祉の自宅での支援です。"
+        ]
+      ]
+    },
+    {
+      "title": "現場の略語",
+      "head": [
+        "略語",
+        "正式な名前",
+        "意味の短い説明"
+      ],
+      "rows": [
+        [
+          "サ責",
+          "サービス提供責任者",
+          "訪問介護計画を作る人です。"
+        ],
+        [
+          "デイ",
+          "通所介護",
+          "通って利用するサービスです。"
+        ],
+        [
+          "訪看",
+          "訪問看護",
+          "自宅を訪ねるサービスです。"
+        ],
+        [
+          "ショート",
+          "短期入所生活介護",
+          "短期間入所するサービスです。"
+        ],
+        [
+          "特養",
+          "介護老人福祉施設",
+          "入所してサービスを受ける施設です。"
+        ],
+        [
+          "老健",
+          "介護老人保健施設",
+          "入所してサービスを受ける施設です。"
+        ],
+        [
+          "定巡",
+          "定期巡回・随時対応型訪問介護看護",
+          "地域に密着した訪問サービスです。"
+        ],
+        [
+          "小多機",
+          "小規模多機能型居宅介護",
+          "地域に密着したサービスです。"
+        ]
+      ]
+    }
+  ]
 }
