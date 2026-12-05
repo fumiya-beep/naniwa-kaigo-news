@@ -270,7 +270,7 @@ def tags_html(it, today):
 def entry_html(it, today, root):
     added = it.get("addedAt")
     new = added and (today - date.fromisoformat(added)).days < NEW_DAYS
-    meta = [f"<span>{e(it.get('when'))}</span>"]
+    meta = [f'<span class="card-tag">{e(TOPICS[topic_key(it)][0])}</span>', f"<span>{e(it.get('when'))}</span>"]
     if new:
         meta.insert(0, '<span class="badge new">NEW</span>')
     if it.get("status"):
@@ -280,7 +280,7 @@ def entry_html(it, today, root):
     region = it.get("region") or "全国"
     tone = {"全国": "kuni", "大阪府": "fu", "大阪市": "shi"}.get(region, "kuni")
     thumb = f'<span class="thumb {tone}"><span>{e(it.get("thumb") or region)}</span></span>'
-    return f'<li data-topic="{e(" ".join(it.get("topics", [])))}"><a href="{root}articles/{e(it["id"])}.html">{thumb}<span class="tx"><span class="t">{e(it["title"])}</span><span class="m">{"".join(meta)}</span></span></a></li>'
+    return f'<li data-topic="{e(" ".join(it.get("topics", [])))}"><a href="{root}articles/{e(it["id"])}.html">{thumb}<span class="tx"><span class="m">{"".join(meta)}</span><span class="t">{e(it["title"])}</span></span></a></li>'
 
 def side_html(data, root):
     cal = ""
@@ -418,32 +418,57 @@ def body_html(it, render=e):
     return out
 
 
+def points_html(it, render=e):
+    points = it.get("three", [])
+    return '<ul class="pt">' + "".join(f"<li>{render(x)}</li>" for x in points) + '</ul>' if points else ""
+
+
 def answer_html(it, render=e):
     if not it.get("answer"):
         return ""
     return f'''<section class="answer"><img src="../assets/chara/idea.svg" alt=""><div><h2>結論</h2><p>{render(it["answer"])}</p></div></section>'''
 
 
+def toc_html(it):
+    sections = it.get("body", [])
+    if not sections:
+        return ""
+    entries = []
+    for i, sec in enumerate(sections, 1):
+        subs = "".join(f'<li><a href="#section-{i}-{j}">{e(sub["h3"])}</a></li>'
+                       for j, sub in enumerate(sec.get("subs", []), 1))
+        nested = f"<ul>{subs}</ul>" if subs else ""
+        entries.append(f'<li><a href="#section-{i}">{i}. {e(sec["h"])}</a>{nested}</li>')
+    return '<nav class="article-toc" aria-label="目次"><p>目次</p><ol>' + "".join(entries) + '</ol></nav>'
+
+
+def section_content(sec, render):
+    out = "".join(f"<p>{render(x)}</p>" for x in sec.get("p", []))
+    if sec.get("img"):
+        img = sec["img"]
+        out += f'<img class="sec-illust" src="../{e(img["src"])}" alt="{e(img["alt"])}">'
+    if sec.get("list"):
+        out += '<ul class="pt">' + "".join(f"<li>{render(x)}</li>" for x in sec["list"]) + "</ul>"
+    t = sec.get("table")
+    if t:
+        head = "".join(f'<th scope="col">{e(x)}</th>' for x in t["head"])
+        rows = "".join("<tr>" + "".join(f'<td data-label="{e(h)}">{render(c)}</td>' for h, c in zip(t["head"], r)) + "</tr>" for r in t["rows"])
+        cap = f"<caption>{e(t['caption'])}</caption>" if t.get("caption") else ""
+        wide = " wide" if len(t["head"]) >= 3 else ""
+        out += f'<div class="tbl{wide}"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    out += "".join(f"<p>{render(x)}</p>" for x in sec.get("after", []))
+    if sec.get("note"):
+        out += f'<p class="note"><img src="../assets/chara/warn.svg" alt="">{render(sec["note"])}</p>'
+    return out
+
+
 def sections_html(it, render=e):
     out = ""
-    for sec in it.get("body", []):
-        out += f'<section class="sec"><h2>{e(sec["h"])}</h2>'
-        out += "".join(f"<p>{render(x)}</p>" for x in sec.get("p", []))
-        if sec.get("img"):
-            img = sec["img"]
-            out += f'<img class="sec-illust" src="../{e(img["src"])}" alt="{e(img["alt"])}">'
-        if sec.get("list"):
-            out += '<ul class="pt">' + "".join(f"<li>{render(x)}</li>" for x in sec["list"]) + "</ul>"
-        t = sec.get("table")
-        if t:
-            head = "".join(f'<th scope="col">{e(x)}</th>' for x in t["head"])
-            rows = "".join("<tr>" + "".join(f'<td data-label="{e(h)}">{render(c)}</td>' for h, c in zip(t["head"], r)) + "</tr>" for r in t["rows"])
-            cap = f"<caption>{e(t['caption'])}</caption>" if t.get("caption") else ""
-            wide = " wide" if len(t["head"]) >= 3 else ""
-            out += f'<div class="tbl{wide}"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-        out += "".join(f"<p>{render(x)}</p>" for x in sec.get("after", []))
-        if sec.get("note"):
-            out += f'<p class="note"><img src="../assets/chara/warn.svg" alt="">{render(sec["note"])}</p>'
+    for i, sec in enumerate(it.get("body", []), 1):
+        out += f'<section class="sec"><h2 id="section-{i}">{i}. {e(sec["h"])}</h2>'
+        out += section_content(sec, render)
+        for j, sub in enumerate(sec.get("subs", []), 1):
+            out += f'<h3 id="section-{i}-{j}">{e(sub["h3"])}</h3>' + section_content(sub, render)
         out += "</section>"
     return out
 
@@ -495,16 +520,15 @@ def build_article(site, data, today, it):
     render = glossary_renderer()
     out += f"""<main id="main" class="col">
 <article class="article topic-{e(topic_key(it))}">
-  <div class="topic-band">{e(TOPICS[topic_key(it)][0])}</div>
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ ニュース</div>
   {tags_html(it, today)}
-  {topic_illust(it, "../")}
-  <h1>{e(it['title'])}</h1>
-  {answer_html(it, render)}
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(display_date(it.get('addedAt'), today))}{upd}</div>
-  {body_html(it, render)}
+  <h1>{e(it['title'])}</h1>
   <p class="summary">{render(it['summary'])}</p>
+  <p class="summary">{render(it['answer'])}</p>
+  {toc_html(it)}
   {sections_html(it, render)}
+  {points_html(it, render)}
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{render(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   {likes_html(it["id"])}
@@ -592,6 +616,9 @@ def searchable_body(item):
     parts.extend(item.get("three", []))
     for sec in item.get("body", []):
         parts.extend(sec.get("p", []) + sec.get("list", []) + sec.get("after", []))
+        for sub in sec.get("subs", []):
+            parts.extend([sub.get("h3", "")] + sub.get("p", []) + sub.get("list", []) + sub.get("after", []))
+            parts.extend(cell for row in sub.get("table", {}).get("rows", []) for cell in row)
         parts.append(sec.get("note", ""))
         parts.extend(cell for row in sec.get("table", {}).get("rows", []) for cell in row)
     return "\n".join(parts)
