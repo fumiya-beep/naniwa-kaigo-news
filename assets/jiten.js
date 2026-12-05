@@ -11,7 +11,7 @@
     entries.forEach(entry => {
       const first = normalize(entry.dataset.yomi)[0] || '';
       const index = 'あかさたなはまやらわ'.indexOf(kana);
-      const show = normalize(entry.dataset.search).includes(query) && (!category || entry.dataset.category === category) && (!kana || rows[index].includes(first));
+      const show = normalize(entry.dataset.search + ' ' + (entry.dataset.aliasYomi || '')).includes(query) && (!category || entry.dataset.category === category) && (!kana || rows[index].includes(first));
       entry.hidden = !show;
       if (show) count++;
     });

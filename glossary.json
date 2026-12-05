@@ -66,7 +66,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "chiikikubun",
@@ -74,7 +75,7 @@
       "yomi": "ちいきくぶん",
       "aliases": [],
       "category": "お金・報酬",
-      "short": "地域ごとの1単位の上乗せの区分。大阪市は2級地で、訪問介護は1単位11.12円",
+      "short": "介護報酬の1単位の金額に、地域やサービスに応じた上乗せをするための区分です。",
       "detail": [],
       "example": "",
       "related": [
@@ -133,7 +134,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kugenshikyuu",
@@ -198,7 +200,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shogukaizen",
@@ -265,7 +268,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "douitsutatemono",
@@ -332,7 +336,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kokkofutan",
@@ -397,17 +402,16 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "saseki",
       "term": "サ責",
       "yomi": "させき",
-      "aliases": [
-        "サービス提供責任者"
-      ],
+      "aliases": [],
       "category": "人・職種",
-      "short": "訪問介護事業所で、訪問介護計画を作り、利用者さんの状態を確かめる人",
+      "short": "訪問介護の計画を作る人です。",
       "detail": [],
       "example": "",
       "related": [
@@ -469,7 +473,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "houmonkeikaku",
@@ -477,7 +482,7 @@
       "yomi": "ほうもんかいごけいかく",
       "aliases": [],
       "category": "書類・計画",
-      "short": "サ責が作る、訪問介護の目標と中身の計画。利用者さんに説明して同意をもらい、渡す",
+      "short": "サ責が作る訪問介護の計画です。",
       "detail": [],
       "example": "",
       "related": [
@@ -537,7 +542,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "careplan",
@@ -557,58 +563,11 @@
       ],
       "sources": [
         {
-          "label": "介護報酬の地域加算（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/kaigoshien/kaigo/chiikikasan.html"
-        },
-        {
-          "label": "地域区分 第262回 介護給付費分科会 資料3（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001733555.pdf"
-        },
-        {
-          "label": "居宅介護サービス費等区分支給限度基準額（厚生労働省の告示）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0267&dataType=0&pageNo=1"
-        },
-        {
-          "label": "介護職員等処遇改善加算の拡充（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/shogu-kaizen/download/5_R8_houshuu_kaitei.pdf"
-        },
-        {
-          "label": "住まいの形態に合わせたサービス提供に係る報酬の在り方（訪問介護）（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
-        },
-        {
-          "label": "国庫負担基準の見直し（令和8年6月〜・厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001684010.pdf"
-        },
-        {
-          "label": "令和8年度 集団指導 資料1 指定後の手続・指導など（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/documents/5608/1.pdf"
-        },
-        {
-          "label": "居宅介護及び重度訪問介護の支給決定基準（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000607262.html"
-        },
-        {
-          "label": "大阪市移動支援事業実施要綱（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
-        },
-        {
-          "label": "介護給付費等の請求に関する命令（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa8466&dataType=0&pageNo=1"
-        },
-        {
-          "label": "障がい福祉サービスに係る総量規制の実施について（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
-        },
-        {
-          "label": "介護情報基盤について（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/stf/newpage_59231.html"
-        },
-        {
-          "label": "介護保険最新情報 Vol.1529（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001730882.pdf"
+          "label": "介護支援専門員について（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000114687.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "joukinkansan",
@@ -673,7 +632,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "youkaigo",
@@ -681,7 +641,7 @@
       "yomi": "ようしえん・ようかいご",
       "aliases": [],
       "category": "認定・区分",
-      "short": "介護保険の認定。要支援1・2と要介護1〜5があり、数字が大きいほど上限も大きい",
+      "short": "介護保険の認定区分です。要支援1・2と要介護1〜5があります。",
       "detail": [],
       "example": "",
       "related": [
@@ -690,58 +650,11 @@
       ],
       "sources": [
         {
-          "label": "介護報酬の地域加算（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/kaigoshien/kaigo/chiikikasan.html"
-        },
-        {
-          "label": "地域区分 第262回 介護給付費分科会 資料3（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001733555.pdf"
-        },
-        {
-          "label": "居宅介護サービス費等区分支給限度基準額（厚生労働省の告示）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0267&dataType=0&pageNo=1"
-        },
-        {
-          "label": "介護職員等処遇改善加算の拡充（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/shogu-kaizen/download/5_R8_houshuu_kaitei.pdf"
-        },
-        {
-          "label": "住まいの形態に合わせたサービス提供に係る報酬の在り方（訪問介護）（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
-        },
-        {
-          "label": "国庫負担基準の見直し（令和8年6月〜・厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001684010.pdf"
-        },
-        {
-          "label": "令和8年度 集団指導 資料1 指定後の手続・指導など（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/documents/5608/1.pdf"
-        },
-        {
-          "label": "居宅介護及び重度訪問介護の支給決定基準（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000607262.html"
-        },
-        {
-          "label": "大阪市移動支援事業実施要綱（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
-        },
-        {
-          "label": "介護給付費等の請求に関する命令（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa8466&dataType=0&pageNo=1"
-        },
-        {
-          "label": "障がい福祉サービスに係る総量規制の実施について（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
-        },
-        {
-          "label": "介護情報基盤について（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/stf/newpage_59231.html"
-        },
-        {
-          "label": "介護保険最新情報 Vol.1529（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001730882.pdf"
+          "label": "介護保険制度の概要（厚生労働省）10ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "sougoujigyou",
@@ -749,7 +662,7 @@
       "yomi": "そうごうじぎょう",
       "aliases": [],
       "category": "サービス",
-      "short": "要支援の人などの訪問・通いのサービスなどを、市町村が行う事業",
+      "short": "介護予防・日常生活支援総合事業のことです。",
       "detail": [],
       "example": "",
       "related": [
@@ -757,58 +670,11 @@
       ],
       "sources": [
         {
-          "label": "介護報酬の地域加算（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/kaigoshien/kaigo/chiikikasan.html"
-        },
-        {
-          "label": "地域区分 第262回 介護給付費分科会 資料3（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001733555.pdf"
-        },
-        {
-          "label": "居宅介護サービス費等区分支給限度基準額（厚生労働省の告示）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0267&dataType=0&pageNo=1"
-        },
-        {
-          "label": "介護職員等処遇改善加算の拡充（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/shogu-kaizen/download/5_R8_houshuu_kaitei.pdf"
-        },
-        {
-          "label": "住まいの形態に合わせたサービス提供に係る報酬の在り方（訪問介護）（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
-        },
-        {
-          "label": "国庫負担基準の見直し（令和8年6月〜・厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001684010.pdf"
-        },
-        {
-          "label": "令和8年度 集団指導 資料1 指定後の手続・指導など（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/documents/5608/1.pdf"
-        },
-        {
-          "label": "居宅介護及び重度訪問介護の支給決定基準（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000607262.html"
-        },
-        {
-          "label": "大阪市移動支援事業実施要綱（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
-        },
-        {
-          "label": "介護給付費等の請求に関する命令（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa8466&dataType=0&pageNo=1"
-        },
-        {
-          "label": "障がい福祉サービスに係る総量規制の実施について（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
-        },
-        {
-          "label": "介護情報基盤について（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/stf/newpage_59231.html"
-        },
-        {
-          "label": "介護保険最新情報 Vol.1529（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001730882.pdf"
+          "label": "介護保険制度の概要（厚生労働省）11ページ",
+          "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shougaikubun",
@@ -826,57 +692,12 @@
       ],
       "sources": [
         {
-          "label": "介護報酬の地域加算（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/kaigoshien/kaigo/chiikikasan.html"
-        },
-        {
-          "label": "地域区分 第262回 介護給付費分科会 資料3（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001733555.pdf"
-        },
-        {
-          "label": "居宅介護サービス費等区分支給限度基準額（厚生労働省の告示）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0267&dataType=0&pageNo=1"
-        },
-        {
-          "label": "介護職員等処遇改善加算の拡充（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/shogu-kaizen/download/5_R8_houshuu_kaitei.pdf"
-        },
-        {
-          "label": "住まいの形態に合わせたサービス提供に係る報酬の在り方（訪問介護）（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
-        },
-        {
-          "label": "国庫負担基準の見直し（令和8年6月〜・厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001684010.pdf"
-        },
-        {
-          "label": "令和8年度 集団指導 資料1 指定後の手続・指導など（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/documents/5608/1.pdf"
-        },
-        {
-          "label": "居宅介護及び重度訪問介護の支給決定基準（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000607262.html"
-        },
-        {
-          "label": "大阪市移動支援事業実施要綱（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
-        },
-        {
-          "label": "介護給付費等の請求に関する命令（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa8466&dataType=0&pageNo=1"
-        },
-        {
-          "label": "障がい福祉サービスに係る総量規制の実施について（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
-        },
-        {
-          "label": "介護情報基盤について（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/stf/newpage_59231.html"
-        },
-        {
-          "label": "介護保険最新情報 Vol.1529（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001730882.pdf"
+          "label": "サービスの利用手続き（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/bunya/shougaihoken/service/riyou.html"
         }
+      ],
+      "aliasYomi": [
+        "しょうがいしえんくぶん"
       ]
     },
     {
@@ -893,58 +714,11 @@
       ],
       "sources": [
         {
-          "label": "介護報酬の地域加算（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/kaigoshien/kaigo/chiikikasan.html"
-        },
-        {
-          "label": "地域区分 第262回 介護給付費分科会 資料3（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001733555.pdf"
-        },
-        {
-          "label": "居宅介護サービス費等区分支給限度基準額（厚生労働省の告示）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0267&dataType=0&pageNo=1"
-        },
-        {
-          "label": "介護職員等処遇改善加算の拡充（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/shogu-kaizen/download/5_R8_houshuu_kaitei.pdf"
-        },
-        {
-          "label": "住まいの形態に合わせたサービス提供に係る報酬の在り方（訪問介護）（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
-        },
-        {
-          "label": "国庫負担基準の見直し（令和8年6月〜・厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001684010.pdf"
-        },
-        {
-          "label": "令和8年度 集団指導 資料1 指定後の手続・指導など（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/documents/5608/1.pdf"
-        },
-        {
-          "label": "居宅介護及び重度訪問介護の支給決定基準（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000607262.html"
-        },
-        {
-          "label": "大阪市移動支援事業実施要綱（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
-        },
-        {
-          "label": "介護給付費等の請求に関する命令（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa8466&dataType=0&pageNo=1"
-        },
-        {
-          "label": "障がい福祉サービスに係る総量規制の実施について（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
-        },
-        {
-          "label": "介護情報基盤について（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/stf/newpage_59231.html"
-        },
-        {
-          "label": "介護保険最新情報 Vol.1529（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001730882.pdf"
+          "label": "障害福祉サービスの利用手続き（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/bunya/shougaihoken/service/riyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "idoushien",
@@ -1009,7 +783,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kokuhoren",
@@ -1019,64 +794,17 @@
         "国民健康保険団体連合会"
       ],
       "category": "手続き・しくみ",
-      "short": "介護・障がいの請求を受けて審査し、支払いをする団体。前の月の分を毎月10日までに請求",
+      "short": "国民健康保険団体連合会の略。障がい福祉サービス等の給付費について、自治体の委託を受けて審査を行います。",
       "detail": [],
       "example": "",
       "related": [],
       "sources": [
         {
-          "label": "介護報酬の地域加算（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/kaigoshien/kaigo/chiikikasan.html"
-        },
-        {
-          "label": "地域区分 第262回 介護給付費分科会 資料3（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001733555.pdf"
-        },
-        {
-          "label": "居宅介護サービス費等区分支給限度基準額（厚生労働省の告示）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82aa0267&dataType=0&pageNo=1"
-        },
-        {
-          "label": "介護職員等処遇改善加算の拡充（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/shogu-kaizen/download/5_R8_houshuu_kaitei.pdf"
-        },
-        {
-          "label": "住まいの形態に合わせたサービス提供に係る報酬の在り方（訪問介護）（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
-        },
-        {
-          "label": "国庫負担基準の見直し（令和8年6月〜・厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001684010.pdf"
-        },
-        {
-          "label": "令和8年度 集団指導 資料1 指定後の手続・指導など（大阪府）",
-          "url": "https://www.pref.osaka.lg.jp/documents/5608/1.pdf"
-        },
-        {
-          "label": "居宅介護及び重度訪問介護の支給決定基準（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000607262.html"
-        },
-        {
-          "label": "大阪市移動支援事業実施要綱（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000671/671019/osakasiidousienjigyoujissiyoukou.pdf"
-        },
-        {
-          "label": "介護給付費等の請求に関する命令（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa8466&dataType=0&pageNo=1"
-        },
-        {
-          "label": "障がい福祉サービスに係る総量規制の実施について（大阪市）",
-          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000674730.html"
-        },
-        {
-          "label": "介護情報基盤について（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/stf/newpage_59231.html"
-        },
-        {
-          "label": "介護保険最新情報 Vol.1529（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/content/001730882.pdf"
+          "label": "障害福祉サービス等に係る給付費の審査について（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/file/05-Shingikai-12601000-Seisakutoukatsukan-Sanjikanshitsu_Shakaihoshoutantou/0000195408.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "henkoutodoke",
@@ -1141,7 +869,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "uneishidou",
@@ -1206,7 +935,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "souryoukisei",
@@ -1271,7 +1001,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kaigojouhou",
@@ -1336,7 +1067,8 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kaigoweb",
@@ -1403,6 +1135,9 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
+      ],
+      "aliasYomi": [
+        "かいごうぇぶさーびす"
       ]
     },
     {
@@ -1471,6 +1206,10 @@
           "label": "介護保険最新情報 Vol.1529（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/001730882.pdf"
         }
+      ],
+      "aliasYomi": [
+        "ぎょうむけいぞくけいかく",
+        "びーしーぴー"
       ]
     },
     {
@@ -1492,7 +1231,8 @@
           "label": "介護保険制度の概要（厚生労働省） 24ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "houkatsu",
@@ -1513,7 +1253,8 @@
           "label": "介護保険制度の概要（厚生労働省） 23ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "yoboushien",
@@ -1533,7 +1274,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "houmonkaigo",
@@ -1555,7 +1297,8 @@
           "label": "介護保険制度の概要（厚生労働省） 12ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "tsuushokaigo",
@@ -1576,6 +1319,9 @@
           "label": "介護保険制度の概要（厚生労働省） 12ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
+      ],
+      "aliasYomi": [
+        "でいさーびす"
       ]
     },
     {
@@ -1598,6 +1344,9 @@
           "label": "介護保険制度の概要（厚生労働省） 12ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
+      ],
+      "aliasYomi": [
+        "でいけあ"
       ]
     },
     {
@@ -1617,7 +1366,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shortstay",
@@ -1637,7 +1387,8 @@
           "label": "介護保険制度の概要（厚生労働省） 12ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "tokuyou",
@@ -1660,6 +1411,10 @@
           "label": "介護保険制度の概要（厚生労働省） 12ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
+      ],
+      "aliasYomi": [
+        "とくべつようごろうじんほーむ",
+        "とくよう"
       ]
     },
     {
@@ -1681,6 +1436,9 @@
           "label": "介護保険制度の概要（厚生労働省） 12ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
+      ],
+      "aliasYomi": [
+        "ろうけん"
       ]
     },
     {
@@ -1700,7 +1458,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "teiki",
@@ -1721,7 +1480,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shoutaki",
@@ -1740,7 +1500,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kyotakukaigo",
@@ -1761,7 +1522,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 1",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "juudo",
@@ -1780,7 +1542,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 2",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "doukou",
@@ -1788,7 +1551,7 @@
       "yomi": "どうこうえんご",
       "aliases": [],
       "category": "障がい福祉",
-      "short": "視覚障がいで移動が難しい人に同行し、外出を支えます。",
+      "short": "視覚障がいで移動に著しい困難がある人に同行し、外出を支えます。",
       "detail": [],
       "example": "",
       "related": [
@@ -1799,7 +1562,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 3",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "koudou",
@@ -1818,7 +1582,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 4",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shuuroua",
@@ -1838,7 +1603,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 14",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shuuroub",
@@ -1846,7 +1612,7 @@
       "yomi": "しゅうろうけいぞくしえんびーがた",
       "aliases": [],
       "category": "障がい福祉",
-      "short": "通常の事業所で働くことが難しい人に、仕事の機会や訓練を提供します。",
+      "short": "通常の事業所に雇用されることが難しい人に、活動の機会や訓練を提供します。",
       "detail": [],
       "example": "",
       "related": [
@@ -1858,7 +1624,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 15",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "nintei",
@@ -1878,7 +1645,8 @@
           "label": "介護保険制度の概要（厚生労働省） 10ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kasan",
@@ -1899,7 +1667,8 @@
           "label": "介護保険制度の概要（厚生労働省） 8ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "gensan",
@@ -1920,7 +1689,8 @@
           "label": "記事の出典：訪問介護 第277回 資料3（厚生労働省）",
           "url": "https://www.mhlw.go.jp/content/12300000/001773040.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kaigohoushuu",
@@ -1928,7 +1698,7 @@
       "yomi": "かいごほうしゅう",
       "aliases": [],
       "category": "お金・報酬",
-      "short": "介護サービスの提供にかかる費用を評価する報酬です。",
+      "short": "介護サービスの提供に係る基本報酬と、体制や利用者の状況に応じた加算などからなる報酬です。",
       "detail": [],
       "example": "",
       "related": [
@@ -1942,7 +1712,8 @@
           "label": "介護保険制度の概要（厚生労働省） 8ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "riyoushafutan",
@@ -1961,7 +1732,8 @@
           "label": "介護保険制度の概要（厚生労働省） 7ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "houmonnyuuyoku",
@@ -1980,7 +1752,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "houmonreha",
@@ -1999,7 +1772,8 @@
           "label": "介護保険制度の概要（厚生労働省） 11ページ",
           "url": "https://www.mhlw.go.jp/content/001512842.pdf"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "seikatsukaigo",
@@ -2019,7 +1793,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 6",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "tankinyuusho",
@@ -2038,7 +1813,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 7",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "shuurouikou",
@@ -2058,7 +1834,8 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 13",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "kyoudouseikatsu",
@@ -2079,15 +1856,16 @@
           "label": "障害福祉サービスについて（厚生労働省） 障害福祉サービスの内容 18",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/naiyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     },
     {
       "id": "caremanager",
       "term": "介護支援専門員",
       "yomi": "かいごしえんせんもんいん",
       "aliases": [
-        "ケアマネ",
         "ケアマネジャー",
+        "ケアマネ",
         "ケアマネージャー"
       ],
       "category": "人・職種",
@@ -2107,6 +1885,11 @@
           "label": "介護支援専門員（ケアマネジャー）（厚生労働省）1〜2ページ",
           "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000114687.pdf"
         }
+      ],
+      "aliasYomi": [
+        "けあまね",
+        "けあまねじゃー",
+        "けあまねーじゃー"
       ]
     },
     {
@@ -2116,9 +1899,7 @@
       "aliases": [],
       "category": "書類・計画",
       "short": "障がい福祉のサービスの利用手続きで作る計画です。",
-      "detail": [
-        "訓練等給付を希望する場合、市町村の暫定的な支給決定の後に作成します。"
-      ],
+      "detail": [],
       "example": "",
       "related": [
         "careplan",
@@ -2129,7 +1910,8 @@
           "label": "サービスの利用手続き（厚生労働省）訓練等給付を希望する場合",
           "url": "https://www.mhlw.go.jp/bunya/shougaihoken/service/riyou.html"
         }
-      ]
+      ],
+      "aliasYomi": []
     }
   ],
   "compare": [
@@ -2151,10 +1933,6 @@
         [
           "加算",
           "体制や利用者の状態に応じて報酬を上乗せします。"
-        ],
-        [
-          "減算",
-          "一定の場合に報酬が減ります。"
         ]
       ]
     },
@@ -2167,7 +1945,7 @@
       "rows": [
         [
           "要介護度",
-          "介護の必要な量を認定する区分です。"
+          "介護の必要量を判定する区分です。"
         ],
         [
           "障害支援区分",
@@ -2200,18 +1978,8 @@
       ],
       "rows": [
         [
-          "サ責",
-          "サービス提供責任者",
-          "訪問介護計画を作る人です。"
-        ],
-        [
           "特養",
           "介護老人福祉施設",
-          "入所してサービスを受ける施設です。"
-        ],
-        [
-          "老健",
-          "介護老人保健施設",
           "入所してサービスを受ける施設です。"
         ]
       ]

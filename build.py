@@ -502,7 +502,7 @@ def build_jiten(site, data):
         rel_html = f'<h3>関係する言葉</h3><ul>{related}</ul>' if related else ''
         articles = '<h3>この言葉が出てくる記事・まとめ</h3><ul>' + ''.join(matches) + '</ul>' if matches else ''
         search = ' '.join([t['term'], t['yomi']] + t['aliases'])
-        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-category="{e(t['category'])}"><summary><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><p>{e(t['short'])}</p>{detail}{example}{aliases}{rel_html}{articles}<h3>出典</h3><ul>{sources}</ul></div></details>''')
+        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><p>{e(t['short'])}</p>{detail}{example}{aliases}{rel_html}{articles}<h3>出典</h3><ul>{sources}</ul></div></details>''')
     comparisons = ''
     for title in ['よく似た言葉の違い', '介護と障がい福祉の言い方の対応']:
         comparisons += f'<section><h2>{e(title)}</h2>'
