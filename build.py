@@ -103,6 +103,9 @@ def wrap_text(text):
     for m in re.finditer(r"&[#a-zA-Z0-9]+;", text):
         points.difference_update(range(m.start() + 1, m.end()))
     out = []
+    # リンクの直後などで文が短いかっこ書きから始まるときは、前の部品とつなげる
+    if text[:1] in _OPEN and 0 < min((text.find(c) for c in _CLOSE if text.find(c) > 0), default=-1) <= 4:
+        out.append("\u2060")
     for i, ch in enumerate(text):
         if i in points and i:
             out.append("<wbr>")
