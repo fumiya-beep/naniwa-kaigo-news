@@ -23,6 +23,9 @@ TOPICS = {
 ROLES = {"keiei": "経営者・管理者", "sase": "サ責・ケアマネ", "genba": "現場の職員"}
 WEEK = "月火水木金土日"
 NEW_DAYS = 3
+# 見た目の設定が変わったら、iPhoneなどに古いものが残らないよう、ファイル名に印（中身の要約）を付ける
+import hashlib as _h
+ASSET_V = _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 
 STATUS_LABEL = {"議論中": "話し合い中"}
@@ -234,7 +237,7 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={ASSET_V}">
 {extra}
 {ga}</head>
 <body>
