@@ -341,24 +341,36 @@ GROUPS = [("全国", "厚生労働省のうごき", "kuni", "厚生労働省と�
 def build_index(site, data, today):
     items = sorted_items(data)
     byid = {it["id"]: it for it in items}
-    m = data.get("morning", {})
-    expression = ("smile", "idea", "cheer", "smile", "idea", "cheer", "smile")[datetime.fromisoformat(data["updatedAt"]).astimezone(JST).weekday()]
     featured = byid.get(data.get("featured"))
     featured_html = ""
     if featured:
         first = (featured.get("three") or [featured.get("summary", "")])[0]
         featured_html = f'<section class="featured"><h2 class="ghead"><span class="dot"></span>注目</h2><a href="articles/{e(featured["id"])}.html">{topic_illust(featured, "")}<span><strong>{e(featured["title"])}</strong><small>{e(first)}</small></span></a></section>'
     tiles = "".join(f'<li><a href="category/{key}.html"><img src="assets/illust/{TOPIC_ILLUST[key]}" alt=""><b>{e(name)}</b></a></li>' for key, (name, _) in TOPICS.items())
-    latest = "".join(f'<li><a href="articles/{e(it["id"])}.html"><time datetime="{e(it.get("addedAt") or it.get("date"))}">{e(display_date(it.get("addedAt") or it.get("date"), today))}</time><span class="region {e({"全国": "kuni", "大阪府": "fu", "大阪市": "shi"}.get(it.get("region") or "全国", "kuni"))}">{e(it.get("region") or "全国")}</span><b>{e(it["title"])}</b></a></li>' for it in items[:10])
-    picks = "".join(
-        f'<li><a href="articles/{e(p["link"])}.html"><span class="pickrow"><span class="big">{e(p["big"])}</span><span class="t">{e(p["title"])}</span></span></a></li>'
-        for p in data.get("points", []) if p.get("link") in byid
-    )
+    latest = "".join(f'<li><a href="articles/{e(it["id"])}.html"><time datetime="{e(it.get("addedAt") or it.get("date"))}">{e(display_date(it.get("addedAt") or it.get("date"), today))}</time><span>{e(it["title"])}</span></a></li>' for it in items[:3])
+    # 複数分野の記事は、可能な限り一つのまとまりにだけ表示する。
+    slots = [(key, n) for key in TOPICS for n in range(3)]
+    assigned = {}
+    candidates = sorted(items, key=lambda it: it is featured)
+    def assign(slot, seen):
+        for it in candidates:
+            if slot[0] not in it.get("topics", []) or it["id"] in seen:
+                continue
+            seen.add(it["id"])
+            previous = assigned.get(it["id"])
+            if previous is None or assign(previous, seen):
+                assigned[it["id"]] = slot
+                return True
+        return False
+    for slot in slots:
+        assign(slot, set())
     groups = ""
-    for region, title, cls, note in GROUPS:
-        rows = "".join(entry_html(it, today, "") for it in items if (it.get("region") or "全国") == region)
-        if rows:
-            groups += f'<section class="group {cls}"><h2 class="banner"><img src="assets/banner-{cls}.svg" alt="{e(title)}（{e(note)}）" width="720" height="150"></h2><ul class="rows">{rows}</ul></section>'
+    for key, (name, _) in TOPICS.items():
+        selected = [it for it in items if assigned.get(it["id"], (None,))[0] == key]
+        # 記事数が足りない場合だけ、他分野で使った記事を補う。
+        selected += [it for it in items if key in it.get("topics", []) and it not in selected][:3 - len(selected)]
+        rows = "".join(entry_html(it, today, "") for it in selected)
+        groups += f'<section class="topic-group"><h2 class="ghead"><span class="dot"></span>{e(name)}</h2><ul class="rows">{rows}</ul><a class="more" href="category/{key}.html">もっと見る <span aria-hidden="true">›</span></a></section>'
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
     listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, listld))
@@ -367,12 +379,10 @@ def build_index(site, data, today):
     out += masthead(site, data, "", "home")
     out += f"""<main id="main" class="col">
 <div class="layout"><div class="main-column">
-<section class="morning" aria-label="たこやんのひとこと"><img src="assets/chara/{expression}.svg" alt=""><div class="bubble"><b>たこやんのひとこと</b><p>{e(m.get('summary'))}</p><div class="meta">きょうの新着 {e(m.get('newCount', 0))}件</div></div></section>
 <div class="board">
+  <section class="latest"><h2 class="ghead"><span class="dot"></span>お知らせ</h2><ul>{latest}</ul></section>
   {featured_html}
-  <section class="pick"><h2 class="ghead"><span class="dot"></span>まずはこれだけ！</h2><ul class="rows">{picks}</ul></section>
   <section class="topics"><h2 class="ghead"><span class="dot"></span>分野から探す</h2><ul>{tiles}</ul></section>
-  <section class="latest"><h2 class="ghead"><span class="dot"></span>新着</h2><ul>{latest}</ul></section>
   {groups}
   {guides_html(data, "")}
 </div></div>
@@ -806,8 +816,6 @@ def check(data, pages=False):
 
     ids = [it["id"] for it in data["items"]]
     assert len(ids) == len(set(ids)), "記事のidが重複しています"
-    for p in data.get("points", []):
-        assert p["link"] in ids, f"要点のリンク先 {p['link']} がありません"
     for c in data.get("calendar", []):
         assert not c.get("link") or c["link"] in ids, f"予定のリンク先 {c.get('link')} がありません"
     for it in data["items"]:

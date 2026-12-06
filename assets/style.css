@@ -364,3 +364,26 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .article-toc ul li{margin:.25rem 0}
 .article-toc ul a{font-weight:400;font-size:.94rem}
 .article-toc ul .toc-n{font-weight:400;color:#8a5a3b}
+
+/* ホーム：お知らせと分野別の記事 */
+.main-column .board { gap: 28px; }
+.latest { border: 1px solid var(--line); }
+.latest .ghead .dot, .topic-group .ghead .dot { background: var(--coral); }
+.latest a { display: flex; flex-wrap: nowrap; align-items: baseline; gap: .75rem; min-width: 0; }
+.latest time { flex: none; font-size: 1rem; }
+.latest a > span { display: block; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1rem; }
+.topic-group { min-width: 0; }
+.topic-group .ghead { border-bottom: 2px solid var(--line); padding-bottom: .55rem; margin-bottom: .8rem; }
+.topic-group .rows a { grid-template-columns: 96px minmax(0, 1fr); }
+.topic-group .more { display: block; width: fit-content; margin: .9rem 0 0 auto; padding: .45rem 1rem; border: 1px solid #d67b4e; border-radius: 999px; color: #70351f; font-weight: 700; text-decoration: none; }
+.topic-group .more:hover { background: var(--coral-soft); }
+.featured small, .topics a, .guides .gc { font-size: 1rem; }
+@media (max-width: 600px) {
+  .guides .gt, .guides .gc { font-size: 1rem; }
+  .topic-group .rows a { gap: .65rem; padding: .65rem; }
+}
+/* ホームのお知らせ：日付と題名を1行に、長い題名は「…」で省略（みらいラボと同じ見せ方） */
+.board .latest li a{display:flex;align-items:baseline;gap:.8rem;min-width:0}
+.board .latest li time{flex:none}
+.board .latest li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+.board .latest li span wbr{display:none}
