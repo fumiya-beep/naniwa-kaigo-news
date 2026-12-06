@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img">
-<rect x="2" y="2" width="896" height="276" rx="20" fill="#fff9ee" stroke="#4a2c1a" stroke-width="4"/>
-<text x="30" y="43" font-size="26" font-weight="bold" fill="#4a2c1a">証の名前と使う制度を確認</text>
-<rect x="30" y="62" width="840" height="48" rx="8" fill="#d9eee6" stroke="#4a2c1a" stroke-width="2"/>
-<text x="45" y="92" font-size="20" fill="#4a2c1a">福祉サービス：障害福祉サービス受給者証・障がい児通所受給者証</text>
-<rect x="30" y="120" width="840" height="65" rx="8" fill="#f9d8ad" stroke="#4a2c1a" stroke-width="2"/>
-<text x="45" y="147" font-size="20" fill="#4a2c1a">医療費助成：自立支援医療受給者証・小児慢性特定疾病医療受給者証</text>
-<text x="45" y="174" font-size="20" fill="#4a2c1a">大阪市の障がい者医療証</text>
-<rect x="30" y="195" width="840" height="42" rx="8" fill="#e1e7f5" stroke="#4a2c1a" stroke-width="2"/>
-<text x="45" y="223" font-size="20" fill="#4a2c1a">介護保険：介護保険被保険者証</text>
-<text x="30" y="263" font-size="16" fill="#4a2c1a">出典：厚生労働省、大阪府、大阪市の資料（記事末尾に掲載）</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" font-family="sans-serif"><rect x="2" y="2" width="476" height="556" rx="20" fill="#fff9ee" stroke="#4a2c1a" stroke-width="4"/><text x="24" y="50" font-size="30" font-weight="bold" fill="#4a2c1a">証の名前と使う制度</text><rect x="20" y="75" width="440" height="130" rx="12" fill="#d9eee6" stroke="#4a2c1a" stroke-width="3"/><text x="40" y="113" font-size="26" font-weight="bold" fill="#4a2c1a">福祉サービス</text><text x="40" y="151" font-size="23" fill="#4a2c1a">・障害福祉サービス受給者証</text><text x="40" y="187" font-size="23" fill="#4a2c1a">・障がい児通所受給者証</text><rect x="20" y="225" width="440" height="166" rx="12" fill="#f9d8a8" stroke="#4a2c1a" stroke-width="3"/><text x="40" y="263" font-size="26" font-weight="bold" fill="#4a2c1a">医療費の助成</text><text x="40" y="301" font-size="23" fill="#4a2c1a">・自立支援医療受給者証</text><text x="40" y="337" font-size="23" fill="#4a2c1a">・小児慢性特定疾病医療受給者証</text><text x="40" y="373" font-size="23" fill="#4a2c1a">・障がい者医療証（大阪市）</text><rect x="20" y="411" width="440" height="94" rx="12" fill="#dfe6f4" stroke="#4a2c1a" stroke-width="3"/><text x="40" y="449" font-size="26" font-weight="bold" fill="#4a2c1a">介護保険</text><text x="40" y="487" font-size="23" fill="#4a2c1a">・介護保険被保険者証</text><text x="24" y="536" font-size="17" fill="#4a2c1a">出典：厚生労働省・大阪府・大阪市の資料</text></svg>

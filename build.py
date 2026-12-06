@@ -458,7 +458,7 @@ def section_content(sec, render):
         out += f'<div class="tbl{wide}"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
     out += "".join(f"<p>{render(x)}</p>" for x in sec.get("after", []))
     if sec.get("note"):
-        out += f'<p class="note"><img src="../assets/chara/warn.svg" alt="">{render(sec["note"])}</p>'
+        out += f'<p class="note"><img src="../assets/chara/warn.svg" alt=""><span>{render(sec["note"])}</span></p>'
     return out
 
 

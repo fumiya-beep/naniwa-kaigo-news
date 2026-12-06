@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img">
-<rect x="2" y="2" width="896" height="216" rx="20" fill="#fff9ee" stroke="#4a2c1a" stroke-width="4"/>
-<text x="30" y="43" font-size="26" font-weight="bold" fill="#4a2c1a">証ごとに見る欄が違います</text>
-<rect x="30" y="60" width="840" height="48" rx="8" fill="#e1e7f5" stroke="#4a2c1a" stroke-width="2"/>
-<text x="45" y="91" font-size="20" fill="#4a2c1a">介護保険被保険者証：要介護状態区分・認定の有効期間</text>
-<rect x="30" y="119" width="840" height="48" rx="8" fill="#d9eee6" stroke="#4a2c1a" stroke-width="2"/>
-<text x="45" y="150" font-size="20" fill="#4a2c1a">障害福祉サービス受給者証：サービス種別・支給量・期間</text>
-<text x="30" y="199" font-size="16" fill="#4a2c1a">出典：厚生労働省の介護情報の各様式・障害福祉サービス受給者証の様式</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 450" role="img" font-family="sans-serif"><rect x="2" y="2" width="476" height="446" rx="20" fill="#fff9ee" stroke="#4a2c1a" stroke-width="4"/><text x="24" y="50" font-size="30" font-weight="bold" fill="#4a2c1a">証ごとに見る欄</text><rect x="20" y="75" width="440" height="130" rx="12" fill="#dfe6f4" stroke="#4a2c1a" stroke-width="3"/><text x="40" y="113" font-size="26" font-weight="bold" fill="#4a2c1a">介護保険被保険者証</text><text x="40" y="151" font-size="23" fill="#4a2c1a">・要介護状態区分等</text><text x="40" y="187" font-size="23" fill="#4a2c1a">・認定の有効期間</text><rect x="20" y="225" width="440" height="166" rx="12" fill="#d9eee6" stroke="#4a2c1a" stroke-width="3"/><text x="40" y="263" font-size="26" font-weight="bold" fill="#4a2c1a">障害福祉サービス受給者証</text><text x="40" y="301" font-size="23" fill="#4a2c1a">・サービスの種類</text><text x="40" y="337" font-size="23" fill="#4a2c1a">・支給量</text><text x="40" y="373" font-size="23" fill="#4a2c1a">・期間</text><text x="24" y="426" font-size="17" fill="#4a2c1a">出典：厚生労働省の各様式</text></svg>
