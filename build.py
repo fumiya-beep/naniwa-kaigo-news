@@ -641,9 +641,9 @@ def searchable_body(item):
         parts.extend(sec.get("p", []) + sec.get("list", []) + sec.get("after", []))
         for sub in sec.get("subs", []):
             parts.extend([sub.get("h3", "")] + sub.get("p", []) + sub.get("list", []) + sub.get("after", []))
-            parts.extend(cell for row in sub.get("table", {}).get("rows", []) for cell in row)
+            parts.extend(cell for row in (sub.get("table") or {}).get("rows", []) for cell in row)
         parts.append(sec.get("note", ""))
-        parts.extend(cell for row in sec.get("table", {}).get("rows", []) for cell in row)
+        parts.extend(cell for row in (sec.get("table") or {}).get("rows", []) for cell in row)
     return "\n".join(parts)
 
 
