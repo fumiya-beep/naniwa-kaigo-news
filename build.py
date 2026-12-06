@@ -67,7 +67,8 @@ def wrap_text(text):
     inside = lambda i: any(a < i < b for a, b in protected)
     points = set()
     for a, b in protected:
-        if a and text[a - 1] not in _OPEN:
+        # 「第278回」「約3割」「全国1,000」のように前の字とつながる数字は分けない
+        if a and text[a - 1] not in _OPEN and text[a - 1] not in "第約各計全毎同前後":
             points.add(a)
         if b < len(text) and _kind(text[b]) != "hira":
             points.add(b)
@@ -78,7 +79,13 @@ def wrap_text(text):
         kp, kc = _kind(prev), _kind(ch)
         if prev in _CLOSE and kc == "hira":
             continue  # 「〜」へ・を・は の前では折らない
-        if prev in "、。・，" or prev in _CLOSE or ch in _OPEN:
+        if ch in _OPEN:
+            # 「利用票（控）」のような短いかっこ書きは、前のことばとつなげる
+            close = min((text.find(c, i) for c in _CLOSE if text.find(c, i) > 0), default=-1)
+            if kp in ("kanji", "kata", "alnum") and 0 < close - i <= 4:
+                continue
+            points.add(i)
+        elif prev in "、。・，" or prev in _CLOSE:
             points.add(i)
         elif kp == "hira" and kc in ("kanji", "kata", "alnum"):
             # 「お金」「ご利用」の「お」「ご」の後では折らない
@@ -524,8 +531,8 @@ def build_article(site, data, today, it):
   {tags_html(it, today)}
   <div class="dates">{e(it.get('when'))}（{e(it.get('whenNote'))}）｜掲載 {e(display_date(it.get('addedAt'), today))}{upd}</div>
   <h1>{e(it['title'])}</h1>
-  <p class="summary">{render(it['summary'])}</p>
-  <p class="summary">{render(it['answer'])}</p>
+  {''.join(f'<p class="summary">{render(p)}</p>' for p in it['summary'].split(chr(10) + chr(10)))}
+  {f'<p class="summary">{render(it["answer"])}</p>' if it.get('answer') and it['answer'] not in it['summary'] else ''}
   {toc_html(it)}
   {sections_html(it, render)}
   {points_html(it, render)}
