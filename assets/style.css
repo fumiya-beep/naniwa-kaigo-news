@@ -351,3 +351,5 @@ td, th { overflow-wrap: break-word; }
 .article .sec p, .article .sec li, .article .sec td, .article .sec th, .article .sec .note { font-size: 1rem; }
 .rows a>.thumb,.rows .thumb{flex:none;width:96px;min-height:84px;padding:6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center}
 .rows .thumb>span{font-size:16px;line-height:1.3;word-break:break-all;overflow-wrap:anywhere;line-break:strict}
+/* 本文は、ふつうの日本語のように行の端まで詰めて折り返す（Owner 12/6「みらいラボみたいに自然な感じに」）。見出し・ボタン・札などの短いものは、ことばの途中で分けない設定のまま */
+p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definition p{word-break:normal;overflow-wrap:break-word;text-wrap:wrap;line-break:strict}
