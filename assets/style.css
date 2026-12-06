@@ -410,3 +410,7 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .article-toc,.article-toc li,.article-toc a,.article-toc .toc-t{white-space:normal!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:anywhere!important}
 .article-toc a{max-width:100%}
 .article-toc .toc-t{min-width:0;flex:1 1 0}
+.sim select{width:100%;font-size:1rem;padding:.5rem;border:2px solid #e9d7c4;border-radius:10px;background:#fff;color:#4a2c1a}
+.sim .sim-lead{margin:.2rem 0 .4rem;font-size:.95rem}
+.sim .grid small{margin:.1rem 0 0;font-size:.85rem}
+.sim label{gap:.6rem}.sim label output{white-space:nowrap;flex:none}

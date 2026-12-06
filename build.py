@@ -475,10 +475,27 @@ SIM_HTML = '''<div class="sim" role="group" aria-label="介護職員の賃上げ
 <small>賞与・税金・社会保険料を含まない簡易計算です。2027年度の賃上げ額を予測するものではありません。</small></div></div>'''
 
 
+SHOGU_SIM_HTML = '''<div class="sim sim-shogu" role="group" aria-label="処遇改善加算シミュレーター"><h3>処遇改善加算シミュレーター</h3>
+<p class="sim-lead">2026年6月以降の加算率で、事業所の加算額と職員1人あたりの配分を試算します。</p>
+<label for="ss-svc">サービスの種類</label><select id="ss-svc" name="svc"></select>
+<label for="ss-kubun">取得している加算区分</label><select id="ss-kubun" name="kubun"></select>
+<label for="ss-rev">月の介護報酬（処遇改善加算を除く）<output data-o="rev"></output></label><input id="ss-rev" name="rev" type="range" min="500000" max="10000000" step="100000" value="2000000">
+<label for="ss-full">常勤職員数<output data-o="full"></output></label><input id="ss-full" name="full" type="range" min="0" max="50" step="1" value="5">
+<label for="ss-part">非常勤職員数<output data-o="part"></output></label><input id="ss-part" name="part" type="range" min="0" max="50" step="1" value="5">
+<label for="ss-ratio">非常勤の勤務時間（常勤を100%として）<output data-o="ratio"></output></label><input id="ss-ratio" name="ratio" type="range" min="10" max="100" step="5" value="40">
+<label for="ss-hou">法定福利費などの増加分（加算額に占める仮の割合）<output data-o="hou"></output></label><input id="ss-hou" name="hou" type="range" min="0" max="20" step="1" value="12">
+<div class="res"><div>事業所の月の処遇改善加算額（概算）</div><div class="big" data-o="kasan"></div>
+<div class="grid"><div>年間（12か月）<b data-o="kyear"></b></div><div>職員への配分の原資（月）<b data-o="gen"></b></div></div>
+<div style="margin-top:.8rem;font-weight:700">職員1人あたり（勤務時間に比例して配分した場合）</div>
+<div class="grid"><div>常勤・月額<b data-o="pf"></b><small data-o="pfy"></small></div><div>非常勤・月額<b data-o="pp"></b><small data-o="ppy"></small></div></div>
+<small>勤務時間に比例して配分する架空のモデルです。今までの賃金改善分を含み、新たな昇給額を示すものではありません。法定福利費などの割合は仮の値です。算定要件に合うことや、実績報告を保証する計算ではありません。</small></div></div>'''
+
 def section_content(sec, render):
     out = "".join(f"<p>{render(x)}</p>" for x in sec.get("p", []))
     if sec.get("widget") == "salary-sim":
         out += SIM_HTML
+    if sec.get("widget") == "shogu-sim":
+        out += SHOGU_SIM_HTML
     if sec.get("img"):
         img = sec["img"]
         out += f'<img class="sec-illust" src="../{e(img["src"])}" alt="{e(img["alt"])}">'
@@ -548,7 +565,7 @@ def build_article(site, data, today, it):
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs)
     )
     extra += '\n<script src="../assets/likes.js" defer></script>'
-    if any(sec.get("widget") == "salary-sim" for sec in it.get("body", [])):
+    if any(sec.get("widget") in ("salary-sim", "shogu-sim") for sec in it.get("body", [])):
         extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
