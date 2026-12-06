@@ -592,7 +592,7 @@ def jiten_banner(g):
 
 
 def build_guide(site, data, g):
-    today = datetime.fromisoformat(data["updatedAt"]).astimezone(JST).date()
+    today = max(datetime.fromisoformat(data["updatedAt"]).astimezone(JST).date(), datetime.now(JST).date())
     path = f"guides/{g['id']}.html"
     srcs = "".join(
         f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><span class="k">{e(s.get("kind", "出典"))}</span>{e(s.get("label"))}</a></li>'
@@ -848,7 +848,7 @@ def main():
     data = load()
     check(data)
     site = data["site"]
-    today = datetime.fromisoformat(data["updatedAt"]).astimezone(JST).date()
+    today = max(datetime.fromisoformat(data["updatedAt"]).astimezone(JST).date(), datetime.now(JST).date())
     build_index(site, data, today)
     for k in TOPICS:
         build_category(site, data, today, k)
