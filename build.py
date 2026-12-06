@@ -617,15 +617,14 @@ def build_guide(site, data, g):
   <img class="eyecatch" src="../assets/illust/{e(g['illust'])}" alt="" width="480" height="270">
   <h1>{e(g['title'])}</h1>
   {jiten_banner(g)}
-  {answer_html(g, render)}
   <div class="dates">{jp_date(date.fromisoformat(g['asOf']), today)}時点の情報</div>
-  {body_html(g, render)}
-  <p class="summary">{render(g['summary'])}</p>
+  {''.join(f'<p class="summary">{render(p)}</p>' for p in g['summary'].split(chr(10) + chr(10)))}
+  {toc_html(g)}
   {sections_html(g, render)}
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{render(g.get('todo'))}</div></div>
   {likes_html(g["id"])}
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>
-  {'' if g['id'] == 'g-yougo' else '<p class="yougo-link"><a href="g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>'}
+  <p class="yougo-link"><a href="../jiten/">わからないことばは「ことば辞典」へ ›</a></p>
   <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
 </article>
 {side_html(data, '../')}
