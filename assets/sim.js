@@ -1,7 +1,7 @@
 // 賃上げシミュレーター：読者が月給と賃上げ額を動かして、年間の増加などを確かめる（賞与・税金・社会保険料は含まない簡易計算）
 (function () {
   var yen = function (n) { return n.toLocaleString("ja-JP") + "円"; };
-  document.querySelectorAll(".sim:not(.sim-shogu)").forEach(function (el) {
+  document.querySelectorAll(".sim:not(.sim-shogu):not(.sim-easy)").forEach(function (el) {
     var base = el.querySelector("[name=base]"), up = el.querySelector("[name=up]");
     var o = function (k) { return el.querySelector("[data-o=" + k + "]"); };
     function draw() {
@@ -52,5 +52,48 @@
     svc.addEventListener("change", function () { fillKubun(); draw(); });
     el.querySelectorAll("select,input").forEach(function (x) { x.addEventListener("input", draw); x.addEventListener("change", draw); });
     fillKubun(); draw();
+  });
+})();
+// 処遇改善かんたん計算機（訪問介護）
+(function () {
+  var yen = function (n) { return Math.round(n).toLocaleString("ja-JP") + "円"; };
+  document.querySelectorAll(".sim-easy").forEach(function (el) {
+    var f = function (n) { return el.querySelector("[name=" + n + "]"); };
+    var o = function (k) { return el.querySelector("[data-o=" + k + "]"); };
+    function draw() {
+      var rev = +f("rev").value, rate = +f("kubun").value / 100, n = +f("n").value, hou = +f("hou").value / 100;
+      var kasan = rev * rate, hk = kasan * hou, gen = kasan - hk, per = gen / n;
+      o("rev").textContent = yen(rev); o("n").textContent = n + "人"; o("hou").textContent = Math.round(hou * 100) + "%";
+      o("kasan").textContent = yen(kasan); o("gen").textContent = yen(gen); o("hk").textContent = yen(hk);
+      o("per").textContent = yen(per); o("pery").textContent = "12か月分：約" + yen(per * 12);
+    }
+    el.querySelectorAll("select,input").forEach(function (x) { x.addEventListener("input", draw); x.addEventListener("change", draw); });
+    draw();
+  });
+})();
+// 処遇改善加算 基礎知識テスト
+(function () {
+  document.querySelectorAll(".quiz").forEach(function (el) {
+    var qs = el.querySelectorAll(".qz"), score = el.querySelector("[data-o=score]");
+    function count() {
+      var ok = el.querySelectorAll(".qz.ok").length; score.textContent = ok + "/" + qs.length + "問";
+    }
+    qs.forEach(function (q) {
+      q.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (q.classList.contains("done")) return;
+          var right = b.dataset.i === q.dataset.a;
+          q.classList.add("done", right ? "ok" : "ng"); b.classList.add(right ? "pick-ok" : "pick-ng");
+          q.querySelector('button[data-i="' + q.dataset.a + '"]').classList.add("pick-ok");
+          q.querySelector(".qz-r").textContent = right ? "正解です" : "答えは緑のものです";
+          count();
+        });
+      });
+    });
+    el.querySelector(".qz-reset").addEventListener("click", function () {
+      qs.forEach(function (q) { q.classList.remove("done", "ok", "ng"); q.querySelector(".qz-r").textContent = "";
+        q.querySelectorAll("button").forEach(function (b) { b.classList.remove("pick-ok", "pick-ng"); }); });
+      count();
+    });
   });
 })();

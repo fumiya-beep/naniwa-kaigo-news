@@ -414,3 +414,14 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .sim .sim-lead{margin:.2rem 0 .4rem;font-size:.95rem}
 .sim .grid small{margin:.1rem 0 0;font-size:.85rem}
 .sim label{gap:.6rem}.sim label output{white-space:nowrap;flex:none}
+.quiz{border:2px solid #e9d7c4;border-radius:14px;background:#fff;padding:1rem;margin:1rem 0}
+.quiz h3{margin:0 0 .6rem;font-size:1.1rem;display:flex;justify-content:space-between;gap:.5rem}
+.quiz h3 span{white-space:nowrap;color:#d67b4e}
+.quiz .qz{border:0;border-top:1px solid #eee2d4;margin:0;padding:.8rem 0}
+.quiz legend{font-weight:700;margin-bottom:.4rem}
+.quiz .qz button{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.6rem .8rem;border:2px solid #e9d7c4;border-radius:10px;background:#fff9f1;color:#4a2c1a;font-size:1rem}
+.quiz .qz button.pick-ok{background:#d9eee6;border-color:#2e8b57}
+.quiz .qz button.pick-ng{background:#fde2dc;border-color:#ed7053}
+.quiz .qz-r{margin:.2rem 0 0;font-weight:700;color:#2e8b57}
+.quiz .ng .qz-r{color:#c0442a}
+.quiz .qz-reset{margin-top:.6rem;padding:.6rem 1rem;border-radius:999px;border:2px solid #d67b4e;background:#fff;color:#d67b4e;font-weight:700}

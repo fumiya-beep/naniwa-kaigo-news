@@ -490,12 +490,46 @@ SHOGU_SIM_HTML = '''<div class="sim sim-shogu" role="group" aria-label="処遇�
 <div class="grid"><div>常勤・月額<b data-o="pf"></b><small data-o="pfy"></small></div><div>非常勤・月額<b data-o="pp"></b><small data-o="ppy"></small></div></div>
 <small>勤務時間に比例して配分する架空のモデルです。今までの賃金改善分を含み、新たな昇給額を示すものではありません。法定福利費などの割合は仮の値です。算定要件に合うことや、実績報告を保証する計算ではありません。</small></div></div>'''
 
+EASY_SIM_HTML = '''<div class="sim sim-easy" role="group" aria-label="処遇改善かんたん計算機"><h3>処遇改善かんたん計算機</h3>
+<p class="sim-lead">訪問介護・2026年6月以降の加算率で計算します。</p>
+<label for="se-rev">毎月の対象介護報酬<output data-o="rev"></output></label><input id="se-rev" name="rev" type="range" min="300000" max="5000000" step="100000" value="1000000">
+<label for="se-kubun">処遇改善加算の種類</label><select id="se-kubun" name="kubun"><option value="28.7">Ⅰロ（28.7%）</option><option value="27.0">Ⅰイ（27.0%）</option><option value="26.6">Ⅱロ（26.6%）</option><option value="24.9">Ⅱイ（24.9%）</option><option value="20.7">Ⅲ（20.7%）</option><option value="17.0">Ⅳ（17.0%）</option></select>
+<label for="se-n">職員の人数<output data-o="n"></output></label><input id="se-n" name="n" type="range" min="1" max="30" step="1" value="5">
+<label for="se-hou">法定福利費などの増加分（仮の割合）<output data-o="hou"></output></label><input id="se-hou" name="hou" type="range" min="0" max="20" step="1" value="10">
+<div class="res"><div>事業所が受け取る毎月の処遇改善加算</div><div class="big" data-o="kasan"></div>
+<div class="grid"><div>職員への給与配分の原資<b data-o="gen"></b></div><div>法定福利費などの増加分<b data-o="hk"></b></div></div>
+<div style="margin-top:.8rem;font-weight:700">全員に同じ額を配分した場合の1人あたり月額</div><div class="big" data-o="per"></div><div data-o="pery"></div>
+<small>制度を理解するための簡単な計算です。実際の支給額や、追加で上がる昇給額ではありません。法定福利費などの割合も仮の値です。</small></div></div>'''
+
+QUIZ = [
+    ("処遇改善加算は何のためのお金？", ["会社の利益を増やすため", "職員の賃金を改善するため", "介護用品を購入するため"], 1),
+    ("処遇改善加算は誰が受け取る？", ["職員が国から直接受け取る", "利用者が受け取る", "事業所が受け取り、職員の賃金に反映する"], 2),
+    ("職員全員に同じ金額を支給する必要がある？", ["同じ金額でなくてもよい", "必ず均等に配分する", "正社員にだけ配分する"], 0),
+    ("給与明細に処遇改善手当がない場合は？", ["必ず不正受給になる", "基本給などに含まれている可能性がある", "必ず退職時に支払われる"], 1),
+    ("パートや登録ヘルパーも対象になる？", ["対象外", "介護福祉士だけ対象", "対象となり得る"], 2),
+    ("処遇改善加算で事業所の家賃を支払ってもよい？", ["認められている", "認められていない"], 1),
+]
+
+
+def quiz_html():
+    qs = "".join(
+        f'<fieldset class="qz" data-a="{a}"><legend>Q{i}. {e(q)}</legend>'
+        + "".join(f'<button type="button" data-i="{j}">{e(c)}</button>' for j, c in enumerate(cs))
+        + '<p class="qz-r" aria-live="polite"></p></fieldset>'
+        for i, (q, cs, a) in enumerate(QUIZ, 1)
+    )
+    return f'<div class="quiz" role="group" aria-label="処遇改善加算 基礎知識テスト"><h3>処遇改善加算 基礎知識テスト <span data-o="score">0/{len(QUIZ)}問</span></h3>{qs}<button type="button" class="qz-reset">最初からやり直す</button></div>'
+
 def section_content(sec, render):
     out = "".join(f"<p>{render(x)}</p>" for x in sec.get("p", []))
     if sec.get("widget") == "salary-sim":
         out += SIM_HTML
     if sec.get("widget") == "shogu-sim":
         out += SHOGU_SIM_HTML
+    if sec.get("widget") == "shogu-easy":
+        out += EASY_SIM_HTML
+    if sec.get("widget") == "shogu-quiz":
+        out += quiz_html()
     if sec.get("img"):
         img = sec["img"]
         out += f'<img class="sec-illust" src="../{e(img["src"])}" alt="{e(img["alt"])}">'
@@ -565,7 +599,7 @@ def build_article(site, data, today, it):
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs)
     )
     extra += '\n<script src="../assets/likes.js" defer></script>'
-    if any(sec.get("widget") in ("salary-sim", "shogu-sim") for sec in it.get("body", [])):
+    if any(sec.get("widget") for sec in it.get("body", [])):
         extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
