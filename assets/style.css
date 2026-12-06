@@ -406,3 +406,7 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .sim .bar span{display:block;height:100%;background:#d67b4e}
 .sim .bar.after span{background:#2e8b57}
 .sim small{display:block;color:#7a5a45;margin-top:.6rem}
+/* 目次の文字は必ず折り返す（iPhoneでメニュー用の「折り返さない」設定を受け継いではみ出していた） */
+.article-toc,.article-toc li,.article-toc a,.article-toc .toc-t{white-space:normal!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:anywhere!important}
+.article-toc a{max-width:100%}
+.article-toc .toc-t{min-width:0;flex:1 1 0}

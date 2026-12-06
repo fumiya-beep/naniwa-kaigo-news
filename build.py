@@ -462,7 +462,7 @@ def toc_html(it):
                        for j, sub in enumerate(sec.get("subs", []), 1))
         nested = f"<ul>{subs}</ul>" if subs else ""
         entries.append(f'<li><a href="#section-{i}"><span class="toc-n">{i}.</span><span class="toc-t">{e(sec["h"])}</span></a>{nested}</li>')
-    return '<nav class="article-toc" aria-label="目次"><p>目次</p><ol>' + "".join(entries) + '</ol></nav>'
+    return '<div class="article-toc" role="navigation" aria-label="目次"><p>目次</p><ol>' + "".join(entries) + '</ol></div>'
 
 
 SIM_HTML = '''<div class="sim" role="group" aria-label="介護職員の賃上げシミュレーター"><h3>介護職員の賃上げシミュレーター</h3>
