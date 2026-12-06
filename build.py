@@ -302,7 +302,7 @@ def side_html(data, root):
         for l in data.get("officialLinks", [])
         if safe_url(l.get("url"))
     )
-    guide_links = "".join(f'<li><a href="{root}guides/{e(g["id"])}.html">{e(g["title"])}</a></li>' for g in data.get("guides", []))
+    guide_links = "".join(f'<li><a href="{root}{e(g.get("link") or "guides/" + g["id"] + ".html")}">{e(g["title"])}</a></li>' for g in data.get("guides", []))
     return f"""<aside class="sidebar"><section class="sub" id="yotei"><h2>これからの予定</h2><ul class="cal">{cal}</ul></section>
 <section class="sub"><h2>職場のみんなに送る</h2>
   <div class="share">
@@ -553,7 +553,7 @@ def build_article(site, data, today, it):
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   {likes_html(it["id"])}
   <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は厚生労働省・大阪府・大阪市などの資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
-  <p class="yougo-link"><a href="../guides/g-yougo.html">わからないことばは「ことばの用語集」へ ›</a></p>
+  <p class="yougo-link"><a href="../jiten/">わからないことばは「ことば辞典」へ ›</a></p>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
 {side_html(data, '../')}
@@ -581,7 +581,7 @@ def topic_illust(it, root):
 
 def guides_html(data, root):
     cards = "".join(
-        f'<li><a href="{root}guides/{e(g["id"])}.html"><img src="{root}assets/illust/{e(g["illust"])}" alt="" width="480" height="270" loading="lazy"><span class="gt">{e(g["title"])}</span><span class="gc">{e(g["card"])}</span></a></li>'
+        f'<li><a href="{root}{e(g.get("link") or "guides/" + g["id"] + ".html")}"><img src="{root}assets/illust/{e(g["illust"])}" alt="" width="480" height="270" loading="lazy"><span class="gt">{e(g["title"])}</span><span class="gc">{e(g["card"])}</span></a></li>'
         for g in data.get("guides", [])
     )
     return f'<section class="guides" id="matome"><h2 class="ghead"><img class="heading-chara" src="{root}assets/chara/idea.svg" alt="">保存版まとめ</h2><ul>{cards}</ul></section>' if cards else ""
@@ -592,6 +592,10 @@ def jiten_banner(g):
 
 
 def build_guide(site, data, g):
+    if g.get("link"):
+        to = f"../{g['link']}"
+        write(f"guides/{g['id']}.html", f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{site["baseUrl"]}{g["link"]}"><title>{e(g["title"])}</title></head><body><p><a href="{to}">{e(g["title"])}へ移りました</a></p></body></html>\n')
+        return
     today = max(datetime.fromisoformat(data["updatedAt"]).astimezone(JST).date(), datetime.now(JST).date())
     path = f"guides/{g['id']}.html"
     srcs = "".join(
@@ -763,7 +767,7 @@ def build_stats(data):
 def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
-    urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", [])] + [f"articles/{it['id']}.html" for it in items]
+    urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", []) if not g.get("link")] + [f"articles/{it['id']}.html" for it in items]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: {site['baseUrl']}sitemap.xml\n")
@@ -810,7 +814,7 @@ def check(data, pages=False):
         with open(os.path.join(HERE, 'feed.xml'), encoding='utf-8') as f:
             assert not re.search(r"<wbr\b|&lt;wbr\b", f.read(), re.I), "feed.xml に wbr があります"
         for folder, items in (("articles", data["items"]), ("guides", data.get("guides", []))):
-            for item in items:
+            for item in [x for x in items if not x.get("link")]:
                 with open(os.path.join(HERE, folder, item["id"] + ".html"), encoding="utf-8") as f:
                     assert 'src="../assets/likes.js" defer' in f.read(), f"{item['id']} に likes.js がありません"
 
