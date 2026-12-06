@@ -462,8 +462,20 @@ def toc_html(it):
     return '<nav class="article-toc" aria-label="目次"><p>目次</p><ol>' + "".join(entries) + '</ol></nav>'
 
 
+SIM_HTML = '''<div class="sim" role="group" aria-label="介護職員の賃上げシミュレーター"><h3>介護職員の賃上げシミュレーター</h3>
+<label for="sim-base">現在の月給（額面）<output data-o="base"></output></label><input id="sim-base" name="base" type="range" min="150000" max="450000" step="5000" value="250000">
+<label for="sim-up">毎月の賃上げ額<output data-o="up"></output></label><input id="sim-up" name="up" type="range" min="0" max="50000" step="1000" value="10000">
+<div class="res"><div>賃上げ後の月給</div><div class="big" data-o="after"></div>
+<div class="grid"><div>年間収入の増加<b data-o="year"></b></div><div>5年間の収入差<b data-o="five"></b></div></div>
+<div style="margin-top:.7rem">賃上げ前の年間給与 <span data-o="yb"></span></div><div class="bar before"><span></span></div>
+<div>賃上げ後の年間給与 <span data-o="ya"></span></div><div class="bar after"><span></span></div>
+<small>賞与・税金・社会保険料を含まない簡易計算です。2027年度の賃上げ額を予測するものではありません。</small></div></div>'''
+
+
 def section_content(sec, render):
     out = "".join(f"<p>{render(x)}</p>" for x in sec.get("p", []))
+    if sec.get("widget") == "salary-sim":
+        out += SIM_HTML
     if sec.get("img"):
         img = sec["img"]
         out += f'<img class="sec-illust" src="../{e(img["src"])}" alt="{e(img["alt"])}">'
@@ -533,6 +545,8 @@ def build_article(site, data, today, it):
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs)
     )
     extra += '\n<script src="../assets/likes.js" defer></script>'
+    if any(sec.get("widget") == "salary-sim" for sec in it.get("body", [])):
+        extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
     out += masthead(site, data, "../")

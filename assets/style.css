@@ -389,3 +389,20 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .board .latest li span wbr{display:none}
 /* 目次の文字は、どんな文字でも枠の中で折り返す（iPhoneのはみ出し対策） */
 .article-toc .toc-t{overflow-wrap:anywhere}
+/* 目次はメニュー用の「折り返さない」設定を外す（iPhoneで見切れていた） */
+.article-toc a,.article-toc .toc-t{white-space:normal;text-wrap:wrap}
+/* 賃上げシミュレーター */
+.sim{border:2px solid #e9d7c4;border-radius:14px;background:#fff;padding:1rem;margin:1rem 0}
+.sim h3{margin:0 0 .6rem;font-size:1.1rem}
+.sim label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin:.8rem 0 .2rem}
+.sim label output{font-size:1.15rem;color:#4a2c1a}
+.sim input[type=range]{width:100%;accent-color:#ed7053;height:2rem}
+.sim .res{border-top:1px solid #eee2d4;margin-top:.8rem;padding-top:.8rem}
+.sim .big{font-size:1.8rem;font-weight:900;color:#4a2c1a;margin:.1rem 0 .6rem}
+.sim .grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.sim .grid div{background:#fff9f1;border-radius:10px;padding:.5rem .6rem}
+.sim .grid b{display:block;font-size:1.2rem;color:#2e8b57}
+.sim .bar{height:14px;background:#f1e6da;border-radius:7px;overflow:hidden;margin:.25rem 0 .1rem}
+.sim .bar span{display:block;height:100%;background:#d67b4e}
+.sim .bar.after span{background:#2e8b57}
+.sim small{display:block;color:#7a5a45;margin-top:.6rem}
