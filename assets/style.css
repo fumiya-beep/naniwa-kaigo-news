@@ -387,3 +387,5 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .board .latest li time{flex:none}
 .board .latest li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
 .board .latest li span wbr{display:none}
+/* 目次の文字は、どんな文字でも枠の中で折り返す（iPhoneのはみ出し対策） */
+.article-toc .toc-t{overflow-wrap:anywhere}
