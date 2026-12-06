@@ -445,10 +445,10 @@ def toc_html(it):
         return ""
     entries = []
     for i, sec in enumerate(sections, 1):
-        subs = "".join(f'<li><a href="#section-{i}-{j}">{e(sub["h3"])}</a></li>'
+        subs = "".join(f'<li><a href="#section-{i}-{j}"><span class="toc-n">・</span><span class="toc-t">{e(sub["h3"])}</span></a></li>'
                        for j, sub in enumerate(sec.get("subs", []), 1))
         nested = f"<ul>{subs}</ul>" if subs else ""
-        entries.append(f'<li><a href="#section-{i}">{i}. {e(sec["h"])}</a>{nested}</li>')
+        entries.append(f'<li><a href="#section-{i}"><span class="toc-n">{i}.</span><span class="toc-t">{e(sec["h"])}</span></a>{nested}</li>')
     return '<nav class="article-toc" aria-label="目次"><p>目次</p><ol>' + "".join(entries) + '</ol></nav>'
 
 
