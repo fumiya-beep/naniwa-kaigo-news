@@ -25,6 +25,7 @@ WEEK = "月火水木金土日"
 NEW_DAYS = 3
 # 見た目の設定が変わったら、iPhoneなどに古いものが残らないよう、ファイル名に印（中身の要約）を付ける
 import hashlib as _h
+NEXT_V = _h.sha1(open(os.path.join(HERE, "assets", "next.css"), "rb").read()).hexdigest()[:8]
 ASSET_V = _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 
@@ -602,7 +603,7 @@ def build_article(site, data, today, it):
     if any(sec.get("widget") for sec in it.get("body", [])):
         extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
-    out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
+    out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra + next_css(it, "../"))
     out += masthead(site, data, "../")
     upd = f"｜更新 {e(display_date(it['modifiedAt'], today))}" if it.get("modifiedAt") and it.get("modifiedAt") != it.get("addedAt") else ""
     upd += f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
@@ -621,7 +622,7 @@ def build_article(site, data, today, it):
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{render(it.get('todo'))}</div></div>
   <p class="dates">とくに関係ある人：{e(roles or 'みんな')}</p>
   {likes_html(it["id"])}
-  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は厚生労働省・大阪府・大阪市などの資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>
+  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul><p class="dates">「公式」は厚生労働省・大阪府・大阪市などの資料、「報道」は新聞などの記事、「解説」は会社や専門家の解説です。お金や締め切りは、公式の資料でたしかめてね。</p></section>{next_html(it)}
   <p class="yougo-link"><a href="../jiten/">わからないことばは「ことば辞典」へ ›</a></p>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
@@ -660,6 +661,27 @@ def jiten_banner(g):
     return '<p class="jiten-banner"><a href="../jiten/index.html">ことば辞典で探す ›</a></p>' if g["id"] == "g-yougo" else ""
 
 
+NEXT_KINDS = {"free": "編集部の無料資料", "service": "運営者のサービス", "pr": "広告・PR"}
+
+
+def next_html(x):
+    """出典の下に出す「次に役立つもの」。設定が無い記事には何も出さない。url が無い間はボタンを押せない。"""
+    n = x.get("next")
+    if not n:
+        return ""
+    kind = n["kind"]
+    url = n.get("url") if safe_url(n.get("url")) else ""
+    cta = e(n.get("cta") or "くわしく見る")
+    rel = "sponsored noopener" if kind == "pr" else "noopener"
+    button = (f'<a class="next-btn" href="{e(url)}" target="_blank" rel="{rel}" data-next-kind="{kind}" data-next-id="{e(n.get("id", x["id"]))}">{cta}</a>' if url
+              else f'<span class="next-btn is-off" aria-disabled="true">{cta}</span><span class="next-off">準備中のため、まだ開けません。</span>')
+    return f'\n  <aside class="next-res next-{kind}" aria-label="次に役立つもの"><p class="next-kind">{NEXT_KINDS[kind]}</p><p class="next-title">{e(n["title"])}</p><p class="next-text">{e(n.get("text", ""))}</p>{button}</aside>'
+
+
+def next_css(x, root):
+    return f'\n<link rel="stylesheet" href="{root}assets/next.css?v={NEXT_V}">' if x.get("next") else ""
+
+
 def build_guide(site, data, g):
     if g.get("link"):
         to = f"../{g['link']}"
@@ -677,7 +699,7 @@ def build_guide(site, data, g):
           "dateModified": g.get("asOf"), "image": site["baseUrl"] + "assets/illust/" + g["illust"], "mainEntityOfPage": site["baseUrl"] + path}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", LT_ESC)}</script>'
     extra += '\n<script src="../assets/likes.js" defer></script>\n<script src="../assets/glossary-pop.js" defer></script>'
-    out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra)
+    out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra + next_css(g, "../"))
     out += masthead(site, data, "../")
     render = glossary_renderer()
     out += f"""<main id="main" class="col">
@@ -692,7 +714,7 @@ def build_guide(site, data, g):
   {sections_html(g, render)}
   <div class="todo"><img src="../assets/chara/point.svg" alt=""><div><b>たこやんの「やっとこ」メモ</b>{render(g.get('todo'))}</div></div>
   {likes_html(g["id"])}
-  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>
+  <section class="sources"><h2>もとの情報</h2><ul>{srcs}</ul></section>{next_html(g)}
   <p class="yougo-link"><a href="../jiten/">わからないことばは「ことば辞典」へ ›</a></p>
   <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
 </article>
@@ -897,6 +919,14 @@ def check(data, pages=False):
         for name in [t["term"]] + t.get("aliases", []):
             assert name not in names or names[name] == t["id"], f"辞典の表記が重複しています: {name}"
             names[name] = t["id"]
+    for x in data["items"] + data.get("guides", []):
+        n = x.get("next")
+        if n is None:
+            continue
+        assert isinstance(n, dict), f"{x['id']} の next は1件だけ（{{...}}の形）にする"
+        assert n.get("kind") in NEXT_KINDS, f"{x['id']} の next.kind は free・service・pr のどれか"
+        assert n.get("title"), f"{x['id']} の next.title がありません"
+        assert not n.get("url") or safe_url(n["url"]), f"{x['id']} の next.url が https ではありません"
     ga = data["site"].get("gaId", "")
     assert not ga or re.fullmatch(r"G-[A-Z0-9]{4,15}", ga), "gaId は G- で始まる測定IDにする"
     if pages:
