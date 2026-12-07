@@ -442,5 +442,5 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .glossary-popover strong{font-size:1.05rem}
 .glossary-popover a{display:inline-block;margin-top:.2rem;font-weight:700;color:#c0442a}
 .glossary-popover button{background:#fff;border:2px solid #e9d7c4;border-radius:999px;padding:0 1rem;color:#4a2c1a}
-/* ことば辞典：横にスクロールする検索・絞り込みや比べる表が、ページの幅を広げないようにする（スマホの横はみ出し対策） */
-.page.jiten{grid-template-columns:minmax(0,1fr)}
+/* ことば辞典の一覧ページだけ：横にスクロールする検索・絞り込みや比べる表が、ページの幅を広げないようにする（スマホの横はみ出し対策） */
+.page.jiten.jiten-index{grid-template-columns:minmax(0,1fr)}
