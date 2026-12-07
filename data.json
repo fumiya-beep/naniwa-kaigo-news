@@ -3769,55 +3769,64 @@
       "date": "2026-12-25",
       "label": "2026年12月25日",
       "text": "こども性暴力防止法が始まる（障がい児の事業所はGビズIDの準備を）",
-      "link": "n-seiboryoku"
+      "link": "n-seiboryoku",
+      "status": "確定"
     },
     {
       "date": "2027-01-13",
       "label": "2027年1月13日",
       "text": "ケアプランデータ連携が介護WEBサービスで始まる（予定）",
-      "link": "n-careplan"
+      "link": "n-careplan",
+      "status": "予定"
     },
     {
       "date": "2027-01-31",
       "label": "2027年1月31日",
       "text": "大阪府の介護テクノロジー補助：契約・支払い・導入の期限",
-      "link": "n-tech"
+      "link": "n-tech",
+      "status": "確定"
     },
     {
       "date": "2027-02-19",
       "label": "2027年2月19日",
       "text": "大阪府の介護テクノロジー補助：実績報告の最終期限（必着）",
-      "link": "n-tech"
+      "link": "n-tech",
+      "status": "確定"
     },
     {
       "date": "2027-03-12",
       "label": "2027年3月12日",
       "text": "介護情報基盤の助成（カードリーダー代など）の受付しめ切り（予定）",
-      "link": "n-kiban"
+      "link": "n-kiban",
+      "status": "予定"
     },
     {
       "date": "2027-03-31",
       "label": "2027年3月まで",
       "text": "利用料2割の人を増やすか、結論が出る予定（第10期の計画の前まで）",
-      "link": "n-2wari"
+      "link": "n-2wari",
+      "status": "予定"
     },
     {
       "date": "2027-04-01",
       "label": "2027年度",
       "text": "介護と障がい福祉の報酬改定（始まる日はまだ発表されていません）",
-      "link": "n-kaitei"
+      "link": "n-kaitei",
+      "status": "予定"
     },
     {
       "date": "2027-07-01",
       "label": "2027年7月",
       "text": "大阪市の総量規制の期間が終わる（7月1日指定の分まで）",
-      "link": "n-sorryo"
+      "link": "n-sorryo",
+      "status": "確定"
     },
     {
       "date": "2028-04-01",
       "label": "2028年4月1日まで",
       "text": "全部の市町村で介護情報基盤を使い始める（厚生労働省の目標）",
-      "link": "n-kiban"
+      "link": "n-kiban",
+      "status": "予定"
     }
   ],
   "log": [
@@ -3847,7 +3856,7 @@
     "baseUrl": "https://fumiya-beep.github.io/naniwa-kaigo-news/",
     "description": "大阪の介護・障がい福祉で働くみんなへ。報酬改定や処遇改善、大阪府・大阪市のお知らせを、毎朝わかりやすくまとめています。"
   },
-  "featured": "n-tech",
+  "featured": "n-careplan",
   "officialLinks": [
     {
       "label": "社会保障審議会（介護給付費分科会）",

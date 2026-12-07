@@ -25,6 +25,7 @@ WEEK = "月火水木金土日"
 NEW_DAYS = 3
 # 見た目の設定が変わったら、iPhoneなどに古いものが残らないよう、ファイル名に印（中身の要約）を付ける
 import hashlib as _h
+HOME_V = _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "home.css"), "rb").read()).hexdigest()[:8] if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "home.css")) else "0"
 ASSET_V = _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 
@@ -341,58 +342,100 @@ def sorted_items(data):
 GROUPS = [("全国", "厚生労働省のうごき", "kuni", "厚生労働省とその会議"), ("大阪府", "大阪府のうごき", "fu", "府のお知らせや補助金"), ("大阪市", "大阪市のうごき", "shi", "市のお知らせや指導")]
 
 
+def cal_status(c):
+    """予定表の「予定」「確定」。data.json の status を優先し、無いときは文から判断する。"""
+    if c.get("status") in ("予定", "確定"):
+        return c["status"]
+    return "予定" if re.search(r"予定|まだ|目標|検討|見込み", c.get("text", "") + c.get("label", "")) else "確定"
+
+
+def short_label(label, today):
+    return label.replace(f"{today.year}年", "", 1) if label.startswith(f"{today.year}年") else label
+
+
+def featured_visual(it, data, today):
+    """注目ニュースの絵。記事に結びついた、いちばん近い予定の日付を大きく出す。"""
+    cal = sorted((c for c in data.get("calendar", []) if c.get("link") == it["id"] and c.get("date", "") >= today.isoformat()), key=lambda c: c["date"])
+    badge = it.get("thumb") or ""
+    if cal and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cal[0]["date"]) and re.search(r"\d+月\d+日", cal[0]["label"]):
+        d = date.fromisoformat(cal[0]["date"])
+        big = f"{d.month}.{d.day}"
+        if cal_status(cal[0]) == "予定" and "予定" not in badge:
+            badge += "予定"
+        label = cal[0]["label"]
+    else:
+        big, badge, label = badge, "", TOPICS[topic_key(it)][0]
+    tag = f'<span class="hp-vbadge">{e(badge)}</span>' if badge else ""
+    return f'<div class="hp-visual" aria-hidden="true"><span class="hp-vlabel">{e(label)}</span><span class="hp-vbig">{e(big)}</span>{tag}</div>'
+
+
 def build_index(site, data, today):
     items = sorted_items(data)
     byid = {it["id"]: it for it in items}
-    featured = byid.get(data.get("featured"))
+    featured = byid.get(data.get("featured")) or (items[0] if items else None)
     featured_html = ""
     if featured:
-        first = (featured.get("three") or [featured.get("summary", "")])[0]
-        featured_html = f'<section class="featured"><h2 class="ghead"><span class="dot"></span>注目</h2><a href="articles/{e(featured["id"])}.html">{topic_illust(featured, "")}<span><strong>{e(featured["title"])}</strong><small>{e(first)}</small></span></a></section>'
-    tiles = "".join(f'<li><a href="category/{key}.html"><img src="assets/illust/{TOPIC_ILLUST[key]}" alt=""><b>{e(name)}</b></a></li>' for key, (name, _) in TOPICS.items())
-    latest = "".join(f'<li><a href="articles/{e(it["id"])}.html"><time datetime="{e(it.get("addedAt") or it.get("date"))}">{e(display_date(it.get("addedAt") or it.get("date"), today))}</time><span>{e(it["title"])}</span></a></li>' for it in items[:3])
-    # 複数分野の記事は、可能な限り一つのまとまりにだけ表示する。
-    slots = [(key, n) for key in TOPICS for n in range(3)]
-    assigned = {}
-    candidates = sorted(items, key=lambda it: it is featured)
-    def assign(slot, seen):
-        for it in candidates:
-            if slot[0] not in it.get("topics", []) or it["id"] in seen:
-                continue
-            seen.add(it["id"])
-            previous = assigned.get(it["id"])
-            if previous is None or assign(previous, seen):
-                assigned[it["id"]] = slot
-                return True
-        return False
-    for slot in slots:
-        assign(slot, set())
-    groups = ""
-    for key, (name, _) in TOPICS.items():
-        selected = [it for it in items if assigned.get(it["id"], (None,))[0] == key]
-        # 記事数が足りない場合だけ、他分野で使った記事を補う。
-        selected += [it for it in items if key in it.get("topics", []) and it not in selected][:3 - len(selected)]
-        rows = "".join(entry_html(it, today, "") for it in selected)
-        groups += f'<section class="topic-group"><h2 class="ghead"><span class="dot"></span>{e(name)}</h2><ul class="rows">{rows}</ul><a class="more" href="category/{key}.html">もっと見る <span aria-hidden="true">›</span></a></section>'
+        lead = (featured.get("three") or [featured.get("answer") or featured.get("summary", "")])[0]
+        featured_html = f'''<section class="hp-featured" aria-labelledby="hp-f-h">
+  <h2 class="hp-label"><span>注目ニュース</span></h2>
+  <div class="hp-fcard">
+    <div class="hp-ftext"><p class="hp-cat">{e(TOPICS[topic_key(featured)][0])}</p><h3 id="hp-f-h"><a href="articles/{e(featured["id"])}.html">{e(featured["title"])}</a></h3><p class="hp-lead">{e(lead)}</p><a class="hp-read" href="articles/{e(featured["id"])}.html">記事を読む <span aria-hidden="true">›</span></a></div>
+    {featured_visual(featured, data, today)}
+  </div>
+</section>'''
+    rest = [it for it in items if it is not featured]
+    rows = ""
+    for it in rest[:12]:
+        d = it.get("addedAt") or it.get("date")
+        new = it.get("addedAt") and (today - date.fromisoformat(it["addedAt"])).days < NEW_DAYS
+        badges = ('<span class="hp-new">NEW</span>' if new else "") + (f'<span class="hp-wait">{e(status_label(it["status"]))}</span>' if it.get("status") else "")
+        rows += f'<li><a href="articles/{e(it["id"])}.html"><span class="hp-meta"><time datetime="{e(d)}">{e(display_date(d, today))}</time><span class="hp-cat">{e(TOPICS[topic_key(it)][0])}</span>{badges}</span><span class="hp-title">{e(it["title"])}</span></a></li>'
+    cats = "".join(f'<li><a href="category/{k}.html">{e(v[0])} <span aria-hidden="true">›</span></a></li>' for k, v in TOPICS.items())
+    cal_rows = ""
+    for c in data.get("calendar", []):
+        if c.get("date", "") < today.isoformat():
+            continue
+        st = cal_status(c)
+        text = f'<a href="articles/{e(c["link"])}.html">{e(c["text"])}</a>' if c.get("link") else f"<span>{e(c['text'])}</span>"
+        cal_rows += f'<li><span class="hp-when"><b>{e(short_label(c["label"], today))}</b><span class="hp-st {"plan" if st == "予定" else "fix"}">{st}</span></span>{text}</li>'
+    guides = "".join(f'<li><a href="{e(g.get("link") or "guides/" + g["id"] + ".html")}"><b>{e(g["title"])}</b><span>{e(g.get("card", ""))}</span></a></li>' for g in data.get("guides", []))
+    nav = [("#latest", "最新ニュース")] + [(f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("#yotei", "予定・締切"), ("jiten/index.html", "ことば辞典")]
+    nav_html = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in nav)
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
     listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, listld))
+    extra += '\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">'
+    extra += f'\n<link rel="stylesheet" href="assets/home.css?v={HOME_V}">'
     title = f"{site['name']}｜大阪の介護・障がい福祉のニュースを毎朝まとめ"
-    out = head(site, title, site["description"], "", "", extra=extra)
-    out += masthead(site, data, "", "home")
-    out += f"""<main id="main" class="col">
-<div class="layout"><div class="main-column">
-<div class="board">
-  <section class="latest"><h2 class="ghead"><span class="dot"></span>お知らせ</h2><ul>{latest}</ul></section>
-  {featured_html}
-  <section class="topics"><h2 class="ghead"><span class="dot"></span>分野から探す</h2><ul>{tiles}</ul></section>
-  {groups}
-  {guides_html(data, "")}
-</div></div>
-{side_html(data, '')}</div>
+    out = head(site, title, site["description"], "", "", extra=extra).replace("<body>", '<body class="home">', 1)
+    out += f"""<header class="hp-head hp-col">
+  <div class="hp-brand"><p class="hp-logo"><a href="index.html">なにわ介護ニュース</a></p><p class="hp-tagline">大阪の介護・障がい福祉。制度の変更と、現場でやること。</p></div>
+  <nav class="hp-nav" aria-label="トップのメニュー"><ul>{nav_html}</ul></nav>
+</header>
+<main id="main" class="hp-col">
+{featured_html}
+<div class="hp-grid">
+  <section class="hp-latest" id="latest" aria-labelledby="hp-l-h"><h2 id="hp-l-h" class="hp-h2">最新ニュース</h2><ul class="hp-list">{rows}</ul>
+    <p class="hp-more">分野ごとの記事一覧</p><ul class="hp-cats">{cats}</ul></section>
+  <aside class="hp-yotei" id="yotei" aria-labelledby="hp-y-h"><h2 id="hp-y-h" class="hp-h2">今後の予定・締切</h2>
+    <p class="hp-note"><span class="hp-st fix">確定</span>日付が決まっているもの　<span class="hp-st plan">予定</span>変わるかもしれないもの</p>
+    <ul class="hp-cal">{cal_rows}</ul></aside>
+</div>
+<div class="hp-bottom">
+  <section class="hp-guides" id="matome" aria-labelledby="hp-g-h"><h2 id="hp-g-h" class="hp-h2">保存版まとめ</h2><ul>{guides}</ul></section>
+  <section class="hp-jiten" aria-labelledby="hp-j-h"><h2 id="hp-j-h" class="hp-h2">ことば辞典</h2>
+    <div class="hp-tako"><img src="assets/takoyan.svg" alt="たこやん" width="72" height="72"><p>むずかしい言葉が出てきたら、ことば辞典で調べてな。記事の中の下線の言葉を押しても、意味が出るで。</p></div>
+    <p class="hp-jlinks"><a href="jiten/index.html">ことば辞典を開く <span aria-hidden="true">›</span></a><a href="shorui/index.html">書類ナビ <span aria-hidden="true">›</span></a></p></section>
+</div>
 </main>
+<footer class="hp-foot"><div class="hp-col">
+  <p>「話し合い中」「予定」のものは、まだ決まったことではありません。お金や締切は、リンク先の公式の資料でたしかめてください。法律の判断や個別の相談のかわりにはなりません。</p>
+  <p><a href="about.html">このサイトについて</a>｜<a href="feed.xml">RSS</a></p>
+</div></footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
 """
-    out += footer(data, "")
     write("index.html", out)
 
 def build_category(site, data, today, key):
