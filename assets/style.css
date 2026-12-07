@@ -428,3 +428,14 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .jiten-definition h3 { color:#754330; }
 .jiten-table { max-width:100%; margin-bottom:1.25rem; }
 .jiten-table table { min-width: 22rem; }
+
+/* ことば辞典の補足と小さな画面での操作 */
+.glossary-popover { position:fixed; z-index:1000; width:min(20rem, calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow:auto; margin:0; box-shadow:0 4px 16px #0003; }
+.glossary-popover p { margin:.4rem 0; }
+.glossary-popover button { display:block; margin-top:.5rem; min-height:44px; font:inherit; cursor:pointer; }
+.jiten-figure { display:block; max-width:100%; height:auto; }
+@media (max-width: 600px) {
+  #jiten-categories, #jiten-kana { flex-wrap:nowrap; overflow-x:auto; padding-bottom:.6rem; scroll-snap-type:x proximity; }
+  #jiten-categories button, #jiten-kana button { flex:0 0 auto; scroll-snap-align:start; }
+  .jiten-controls input { font-size:16px; }
+}

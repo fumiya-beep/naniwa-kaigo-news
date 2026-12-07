@@ -426,7 +426,7 @@ def glossary_renderer():
                 continue
             seen.add(term["id"])
             parts.extend([e(text[pos:match.start()]),
-                f'<a class="glossary-link" href="../jiten/index.html#{e(term["id"])}" data-short="{e(term["short"])}">{e(match.group())}</a>'])
+                f'<a class="glossary-link" href="../jiten/index.html#{e(term["id"])}" data-short="{e(term["short"])}" data-term="{e(term["term"])}" data-page="../jiten/{e(term["id"])}.html">{e(match.group())}</a>'])
             pos = match.end()
         parts.append(e(text[pos:]))
         return "".join(parts)
@@ -598,7 +598,7 @@ def build_article(site, data, today, it):
     extra = "\n".join(
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs)
     )
-    extra += '\n<script src="../assets/likes.js" defer></script>'
+    extra += '\n<script src="../assets/likes.js" defer></script>\n<script src="../assets/glossary-pop.js" defer></script>'
     if any(sec.get("widget") for sec in it.get("body", [])):
         extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
@@ -675,7 +675,7 @@ def build_guide(site, data, g):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["summary"], "inLanguage": "ja",
           "dateModified": g.get("asOf"), "image": site["baseUrl"] + "assets/illust/" + g["illust"], "mainEntityOfPage": site["baseUrl"] + path}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", LT_ESC)}</script>'
-    extra += '\n<script src="../assets/likes.js" defer></script>'
+    extra += '\n<script src="../assets/likes.js" defer></script>\n<script src="../assets/glossary-pop.js" defer></script>'
     out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra)
     out += masthead(site, data, "../")
     render = glossary_renderer()
@@ -730,7 +730,7 @@ def build_jiten(site, data):
             for item in items:
                 if any(name in searchable_body(item) for name in [t['term']] + t['aliases']):
                     matches.append(f'<li><a href="../{folder}/{e(item["id"])}.html">{e(item["title"])}</a></li>')
-        detail = ''.join(f'<p>{e(x)}</p>' for x in t['detail'])
+        detail = ''.join(f'<p>{e(x)}</p>' for x in t.get('detail', []))
         example = f'<h3>具体例</h3><p>{e(t["example"])}</p>' if t.get('example') else ''
         detail = f'<h3>もう少し詳しく</h3>{detail}' if detail else ''
         points = ''.join(f'<li>{e(point)}</li>' for point in t.get('points', []))
@@ -739,7 +739,7 @@ def build_jiten(site, data):
         rel_html = f'<h3>関連する言葉</h3><ul>{related}</ul>' if related else ''
         articles = '<h3>この言葉が出てくる記事・まとめ</h3><ul>' + ''.join(matches) + '</ul>' if matches else ''
         search = ' '.join([t['term'], t['yomi']] + t['aliases'])
-        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary class="{'short' if len(t['term'] + t['yomi'] + t['category']) <= 14 else ''}"><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><h3>ひとことで言うと</h3><p>{e(t['short'])}</p>{detail}{example}{points}{aliases}{rel_html}{articles}{f"<h3>出典</h3><ul>{sources}</ul>" if sources else ""}</div></details>''')
+        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary class="{'short' if len(t['term'] + t['yomi'] + t['category']) <= 14 else ''}"><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><h3>ひとことで言うと</h3><p>{e(t['short'])}</p>{detail}{example}{points}{aliases}{rel_html}{articles}{f"<h3>出典</h3><ul>{sources}</ul>" if sources else ""}<p><a href="{e(t['id'])}.html">くわしく見る ›</a></p></div></details>''')
     comparisons = '<section><h2>似ている言葉の比較</h2>'
     for comp in GLOSSARY.get('compare', []):
         if not comp.get('rows'):
@@ -753,6 +753,37 @@ def build_jiten(site, data):
     out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten"><h1>ことば辞典</h1><div class="jiten-controls"><label for="jiten-search">ことばを検索</label><input id="jiten-search" type="search" placeholder="ことば・読み・別の言い方" autocomplete="off"><h2>分野から探す</h2><div class="jiten-buttons" id="jiten-categories"><button type="button" data-category="" aria-pressed="true">すべて</button>{buttons}</div><h2>50音から探す</h2><div class="jiten-buttons" id="jiten-kana"><button type="button" data-kana="" aria-pressed="true">すべて</button>{kana}</div></div><h2>ことば一覧</h2><p id="jiten-empty" hidden>見つかりませんでした。別の言い方でも探してみてください</p><div id="jiten-list">{''.join(entries)}</div>{comparisons}</article></div>{side_html(data, '../')}</div></main>'''
     out += footer(data, '../')
     write('jiten/index.html', out)
+    for t in terms:
+        build_jiten_term(site, data, t, byid)
+
+
+def build_jiten_term(site, data, t, byid):
+    path = f"jiten/{t['id']}.html"
+    url = site['baseUrl'] + path
+    title = f"{t['term']}とは？意味と仕組みをやさしく解説｜なにわ介護ニュース"
+    ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t['term'], "description": t['short'], "url": url, "inDefinedTermSet": site['baseUrl'] + 'jiten/index.html'}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": name, "item": link} for n, name, link in [(1, 'トップ', site['baseUrl']), (2, 'ことば辞典', site['baseUrl'] + 'jiten/index.html'), (3, t['term'], url)]]}
+    extra = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, crumbs))
+    if len(''.join(t.get('detail', [])).strip()) < 40:
+        extra += '<meta name="robots" content="noindex">'
+    out = head(site, title, t['short'], path, '../', extra=extra) + masthead(site, data, '../', 'jiten')
+    detail = ''.join(f'<p>{e(x)}</p>' for x in t.get('detail', []))
+    points = ''.join(f'<li>{e(x)}</li>' for x in t.get('points', []))
+    related = ''.join(f'<li><a href="{e(i)}.html">{e(byid[i]["term"])}</a></li>' for i in t.get('related', []) if i in byid)
+    matches = []
+    for item in data['items']:
+        if any(name and name in searchable_body(item) for name in [t['term']] + t.get('aliases', [])):
+            matches.append(f'<li><a href="../articles/{e(item["id"])}.html">{e(item["title"])}</a></li>')
+    sources = ''.join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a></li>' for x in t.get('sources', []) if safe_url(x.get('url')))
+    img = t.get('img')
+    figure = ''
+    if isinstance(img, dict) and img.get('src'):
+        figure = f'<h2>図</h2><img class="jiten-figure" src="../{e(img["src"])}" alt="{e(img.get("alt", t["term"]))}">'
+    elif isinstance(img, str) and img:
+        figure = f'<h2>図</h2><img class="jiten-figure" src="../{e(img)}" alt="{e(t["term"])}">'
+    out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten jiten-term"><div class="crumbs"><a href="../index.html">トップ</a> ＞ <a href="index.html">ことば辞典</a> ＞ {e(t['term'])}</div><h1>{e(t['term'])}とは？</h1><p>{e(t['yomi'])}　{e(t['category'])}</p><h2>ひとことで言うと</h2><p>{e(t['short'])}</p>{f'<h2>もう少し詳しく</h2>{detail}' if detail else ''}{f"<h2>具体例</h2><p>{e(t['example'])}</p>" if t.get('example') else ''}{f'<h2>知っておきたいポイント</h2><ul>{points}</ul>' if points else ''}{figure}<h2>関連する言葉</h2>{f'<ul>{related}</ul>' if related else '<p>ありません。</p>'}<h2>この言葉が出てくる記事</h2>{f"<ul>{''.join(matches)}</ul>" if matches else '<p>ありません。</p>'}<h2>出典</h2>{f'<ul>{sources}</ul>' if sources else '<p>記載されていません。</p>'}<p><a href="index.html">ことば辞典の一覧へ</a></p></article></div>{side_html(data, '../')}</div></main>'''
+    out += footer(data, '../')
+    write(path, out)
 
 
 def load_shorui():
@@ -835,7 +866,7 @@ def build_stats(data):
 def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
-    urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", []) if not g.get("link")] + [f"articles/{it['id']}.html" for it in items]
+    urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", []) if not g.get("link")] + [f"articles/{it['id']}.html" for it in items] + [f"jiten/{t['id']}.html" for t in GLOSSARY["terms"]]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: {site['baseUrl']}sitemap.xml\n")
