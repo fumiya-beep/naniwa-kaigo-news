@@ -74,3 +74,15 @@ body.paper .quiz .qz button.pick-ok { background: #e5eaee; border-color: var(--m
 body.paper .quiz .qz button.pick-ng { background: #f3e4df; border-color: var(--coral); }
 body.paper .quiz .qz-reset { border-radius: 2px; border: 1px solid var(--coral); color: var(--coral); }
 body.paper .sim input[type=range] { accent-color: var(--coral); }
+
+/* 長い記事の目次：スマホでは大見出しだけ。「詳しい目次を表示」で小見出しを開く。PCはいつも全部 */
+.toc-fold-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.toc-fold-btn { display: none; }
+@media (max-width: 760px) {
+  body.paper .toc-foldable .toc-fold-btn { display: inline-block; margin: 0 0 .5rem; padding: .3rem .9rem; border: 1px solid var(--ink); background: #fff; font-size: .88rem; font-weight: 700; cursor: pointer; }
+  body.paper .toc-foldable .toc-fold-close { display: none; }
+  body.paper .toc-foldable .toc-fold-input:checked + .toc-fold-btn .toc-fold-open { display: none; }
+  body.paper .toc-foldable .toc-fold-input:checked + .toc-fold-btn .toc-fold-close { display: inline; }
+  body.paper .toc-foldable .toc-fold-input:not(:checked) ~ ol ul { display: none; }
+  body.paper .toc-foldable .toc-fold-input:focus-visible + .toc-fold-btn { outline: 2px solid var(--coral); outline-offset: 2px; }
+}

@@ -546,7 +546,8 @@
           "label": "令和8年度介護報酬改定について（厚生労働省）",
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00073.html"
         }
-      ]
+      ],
+      "tocFold": true
     },
     {
       "id": "n-shogu-shikyu",
@@ -1166,7 +1167,8 @@
           "label": "介護職員等処遇改善加算に関する基本的考え方並びに事務処理手順及び様式例の提示について（令和8年度分）（厚生労働省）",
           "url": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126698.html"
         }
-      ]
+      ],
+      "tocFold": true
     },
     {
       "id": "n-kyuryo",
@@ -2995,7 +2997,8 @@
         }
       ],
       "modifiedAt": "2026-12-07",
-      "answer": "事業所が気をつけたいのは、新しいサービスに登録するだけでなく、相手先と「どちらで送るか」を合わせることです。"
+      "answer": "事業所が気をつけたいのは、新しいサービスに登録するだけでなく、相手先と「どちらで送るか」を合わせることです。",
+      "ogImage": "assets/ogp/n-careplan.png"
     },
     {
       "id": "n-kiban",

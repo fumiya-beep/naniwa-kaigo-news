@@ -212,8 +212,11 @@ def ga_tag(site):
             "gtag('js',new Date());gtag('config','" + ga + "');</script>\n")
 
 
-def head(site, title, desc, path, root, kind="website", extra=""):
+def head(site, title, desc, path, root, kind="website", extra="", image=None):
     url = site["baseUrl"] + path
+    # 記事ごとの共有画像（data.json の ogImage）。指定が無いページは共通の画像のまま
+    og_image = site["baseUrl"] + (image or "assets/ogp.png")
+    tw_image = f'\n<meta name="twitter:image" content="{e(og_image)}">' if image else ""
     ga = ga_tag(site)
     return f"""<!doctype html>
 <html lang="ja">
@@ -229,9 +232,9 @@ def head(site, title, desc, path, root, kind="website", extra=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{kind}">
 <meta property="og:url" content="{e(url)}">
-<meta property="og:image" content="{e(site['baseUrl'] + 'assets/ogp.png')}">
+<meta property="og:image" content="{e(og_image)}">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{tw_image}
 <meta name="theme-color" content="#ff6b4a">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="{root}assets/chara/normal.svg" type="image/svg+xml">
@@ -540,6 +543,9 @@ def body_html(it, render=e):
 
 
 def points_html(it, render=e):
+    # 本文の最初に「この記事の3つのポイント」の節があれば、本文のあとに同じ要点を重ねて出さない
+    if any("この記事の3つのポイント" in sec.get("h", "") for sec in it.get("body", [])):
+        return ""
     points = it.get("three", [])
     return '<ul class="pt">' + "".join(f"<li>{render(x)}</li>" for x in points) + '</ul>' if points else ""
 
@@ -560,6 +566,12 @@ def toc_html(it):
                        for j, sub in enumerate(sec.get("subs", []), 1))
         nested = f"<ul>{subs}</ul>" if subs else ""
         entries.append(f'<li><a href="#section-{i}"><span class="toc-n">{i}.</span><span class="toc-t">{e(sec["h"])}</span></a>{nested}</li>')
+    if it.get("tocFold") and any(sec.get("subs") for sec in sections):
+        # 長い記事：スマホでは大見出しだけを見せ、小見出しは「詳しい目次を表示」で開く（PCはいつも全部見せる）
+        return ('<div class="article-toc toc-foldable" role="navigation" aria-label="目次"><p>目次</p>'
+                '<input type="checkbox" id="toc-fold" class="toc-fold-input">'
+                '<label for="toc-fold" class="toc-fold-btn"><span class="toc-fold-open">詳しい目次を表示</span><span class="toc-fold-close">詳しい目次を閉じる</span></label>'
+                '<ol>' + "".join(entries) + '</ol></div>')
     return '<div class="article-toc" role="navigation" aria-label="目次"><p>目次</p><ol>' + "".join(entries) + '</ol></div>'
 
 
@@ -700,7 +712,7 @@ def build_article(site, data, today, it):
     if any(sec.get("widget") for sec in it.get("body", [])):
         extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
-    out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra + paper_extra("../")).replace("<body>", '<body class="home paper">', 1)
+    out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra + paper_extra("../"), image=it.get("ogImage")).replace("<body>", '<body class="home paper">', 1)
     out += paper_head("../")
     upd = f"｜更新 {e(display_date(it['modifiedAt'], today))}" if it.get("modifiedAt") and it.get("modifiedAt") != it.get("addedAt") else ""
     upd += f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
@@ -995,6 +1007,10 @@ def check(data, pages=False):
         for name in [t["term"]] + t.get("aliases", []):
             assert name not in names or names[name] == t["id"], f"辞典の表記が重複しています: {name}"
             names[name] = t["id"]
+    for x in data["items"]:
+        if x.get("ogImage"):
+            assert re.fullmatch(r"assets/ogp/[a-z0-9-]+\.png", x["ogImage"]), f"{x['id']} の ogImage は assets/ogp/〜.png にする"
+            assert os.path.exists(os.path.join(HERE, x["ogImage"])), f"{x['id']} の共有画像 {x['ogImage']} がありません"
     ga = data["site"].get("gaId", "")
     assert not ga or re.fullmatch(r"G-[A-Z0-9]{4,15}", ga), "gaId は G- で始まる測定IDにする"
     if pages:
