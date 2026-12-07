@@ -56,17 +56,4 @@
   });
 })();
 
-// 辞典へのリンクは、押すと短い説明を表示する。
-document.addEventListener('click', event => {
-  const link = event.target.closest('a.glossary-link');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const previous = document.querySelector('.glossary-popover');
-  if (previous) { const same = previous.previousElementSibling === link; previous.remove(); if (same) return; }
-  const popover = document.createElement('span');
-  popover.className = 'glossary-popover';
-  popover.textContent = link.dataset.short + ' ';
-  const more = document.createElement('a');
-  more.href = link.href; more.textContent = '辞典で詳しく見る';
-  popover.appendChild(more); link.after(popover);
-});
+// 辞典へのリンクの説明の吹き出しは assets/glossary-pop.js が出す（ここでは何もしない）。

@@ -302,7 +302,6 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 .jiten-table { overflow-x:auto; }
 .jiten-banner a { display:block; padding:1rem; text-align:center; background:#ad3e29; color:white; font-size:1.2rem; font-weight:700; border-radius:.5rem; }
 .glossary-link { text-decoration-line:underline; text-decoration-style:dotted; text-decoration-thickness:2px; text-underline-offset:.2em; }
-.glossary-popover { display:inline-block; margin:.3rem; padding:.6rem; background:#fff5da; border:1px solid #a57c47; border-radius:.4rem; font-size:.9em; }
 
 /* 日本語は候補位置で折り返し、長い語は枠からはみ出さない。 */
 h1, h2, h3, .rows .t, .guides .gt, .featured strong, .latest b,
@@ -439,3 +438,7 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
   #jiten-categories button, #jiten-kana button { flex:0 0 auto; scroll-snap-align:start; }
   .jiten-controls input { font-size:16px; }
 }
+.glossary-popover{background:#fff9f1;border:2px solid #d67b4e;border-radius:12px;padding:.8rem;color:#4a2c1a}
+.glossary-popover strong{font-size:1.05rem}
+.glossary-popover a{display:inline-block;margin-top:.2rem;font-weight:700;color:#c0442a}
+.glossary-popover button{background:#fff;border:2px solid #e9d7c4;border-radius:999px;padding:0 1rem;color:#4a2c1a}
