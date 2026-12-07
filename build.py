@@ -748,7 +748,7 @@ def build_jiten(site, data):
         rows = ''.join('<tr>' + ''.join(f'<td>{e(x)}</td>' for x in row) + '</tr>' for row in comp['rows'])
         comparisons += f'<h3>{e(comp["title"])}</h3><div class="jiten-table"><table><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table></div>'
     comparisons += '</section>'
-    out = head(site, 'ことば辞典｜' + site['name'], '介護・障がい福祉のことばを調べる辞典です。', 'jiten/index.html', '../', extra='<link rel="stylesheet" href="../assets/jiten-layout-v1.css">\n<script src="../assets/jiten.js" defer></script>')
+    out = head(site, 'ことば辞典｜' + site['name'], '介護・障がい福祉のことばを調べる辞典です。', 'jiten/index.html', '../', extra='<script src="../assets/jiten.js" defer></script>')
     out += masthead(site, data, '../', 'jiten')
     out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten"><h1>ことば辞典</h1><div class="jiten-controls"><label for="jiten-search">ことばを検索</label><input id="jiten-search" type="search" placeholder="ことば・読み・別の言い方" autocomplete="off"><h2>分野から探す</h2><div class="jiten-buttons" id="jiten-categories"><button type="button" data-category="" aria-pressed="true">すべて</button>{buttons}</div><h2>50音から探す</h2><div class="jiten-buttons" id="jiten-kana"><button type="button" data-kana="" aria-pressed="true">すべて</button>{kana}</div></div><h2>ことば一覧</h2><p id="jiten-empty" hidden>見つかりませんでした。別の言い方でも探してみてください</p><div id="jiten-list">{''.join(entries)}</div>{comparisons}</article></div>{side_html(data, '../')}</div></main>'''
     out += footer(data, '../')

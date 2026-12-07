@@ -1,4 +1,0 @@
-/* Keep the dictionary's scrolling filters and comparison tables inside its page. */
-.page.jiten {
-  grid-template-columns: minmax(0, 1fr);
-}
