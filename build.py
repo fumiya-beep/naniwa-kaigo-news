@@ -604,7 +604,8 @@ def build_article(site, data, today, it):
     desc = it["summary"][:110]
     out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
     out += masthead(site, data, "../")
-    upd = f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
+    upd = f"｜更新 {e(display_date(it['modifiedAt'], today))}" if it.get("modifiedAt") and it.get("modifiedAt") != it.get("addedAt") else ""
+    upd += f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
     render = glossary_renderer()
     out += f"""<main id="main" class="col">
 <article class="article topic-{e(topic_key(it))}">
