@@ -16,11 +16,11 @@ body.home {
   font-weight: 400;
   line-height: 1.75;
 }
-body.home a { color: inherit; text-decoration: none; }
-body.home a:hover { color: var(--hp-red); }
+body.home:not(.paper) a { color: inherit; text-decoration: none; }
+body.home:not(.paper) a:hover { color: var(--hp-red); }
 body.home a:focus-visible { outline: 2px solid var(--hp-red); outline-offset: 2px; border-radius: 2px; }
-body.home ul { list-style: none; margin: 0; padding: 0; }
-body.home h2, body.home h3, body.home p { margin: 0; }
+body.home:not(.paper) ul { list-style: none; margin: 0; padding: 0; }
+body.home:not(.paper) h2, body.home:not(.paper) h3, body.home:not(.paper) p { margin: 0; }
 body.home .hp-col { width: min(1048px, 100% - 32px); margin-inline: auto; }
 
 /* ヘッダー */

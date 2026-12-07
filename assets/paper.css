@@ -1,0 +1,76 @@
+/* 記事・保存版のページを、トップと同じ「生成り・濃紺・赤」の見た目にする。body.paper の中だけに効く。本文の文字の大きさ（16.5px）と余白は変えない。 */
+body.paper {
+  --bg: #f4f2ec; --card: #fdfbf6; --ink: #142a3e; --ink-sub: #55606b; --line: #d9d5cb;
+  --coral: #a3322a; --coral-soft: #f3e4df; --sun: #ead2a0; --sun-soft: #f6efdf;
+  --mint: #1d4a6e; --mint-soft: #e5eaee; --sky: #1d4a6e; --sky-soft: #e5eaee;
+  --grape: #142a3e; --grape-soft: #e7e7e1; --radius: 2px;
+  font-size: 16.5px; line-height: 1.85; font-weight: 400;
+}
+body.paper .hp-head a, body.paper .hp-foot a { text-decoration: none; }
+body.paper .hp-foot a { text-decoration: underline; }
+body.paper .hp-head p, body.paper .hp-foot p { margin: 0; }
+body.paper .hp-nav ul, body.paper .hp-cal, body.paper .pp-links { list-style: none; margin: 0; padding: 0; }
+body.paper .hp-nav ul { padding: 8px 0; }
+body.paper .hp-yotei h2, body.paper .pp-box h2 { margin: 0; }
+body.paper .hp-yotei p, body.paper .pp-box p { margin: 0; }
+body.paper .hp-cal a, body.paper .pp-links a, body.paper .pp-more a, body.paper .hp-jlinks a { text-decoration: none; }
+
+/* 並べ方：本文と右の列 */
+body.paper main.pp-main { max-width: 1080px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1000px) { body.paper main.pp-main { gap: 28px; } }
+
+/* 記事の箱：角丸と影をやめ、細い罫線に */
+body.paper .article { background: var(--card); border: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+body.paper .crumbs, body.paper .crumbs a { color: var(--ink-sub); }
+body.paper .article h1 { font-family: var(--hp-serif); font-weight: 700; letter-spacing: .01em; line-height: 1.5; }
+body.paper .tag { border-radius: 0; background: transparent; border: 1px solid currentColor; color: var(--ink-sub); line-height: 1.7; }
+body.paper .tag.osaka, body.paper .tag.new { color: var(--coral); background: transparent; }
+body.paper .tag.wait { color: var(--ink); background: transparent; border-style: dashed; }
+body.paper .article .tag.new { animation: none; }
+body.paper .eyecatch, body.paper .sec-illust { border-radius: 0; }
+
+/* 目次と見出し */
+body.paper .article-toc { border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 0; background: #fff; }
+body.paper .article-toc a { color: var(--ink); }
+body.paper .article-toc .toc-n { color: var(--coral); }
+body.paper .sec h2 { font-family: var(--hp-serif); font-weight: 700; border-bottom: 2px solid var(--ink); }
+body.paper .sec h3 { border-left: 3px solid var(--coral); }
+
+/* 囲み */
+body.paper .answer, body.paper .three { border-radius: 0; border: 0; border-left: 3px solid var(--sun); }
+body.paper .three b { border-radius: 0; }
+body.paper .todo { border-radius: 0; background: #e7e7e1; border-top: 2px solid var(--ink); }
+body.paper .todo b { color: var(--ink); }
+body.paper .tbl, body.paper .tbl.wide tr { border-radius: 0; border-width: 1px; }
+body.paper .likes-button { border: 1px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); }
+body.paper .yougo-link a { border-radius: 0; background: transparent; color: var(--coral); border-bottom: 1px solid var(--coral); padding: 0; }
+body.paper .sources a, body.paper .related a { color: var(--mint); }
+
+/* 右の列 */
+body.paper .pp-side { display: grid; gap: 18px; align-content: start; margin-top: 16px; }
+body.paper .pp-box { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; }
+body.paper .pp-h { font-size: 1rem; font-weight: 700; padding-bottom: 6px; margin-bottom: 8px !important; border-bottom: 1px solid var(--ink); }
+body.paper .share a, body.paper .share button { border-radius: 2px; }
+body.paper .pp-links li { border-bottom: 1px solid var(--line); padding: 8px 0; font-size: .9rem; line-height: 1.6; }
+body.paper .pp-links li:last-child { border-bottom: 0; }
+body.paper .pp-more { margin-top: 6px !important; font-size: .85rem; font-weight: 700; }
+body.paper .pp-more a { color: var(--coral); }
+body.paper .hp-tako { margin-top: 0; }
+
+/* 計算ツールとクイズ */
+body.paper .sim, body.paper .quiz { border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 0; }
+body.paper .sim label output, body.paper .sim .big, body.paper .sim select, body.paper .quiz .qz button { color: var(--ink); }
+body.paper .sim select, body.paper .quiz .qz button { border: 1px solid var(--line); border-radius: 2px; }
+body.paper .quiz .qz button { background: #fff; }
+body.paper .sim .grid div { background: #f1efe8; border-radius: 0; }
+body.paper .sim .grid b, body.paper .quiz .qz-r { color: var(--mint); }
+body.paper .sim .bar { border-radius: 0; background: #e7e4dc; }
+body.paper .sim .bar span { background: var(--coral); }
+body.paper .sim .bar.after span { background: var(--mint); }
+body.paper .sim small { color: var(--ink-sub); }
+body.paper .sim .res, body.paper .quiz .qz { border-top-color: var(--line); }
+body.paper .quiz h3 span { color: var(--coral); }
+body.paper .quiz .qz button.pick-ok { background: #e5eaee; border-color: var(--mint); }
+body.paper .quiz .qz button.pick-ng { background: #f3e4df; border-color: var(--coral); }
+body.paper .quiz .qz-reset { border-radius: 2px; border: 1px solid var(--coral); color: var(--coral); }
+body.paper .sim input[type=range] { accent-color: var(--coral); }

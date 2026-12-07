@@ -26,6 +26,7 @@ NEW_DAYS = 3
 # 見た目の設定が変わったら、iPhoneなどに古いものが残らないよう、ファイル名に印（中身の要約）を付ける
 import hashlib as _h
 HOME_V = _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "home.css"), "rb").read()).hexdigest()[:8] if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "home.css")) else "0"
+PAPER_V = _h.sha1(open(os.path.join(HERE, "assets", "paper.css"), "rb").read()).hexdigest()[:8]
 ASSET_V = _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 
@@ -369,6 +370,65 @@ def featured_visual(it, data, today):
     return f'<div class="hp-visual" aria-hidden="true"><span class="hp-vlabel">{e(label)}</span><span class="hp-vbig">{e(big)}</span>{tag}</div>'
 
 
+def paper_nav(root, home=False):
+    nav = [("#latest" if home else f"{root}index.html#latest", "最新ニュース")] + [(f"{root}category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("#yotei" if home else f"{root}index.html#yotei", "予定・締切"), (f"{root}jiten/index.html", "ことば辞典")]
+    return "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in nav)
+
+
+def paper_head(root, home=False):
+    """トップと記事で共通の新しいヘッダー。"""
+    return f"""<header class="hp-head hp-col">
+  <div class="hp-brand"><p class="hp-logo"><a href="{root}index.html">なにわ介護ニュース</a></p><p class="hp-tagline">大阪の介護・障がい福祉。制度の変更と、現場でやること。</p></div>
+  <nav class="hp-nav" aria-label="{"トップのメニュー" if home else "メニュー"}"><ul>{paper_nav(root, home)}</ul></nav>
+</header>
+"""
+
+
+def paper_foot(root):
+    return f"""<footer class="hp-foot"><div class="hp-col">
+  <p>「話し合い中」「予定」のものは、まだ決まったことではありません。お金や締切は、リンク先の公式の資料でたしかめてください。法律の判断や個別の相談のかわりにはなりません。</p>
+  <p><a href="{root}about.html">このサイトについて</a>｜<a href="{root}feed.xml">RSS</a></p>
+</div></footer>
+<script src="{root}assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def paper_extra(root):
+    return (f'\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">'
+            f'\n<link rel="stylesheet" href="{root}assets/home.css?v={HOME_V}">\n<link rel="stylesheet" href="{root}assets/paper.css?v={PAPER_V}">')
+
+
+def cal_rows_html(data, root, today, limit=None):
+    rows = []
+    for c in data.get("calendar", []):
+        if c.get("date", "") < today.isoformat():
+            continue
+        st = cal_status(c)
+        text = f'<a href="{root}articles/{e(c["link"])}.html">{e(c["text"])}</a>' if c.get("link") else f"<span>{e(c['text'])}</span>"
+        rows.append(f'<li><span class="hp-when"><b>{e(short_label(c["label"], today))}</b><span class="hp-st {"plan" if st == "予定" else "fix"}">{st}</span></span>{text}</li>')
+    return "".join(rows[:limit])
+
+
+def paper_side(data, root, today):
+    guides = "".join(f'<li><a href="{root}{e(g.get("link") or "guides/" + g["id"] + ".html")}">{e(g["title"])}</a></li>' for g in data.get("guides", []))
+    return f"""<aside class="sidebar pp-side">
+<section class="pp-box"><h2 class="pp-h">職場のみんなに送る</h2>
+  <div class="share">
+    <a class="line" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener">LINEで送る</a>
+    <a class="x" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xで共有する</a>
+    <a id="share-fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebookで共有する</a>
+    <button type="button" id="copy">リンクをコピーする</button>
+    <div class="status" id="copy-status" aria-live="polite"></div>
+  </div>
+</section>
+<section class="hp-yotei"><h2 class="hp-h2">今後の予定・締切</h2><ul class="hp-cal">{cal_rows_html(data, root, today, 5)}</ul><p class="pp-more"><a href="{root}index.html#yotei">予定をすべて見る ›</a></p></section>
+<section class="pp-box"><h2 class="pp-h">保存版まとめ</h2><ul class="pp-links">{guides}</ul></section>
+<section class="pp-box"><h2 class="pp-h">ことば辞典</h2><div class="hp-tako"><img src="{root}assets/takoyan.svg" alt="たこやん" width="56" height="56"><p>わからん言葉は、辞典で調べてな。</p></div><p class="hp-jlinks"><a href="{root}jiten/index.html">ことば辞典を開く ›</a></p></section>
+</aside>"""
+
+
 def build_index(site, data, today):
     items = sorted_items(data)
     byid = {it["id"]: it for it in items}
@@ -399,8 +459,6 @@ def build_index(site, data, today):
         text = f'<a href="articles/{e(c["link"])}.html">{e(c["text"])}</a>' if c.get("link") else f"<span>{e(c['text'])}</span>"
         cal_rows += f'<li><span class="hp-when"><b>{e(short_label(c["label"], today))}</b><span class="hp-st {"plan" if st == "予定" else "fix"}">{st}</span></span>{text}</li>'
     guides = "".join(f'<li><a href="{e(g.get("link") or "guides/" + g["id"] + ".html")}"><b>{e(g["title"])}</b><span>{e(g.get("card", ""))}</span></a></li>' for g in data.get("guides", []))
-    nav = [("#latest", "最新ニュース")] + [(f"category/{k}.html", v[0]) for k, v in TOPICS.items()] + [("#yotei", "予定・締切"), ("jiten/index.html", "ことば辞典")]
-    nav_html = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in nav)
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": site["baseUrl"], "description": site["description"], "inLanguage": "ja"}
     listld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site["baseUrl"] + f"articles/{it['id']}.html"} for i, it in enumerate(items)]}
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", LT_ESC)}</script>' for x in (ld, listld))
@@ -408,11 +466,8 @@ def build_index(site, data, today):
     extra += f'\n<link rel="stylesheet" href="assets/home.css?v={HOME_V}">'
     title = f"{site['name']}｜大阪の介護・障がい福祉のニュースを毎朝まとめ"
     out = head(site, title, site["description"], "", "", extra=extra).replace("<body>", '<body class="home">', 1)
-    out += f"""<header class="hp-head hp-col">
-  <div class="hp-brand"><p class="hp-logo"><a href="index.html">なにわ介護ニュース</a></p><p class="hp-tagline">大阪の介護・障がい福祉。制度の変更と、現場でやること。</p></div>
-  <nav class="hp-nav" aria-label="トップのメニュー"><ul>{nav_html}</ul></nav>
-</header>
-<main id="main" class="hp-col">
+    out += paper_head("", home=True)
+    out += f"""<main id="main" class="hp-col">
 {featured_html}
 <div class="hp-grid">
   <section class="hp-latest" id="latest" aria-labelledby="hp-l-h"><h2 id="hp-l-h" class="hp-h2">最新ニュース</h2><ul class="hp-list">{rows}</ul>
@@ -645,12 +700,12 @@ def build_article(site, data, today, it):
     if any(sec.get("widget") for sec in it.get("body", [])):
         extra += '\n<script src="../assets/sim.js" defer></script>'
     desc = it["summary"][:110]
-    out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra)
-    out += masthead(site, data, "../")
+    out = head(site, f"{it['title']}｜{site['name']}", desc, path, "../", "article", extra + paper_extra("../")).replace("<body>", '<body class="home paper">', 1)
+    out += paper_head("../")
     upd = f"｜更新 {e(display_date(it['modifiedAt'], today))}" if it.get("modifiedAt") and it.get("modifiedAt") != it.get("addedAt") else ""
     upd += f"｜{e(it['updatedNote'])}" if it.get("updatedNote") else ""
     render = glossary_renderer()
-    out += f"""<main id="main" class="col">
+    out += f"""<main id="main" class="col pp-main">
 <article class="article topic-{e(topic_key(it))}">
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ ニュース</div>
   {tags_html(it, today)}
@@ -668,10 +723,10 @@ def build_article(site, data, today, it):
   <p class="yougo-link"><a href="../jiten/">わからないことばは「ことば辞典」へ ›</a></p>
   <section class="related"><h2>あわせて読みたい</h2><ul>{rel_html or '<li>まだありません</li>'}</ul></section>
 </article>
-{side_html(data, '../')}
+{paper_side(data, '../', today)}
 </main>
 """
-    out += footer(data, "../")
+    out += paper_foot("../")
     write(path, out)
 
 
@@ -720,10 +775,10 @@ def build_guide(site, data, g):
           "dateModified": g.get("asOf"), "image": site["baseUrl"] + "assets/illust/" + g["illust"], "mainEntityOfPage": site["baseUrl"] + path}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", LT_ESC)}</script>'
     extra += '\n<script src="../assets/likes.js" defer></script>\n<script src="../assets/glossary-pop.js" defer></script>'
-    out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra)
-    out += masthead(site, data, "../")
+    out = head(site, f"{g['title']}｜{site['name']}", g["summary"][:110], path, "../", "article", extra + paper_extra("../")).replace("<body>", '<body class="home paper">', 1)
+    out += paper_head("../")
     render = glossary_renderer()
-    out += f"""<main id="main" class="col">
+    out += f"""<main id="main" class="col pp-main">
 <article class="article">
   <div class="crumbs"><a href="../index.html">トップ</a> ＞ <a href="../index.html#matome">保存版まとめ</a></div>
   <img class="eyecatch" src="../assets/illust/{e(g['illust'])}" alt="" width="480" height="270">
@@ -739,10 +794,10 @@ def build_guide(site, data, g):
   <p class="yougo-link"><a href="../jiten/">わからないことばは「ことば辞典」へ ›</a></p>
   <section class="related"><h2>ほかの保存版まとめ</h2><ul>{others}</ul></section>
 </article>
-{side_html(data, '../')}
+{paper_side(data, '../', today)}
 </main>
 """
-    out += footer(data, "../")
+    out += paper_foot("../")
     write(path, out)
 
 
