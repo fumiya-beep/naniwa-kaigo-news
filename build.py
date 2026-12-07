@@ -731,22 +731,23 @@ def build_jiten(site, data):
                 if any(name in searchable_body(item) for name in [t['term']] + t['aliases']):
                     matches.append(f'<li><a href="../{folder}/{e(item["id"])}.html">{e(item["title"])}</a></li>')
         detail = ''.join(f'<p>{e(x)}</p>' for x in t['detail'])
-        example = f'<p><b>例：</b>{e(t["example"])}</p>' if t.get('example') else ''
+        example = f'<h3>具体例</h3><p>{e(t["example"])}</p>' if t.get('example') else ''
+        detail = f'<h3>もう少し詳しく</h3>{detail}' if detail else ''
+        points = ''.join(f'<li>{e(point)}</li>' for point in t.get('points', []))
+        points = f'<h3>知っておきたいポイント</h3><ul>{points}</ul>' if points else ''
         aliases = f'<p><b>別の言い方：</b>{e("、".join(t["aliases"]))}</p>' if t['aliases'] else ''
-        rel_html = f'<h3>関係する言葉</h3><ul>{related}</ul>' if related else ''
+        rel_html = f'<h3>関連する言葉</h3><ul>{related}</ul>' if related else ''
         articles = '<h3>この言葉が出てくる記事・まとめ</h3><ul>' + ''.join(matches) + '</ul>' if matches else ''
         search = ' '.join([t['term'], t['yomi']] + t['aliases'])
-        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary class="{'short' if len(t['term'] + t['yomi'] + t['category']) <= 14 else ''}"><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><p>{e(t['short'])}</p>{detail}{example}{aliases}{rel_html}{articles}<h3>出典</h3><ul>{sources}</ul></div></details>''')
-    comparisons = ''
-    for title in ['よく似た言葉の違い', '介護と障がい福祉の言い方の対応']:
-        comparisons += f'<section><h2>{e(title)}</h2>'
-        for comp in GLOSSARY.get('compare', []):
-            if comp['title'] != title or not comp.get('rows'):
-                continue
-            heads = ''.join(f'<th scope="col">{e(x)}</th>' for x in comp['head'])
-            rows = ''.join('<tr>' + ''.join(f'<td>{e(x)}</td>' for x in row) + '</tr>' for row in comp['rows'])
-            comparisons += f'<div class="jiten-table"><table><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table></div>'
-        comparisons += '</section>'
+        entries.append(f'''<details class="jiten-entry" id="{e(t['id'])}" data-search="{e(search)}" data-yomi="{e(t['yomi'])}" data-alias-yomi="{e(' '.join(t.get('aliasYomi', [])))}" data-category="{e(t['category'])}"><summary class="{'short' if len(t['term'] + t['yomi'] + t['category']) <= 14 else ''}"><span>{e(t['term'])}</span><small>{e(t['yomi'])}　{e(t['category'])}</small></summary><div class="jiten-definition"><h3>ひとことで言うと</h3><p>{e(t['short'])}</p>{detail}{example}{points}{aliases}{rel_html}{articles}{f"<h3>出典</h3><ul>{sources}</ul>" if sources else ""}</div></details>''')
+    comparisons = '<section><h2>似ている言葉の比較</h2>'
+    for comp in GLOSSARY.get('compare', []):
+        if not comp.get('rows'):
+            continue
+        heads = ''.join(f'<th scope="col">{e(x)}</th>' for x in comp['head'])
+        rows = ''.join('<tr>' + ''.join(f'<td>{e(x)}</td>' for x in row) + '</tr>' for row in comp['rows'])
+        comparisons += f'<h3>{e(comp["title"])}</h3><div class="jiten-table"><table><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table></div>'
+    comparisons += '</section>'
     out = head(site, 'ことば辞典｜' + site['name'], '介護・障がい福祉のことばを調べる辞典です。', 'jiten/index.html', '../', extra='<script src="../assets/jiten.js" defer></script>')
     out += masthead(site, data, '../', 'jiten')
     out += f'''<main id="main" class="col"><div class="layout"><div class="main-column"><article class="page jiten"><h1>ことば辞典</h1><div class="jiten-controls"><label for="jiten-search">ことばを検索</label><input id="jiten-search" type="search" placeholder="ことば・読み・別の言い方" autocomplete="off"><h2>分野から探す</h2><div class="jiten-buttons" id="jiten-categories"><button type="button" data-category="" aria-pressed="true">すべて</button>{buttons}</div><h2>50音から探す</h2><div class="jiten-buttons" id="jiten-kana"><button type="button" data-kana="" aria-pressed="true">すべて</button>{kana}</div></div><h2>ことば一覧</h2><p id="jiten-empty" hidden>見つかりませんでした。別の言い方でも探してみてください</p><div id="jiten-list">{''.join(entries)}</div>{comparisons}</article></div>{side_html(data, '../')}</div></main>'''
@@ -858,6 +859,7 @@ def check(data, pages=False):
     names = {}
     for t in terms:
         assert re.fullmatch(r"[A-Za-z0-9]+", t["id"]), "辞典のidは英数字にしてください"
+        assert isinstance(t.get("points", []), list) and all(isinstance(p, str) and p.strip() for p in t.get("points", [])), f"{t['id']} のポイントが不正です"
         assert t.get("short", "").strip(), f"{t['id']} に短い意味がありません"
         assert all(r in ids_glossary for r in t.get("related", [])), f"{t['id']} の関連語がありません"
         for name in [t["term"]] + t.get("aliases", []):

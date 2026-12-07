@@ -425,3 +425,6 @@ p,li,td,dd,.summary,.answer p,.three li,.note span,.sec p,.sec li,.jiten-definit
 .quiz .qz-r{margin:.2rem 0 0;font-weight:700;color:#2e8b57}
 .quiz .ng .qz-r{color:#c0442a}
 .quiz .qz-reset{margin-top:.6rem;padding:.6rem 1rem;border-radius:999px;border:2px solid #d67b4e;background:#fff;color:#d67b4e;font-weight:700}
+.jiten-definition h3 { color:#754330; }
+.jiten-table { max-width:100%; margin-bottom:1.25rem; }
+.jiten-table table { min-width: 22rem; }

@@ -28,7 +28,8 @@
     });
   }
   function openHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const entry = entries.find(x => x.id === id);
     if (!entry) return;
     input.value = ''; category = ''; kana = '';
