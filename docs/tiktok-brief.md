@@ -7,6 +7,7 @@
 
 ## Claudeがすること（予約と記録だけ）
 1. stats/tiktok-log.md で次の型を見て、上の指示の {型} を入れて `codex exec --skip-git-repo-check --sandbox workspace-write "<指示>" -i assets/tiktok/ref-02.png < /dev/null` を作業フォルダで実行する。
-2. できた画像をGoogleドライブのフォルダ「なにわ介護ニュース TikTok 初回投稿（非公開）」に入れてリンク共有し、post.json の題名と本文で Metricool に予約（TikTokだけ、翌日10時、autoPublish、表紙は1枚目、音楽は自動）。
-3. stats/tiktok-log.md に1行足す。3日以上たった投稿は Metricool から再生・保存・シェアを取って書く。3つの型が2回ずつ出たら、伸びた型を多めに回す。
-4. 画像ができていない・予約できない時だけ、理由を報告する。
+2. できた画像と post.json をざっと見て、古い情報（終わった締切・過ぎた日付・変わった制度など。サイトの data.json の新しい記事と今日の日付で見る）があれば、どこが古いかと新しい情報をChatGPTにもう一度送って直させる（Owner 12/8「古い情報があったらもう1回ChatGPTに送って訂正さして」）。Claudeは自分で直さない。
+3. できた画像をGoogleドライブのフォルダ「なにわ介護ニュース TikTok 初回投稿（非公開）」に入れてリンク共有し、post.json の題名と本文で Metricool に予約（TikTokだけ、翌日10時、autoPublish、表紙は1枚目、音楽は自動）。
+4. stats/tiktok-log.md に1行足す。3日以上たった投稿は Metricool から再生・保存・シェアを取って書く。3つの型が2回ずつ出たら、伸びた型を多めに回す。
+5. 画像ができていない・予約できない時だけ、理由を報告する。
