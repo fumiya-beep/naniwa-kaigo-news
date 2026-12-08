@@ -13,7 +13,7 @@ Ownerの決定（2026-12-08）：この会話で更新して公開まで届け�
 2. stats/morning-carryover.md があれば先に読む（載せたら該当行を消し、空になったらファイルを消す）。`python3 tools/check_sources.py` で、前回から変わった公式ページと新しいリンクの文字だけを見る（全ページは読まない）。あわせて WebSearch を1〜2回（直近の大阪の介護・障がい福祉のニュース）。
 3. 載せる候補を最大3件に絞る。各候補は原文（PDFは pdftotext）を Claude が取り寄せ、必要な部分だけを文字にして scratchpad に置く。
 4. **文章の下書きは Codex**：`codex exec --sandbox workspace-write "<指示>" < /dev/null`。指示には、原文の文字ファイルの場所・出典URL・確かめた数字と日付、「数字・日付・固有名詞を変えない／git操作をしない／data.json の該当項目だけ書く／docs/writing-style.md に従う」を書く。続報は元の記事を直し modifiedAt と updatedNote を書く。
-5. **画像は Codex の画像生成**（ChatGPT）：新しい記事1件につき1枚まで。文字・数字・人の顔・実在のロゴを入れない、生成りと濃紺を基調の落ち着いたイラスト。保存後に `python3 -c` で横1200px・JPEG（品質85）に縮め、`assets/photo/<記事id>-1.jpg` に置き、本文の節の `img`（src と、内容を表す alt）に入れる。数字や日付を見せる図は画像生成ではなく SVG（assets/illust/、線 #4a2c1a、文字16px以上、数字は資料のものだけ）。
+5. **画像は Codex の画像生成**（ChatGPT）：新しい記事1件につき1枚まで。人の顔・実在のロゴを入れない（文字や数字を入れる時は、指示した文のとおりかをClaudeが確かめる）、生成りと濃紺を基調の落ち着いたイラスト。保存後に `python3 -c` で横1200px・JPEG（品質85）に縮め、`assets/photo/<記事id>-1.jpg` に置き、本文の節の `img`（src と、内容を表す alt）に入れる。数字や日付を見せる図も、Codexの画像生成で作る（Owner 12/8「毎回そのやり方で」。Claudeが自分で図を描かない）。図に入れる文字・数字は指示に一字一句書き、できた画像をClaudeが見て、資料と一字一句合うかを1回確かめる。合わなければCodexに作り直しを頼む（3回まで。直らなければ図なしで公開）。
 6. 毎朝必ず更新：updatedAt、morning（「おはよう！」から1〜2文、checked は実際に開けた所だけ）、log の先頭1件（10件まで）、featured、points（3つ）、calendar（足すときは status に予定／確定）。
 7. 公開前の確認は1回だけ：前日と今日の data.json を比べた差分の文と出典URLを、Agent（別の担当）に渡し「意味のずれと、数字・日付・条件を原文と照らして」と頼む。出た所を直すか消す。
 8. `python3.11 build.py && python3 tools/check_jiten.py`。コミット（日本語の題名＋Co-Authored-By と Claude-Session の行）して `git -c push.negotiate=true push origin main`。数分後に公開サイトの data.json の updatedAt を curl で確かめる。
