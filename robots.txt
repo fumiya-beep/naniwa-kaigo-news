@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /stats.html
 Sitemap: https://fumiya-beep.github.io/naniwa-kaigo-news/sitemap.xml
+Sitemap: https://fumiya-beep.github.io/naniwa-kaigo-news/sitemap.txt

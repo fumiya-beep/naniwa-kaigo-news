@@ -968,7 +968,9 @@ def build_feeds(site, data):
     urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", []) if not g.get("link")] + [f"articles/{it['id']}.html" for it in items] + [f"jiten/{t['id']}.html" for t in GLOSSARY["terms"]]
     sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: {site['baseUrl']}sitemap.xml\n")
+    # サーチコンソールで sitemap.xml が「読み込めませんでした」のまま残るため、別名の文字版も出す（12/10）
+    write("sitemap.txt", "".join(site["baseUrl"] + u + "\n" for u in urls))
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: {site['baseUrl']}sitemap.xml\nSitemap: {site['baseUrl']}sitemap.txt\n")
     def rfc822(d):
         dt = datetime.fromisoformat(d + "T07:00:00+09:00")
         return dt.strftime("%a, %d %b %Y %H:%M:%S +0900")
