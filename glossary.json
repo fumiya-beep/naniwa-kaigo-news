@@ -124,7 +124,8 @@
       "img": {
         "src": "assets/illust/jiten-improvement.svg",
         "alt": "条件を満たす事業所が報酬に処遇改善加算を上乗せして請求し、受け取ったお金を基本給や手当、賞与などの賃金改善に充てる。利用者負担にも加算分が反映される。"
-      }
+      },
+      "checked": "2026-12-15"
     },
     {
       "id": "douitsutatemono",
