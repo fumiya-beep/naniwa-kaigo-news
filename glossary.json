@@ -339,7 +339,8 @@
       "img": {
         "src": "assets/illust/jiten-certification.svg",
         "alt": "本人などが市町村に申請し、心身の状態の調査と審査を経て要支援・要介護の認定を受ける。希望や困りごとをもとに計画し、サービスを利用する。"
-      }
+      },
+      "checked": "2026-12-17"
     },
     {
       "id": "sougoujigyou",
