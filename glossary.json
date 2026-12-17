@@ -386,8 +386,8 @@
       ],
       "sources": [
         {
-          "label": "サービスの利用手続き（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/bunya/shougaihoken/service/riyou.html"
+          "label": "障害支援区分（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/kubun/index.html"
         }
       ],
       "aliasYomi": [
@@ -399,7 +399,8 @@
       "img": {
         "src": "assets/illust/jiten-systems.svg",
         "alt": "介護保険は介護が必要な人などを支え、訪問介護や要介護度がある。障がい福祉は障がいのある人の生活や社会参加を支え、居宅介護や障害支援区分がある。"
-      }
+      },
+      "checked": "2026-12-17"
     },
     {
       "id": "shikyuukettei",
