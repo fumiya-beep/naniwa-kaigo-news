@@ -418,14 +418,15 @@
       ],
       "sources": [
         {
-          "label": "障害福祉サービスの利用手続き（厚生労働省）",
-          "url": "https://www.mhlw.go.jp/bunya/shougaihoken/service/riyou.html"
+          "label": "介護給付費等に係る支給決定事務等について（事務処理要領）令和8年7月（厚生労働省）",
+          "url": "https://www.mhlw.go.jp/content/12200000/001721666.pdf"
         }
       ],
       "aliasYomi": [],
       "points": [
         "支給量はサービスの種類や本人の状況に応じて決まります。"
-      ]
+      ],
+      "checked": "2026-12-18"
     },
     {
       "id": "idoushien",
