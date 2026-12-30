@@ -1994,7 +1994,11 @@
           "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-12200000-Shakaiengokyokushougaihokenfukushibu/150330-22.pdf"
         }
       ],
-      "points": []
+      "points": [
+        "居宅介護の様式には、計画の時間数と実際の提供時間を並べて書く欄や、利用者の確認印の欄があります。",
+        "行動援護・重度訪問介護・短期入所・生活介護など、サービスごとに様式が分かれています。"
+      ],
+      "checked": "2026-12-30"
     },
     {
       "id": "careplandatarenkei",
