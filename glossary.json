@@ -1958,11 +1958,15 @@
           "url": "https://www.mhlw.go.jp/file/05-Shingikai-12601000-Seisakutoukatsukan-Sanjikanshitsu_Shakaihoshoutantou/0000195408.pdf"
         }
       ],
-      "points": [],
+      "points": [
+        "国保連の一次審査で、事業所台帳や受給者台帳と合わないもの、報酬算定のルールに合わないものはエラーとして返戻になります。",
+        "一次審査で「警告」となったものは、市町村等が二次審査で支払か返戻かを判断します。"
+      ],
       "img": {
         "src": "assets/illust/jiten-claims.svg",
         "alt": "返戻は不備などのある請求が差し戻され、理由を確認して修正し再請求すること。過誤申立は支払いが決定した請求を取り下げるための手続き。"
-      }
+      },
+      "checked": "2026-12-30"
     },
     {
       "id": "shogaijissekikiroku",
