@@ -966,7 +966,10 @@ def build_feeds(site, data):
     items = sorted_items(data)
     up = data["updatedAt"]
     urls = ["", "about.html", "jiten/index.html", "shorui/index.html"] + [f"category/{k}.html" for k in TOPICS] + [f"guides/{g['id']}.html" for g in data.get("guides", []) if not g.get("link")] + [f"articles/{it['id']}.html" for it in items] + [f"jiten/{t['id']}.html" for t in GLOSSARY["terms"]]
-    sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(up[:10])}</lastmod></url>" for u in urls)
+    # 各ページの実際の更新日を入れる（毎朝すべて今日にすると、検索エンジンが日付を信用しなくなるため。1/2）
+    lastmods = {f"articles/{it['id']}.html": (it.get("modifiedAt") or it.get("addedAt") or it.get("date") or up)[:10] for it in items}
+    lastmods.update({f"jiten/{t['id']}.html": (t.get("checked") or up)[:10] for t in GLOSSARY["terms"]})
+    sm = "".join(f"<url><loc>{e(site['baseUrl'] + u)}</loc><lastmod>{e(lastmods.get(u, up[:10]))}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     # サーチコンソールで sitemap.xml が「読み込めませんでした」のまま残るため、別名の文字版も出す（12/10）
     write("sitemap.txt", "".join(site["baseUrl"] + u + "\n" for u in urls))
